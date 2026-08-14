@@ -55,7 +55,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://trybramble.app/img/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bramble","operatingSystem":"macOS","applicationCategory":"Productivity","description":"Novel writing software that keeps every character, plot thread, and world detail organized in one place, beside the page. Built for fantasy, LitRPG, and series writers.","url":"https://trybramble.app/","image":"https://trybramble.app/img/og.jpg","offers":{"@type":"Offer","name":"Founder Edition","price":"39.99","priceCurrency":"CAD","description":"One-time purchase, lifetime access. 14-day free trial available."},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Bramble?","acceptedAnswer":{"@type":"Answer","text":"Bramble is novel writing software that keeps characters, locations, storylines, and world rules organized in one place, beside the page. It is built for fantasy writers, LitRPG authors, series writers, and anyone whose story outgrew their tools."}},{"@type":"Question","name":"Can I import my existing manuscript?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bramble imports Word (.docx) files directly, so your book arrives with its chapters intact and zero copy-paste penance. Coming from Scrivener or Dabble? Export to Word first, then import."}},{"@type":"Question","name":"What happens when the trial ends?","acceptedAnswer":{"@type":"Answer","text":"It ends. No card was taken, so nothing gets charged and nothing needs cancelling. Your work stays yours, and if you upgrade later it's all waiting where you left it."}},{"@type":"Question","name":"What does \"lifetime\" mean in the Founder Edition?","acceptedAnswer":{"@type":"Answer","text":"The lifetime of Bramble's core product: every current and future core feature, one writer, forever. Test it first with the 14-day free trial, and if you buy and change your mind, our payment provider Lemon Squeezy offers a 30-day refund policy."}},{"@type":"Question","name":"Is my writing private?","acceptedAnswer":{"@type":"Answer","text":"Your manuscript is your manuscript. Bramble is a writing tool, not an AI that trains on your book."}},{"@type":"Question","name":"Does Bramble work offline? Is it Mac-only?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bramble is a macOS app and your manuscripts are plain files on your Mac, so you can write on a plane, in a cabin, anywhere. We recommend keeping your library folder in iCloud, Dropbox, or Google for redundancy."}},{"@type":"Question","name":"What do I need to run Bramble?","acceptedAnswer":{"@type":"Answer","text":"A Mac running macOS 14 Sonoma or later. That's the whole list."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Bramble?","acceptedAnswer":{"@type":"Answer","text":"Bramble is novel writing software that keeps characters, locations, storylines, and world rules organized in one place, beside the page. It is built for fantasy writers, LitRPG authors, series writers, and anyone whose story outgrew their tools."}},{"@type":"Question","name":"Can I import my existing manuscript?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bramble imports Word (.docx), EPUB, HTML, Markdown, and plain text, so your book arrives with its chapters intact and zero copy-paste penance. Scrivener compiles to EPUB and Ulysses speaks Markdown, so both import directly. Bramble also proposes the cast and places it finds on the way in; nobody joins your bible without your say-so."}},{"@type":"Question","name":"What happens when the trial ends?","acceptedAnswer":{"@type":"Answer","text":"It ends. No card was taken, so nothing gets charged and nothing needs cancelling. Your books stay open in read-only, so everything is there to reread, and if you buy later the writing picks up exactly where you left it."}},{"@type":"Question","name":"What does \"lifetime\" mean in the Founder Edition?","acceptedAnswer":{"@type":"Answer","text":"The lifetime of Bramble's core product: every current and future core feature, one writer, forever. Test it first with the 14-day free trial, and if you buy and change your mind, our payment provider Lemon Squeezy offers a 30-day refund policy."}},{"@type":"Question","name":"Is my writing private?","acceptedAnswer":{"@type":"Answer","text":"Your manuscript is your manuscript. Bramble is a writing tool, not an AI that trains on your book."}},{"@type":"Question","name":"Does Bramble work offline? Is it Mac-only?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bramble is a macOS app and your manuscripts are plain files on your Mac, so you can write on a plane, in a cabin, anywhere. We recommend keeping your library folder in iCloud, Dropbox, or Google for redundancy."}},{"@type":"Question","name":"What do I need to run Bramble?","acceptedAnswer":{"@type":"Answer","text":"A Mac running macOS 15 Sequoia or later. That's the whole list."}}]}</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentsans-latin.woff2" crossorigin>
@@ -169,7 +169,6 @@ h2{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:8px;top:-56px;z-index:100;background:var(--green);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;transition:top .15s ease}
 .skip:focus{top:8px}
-.divider{border:none;border-top:1px solid var(--hairline);max-width:var(--max);margin:0 auto}
 .alt{background:var(--bg-soft)}
 @media(max-width:640px){section{padding:64px 0}.wrap{padding:0 22px}}
 
@@ -437,7 +436,7 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 .sqfixbtn{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);background:var(--green);border:none;border-radius:8px;padding:8px 15px;min-height:44px;transition:background .15s,transform .1s var(--eoq)}
 .sqfixbtn:hover{background:var(--sage-hover)}
 .sqfixbtn:active{transform:scale(.96)}
-.sqfixbtn[disabled]{background:var(--card-2);color:var(--text-soft);cursor:default}
+.sqfixbtn[disabled],.sqfixbtn[aria-disabled="true"]{background:var(--card-2);color:var(--text-soft);cursor:default}
 .mech-note{font-size:13.5px;color:var(--text-soft);margin-top:20px;line-height:1.5;max-width:74ch}
 /* autosave demo: type -> Saving… -> Saved */
 .save-editor{position:relative;background:var(--desk);border:1px solid var(--edge);border-radius:12px;padding:18px;min-height:104px;text-align:left;box-shadow:0 10px 30px rgba(8,18,13,.35)}
@@ -505,6 +504,81 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 .reader .bar i{display:block;width:38%;height:100%;background:#8a7a52;border-radius:2px}
 .fcap{margin-top:16px;font-size:14.5px;color:var(--text-soft);line-height:1.5;min-height:2.8em}
 .fcap b{color:var(--text)}
+
+/* ===== Names & Mentions section ===== */
+/* window chrome (.mswin/.msbar/.msdot/.mstitle) is reused from the Proofing section */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mn-kind{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);margin-bottom:10px}
+.mn-kind .g{font-family:var(--display);font-size:15px;letter-spacing:0;color:var(--text);margin-right:6px;vertical-align:-1px}
+.mn-live{color:var(--text-soft);border-bottom:1px solid rgba(131,178,153,.55)}
+.mn-tag{background:rgba(131,178,153,.10);border-radius:4px;padding:0 2px;
+  text-decoration:underline solid var(--green);text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* ---- the featured Cast demo: loops on its own; the step rail narrates it ---- */
+.mn-cast{text-align:left;position:relative}
+.mn-castline{position:relative;display:inline-block}      /* the popover anchors to this */
+.mn-pop{position:absolute;bottom:calc(100% + 2px);left:-3px;width:288px;transform-origin:0 100%;
+  background:var(--card-2);border:1px solid var(--hairline);border-radius:12px;
+  box-shadow:0 18px 44px rgba(8,18,13,.55);padding:6px;font-family:var(--body);z-index:3;
+  opacity:0;transform:translateY(6px) scale(.97);transition:opacity .16s var(--eoq),transform .16s var(--eoq);pointer-events:none}
+.mn-cast[data-pop="open"] .mn-pop{opacity:1;transform:none}
+@media(max-width:480px){
+  /* true phones: the token starts its own line at the left margin, so the menu's
+     corner stays pinned to the @ and still fits inside the window */
+  .mn-castline{display:block}
+  .mn-pop{width:min(288px,100%)}
+}
+.mn-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:10px;
+  min-height:36px;padding:0 10px;border-radius:8px}
+.mn-row[hidden]{display:none}
+.mn-row.on{background:var(--green-deep)}
+.mn-row.on .mn-g{color:var(--text)}
+.mn-g{color:var(--green);font-size:13px;font-weight:700;text-align:center}
+.mn-rt{min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.mn-rn{font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn-rm{font-size:11.5px;color:var(--text-soft)}
+.mn-badge{font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--text);
+  border:1px solid var(--hairline);border-radius:20px;padding:2px 7px;flex:0 0 auto;white-space:nowrap}
+.mn-new{border-top:1px solid var(--hairline);border-radius:0 0 8px 8px;margin-top:4px;padding-top:4px}
+
+/* ---- the step rail: the skim layer. Always visible, lights up as the loop plays. ---- */
+.mn-rail{display:flex;justify-content:space-between;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-bottom:12px}
+.mech-grid.mn3{grid-template-columns:1fr 1fr 1fr;max-width:640px;margin-left:auto;margin-right:auto}
+@media(max-width:720px){.mech-grid.mn3{grid-template-columns:1fr;gap:26px}}
+#mnA{max-width:760px}
+.mech.mn-center{margin-left:auto;margin-right:auto;text-align:center}
+.mn-ct{text-align:center;margin-top:34px}
+.mn-steps{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;font-size:13px;color:var(--text-soft);line-height:1.4}
+.mn-steps li{display:flex;align-items:baseline;gap:8px;transition:color .2s ease}
+.mn-steps .n{font-family:var(--display);font-size:13.5px;color:var(--text-soft);flex:0 0 auto;transition:color .2s ease}
+.mn-steps li.on{color:var(--text)}
+.mn-steps li.on .n{color:var(--green);font-weight:600}
+.mn-steps .g{font-family:var(--display);font-weight:500;color:inherit}
+/* the pause toggle is the WCAG 2.2.2 control for an auto-running loop, not a CTA:
+   quiet and text-only, so it never competes with the sage buttons in this section. */
+.mn-pause{display:none;background:none;border:0;padding:6px 2px;min-height:44px;min-width:44px;text-align:center;
+  font-size:12.5px;color:var(--text-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.js .mn-pause{display:inline-block}
+.mn-pause:hover{color:var(--text)}
+@media(prefers-reduced-motion:reduce){.mn-steps li,.mn-steps .n{transition:none}}
+
+/* ---- the still pair: places and items ---- */
+.mn-also{margin-top:26px}
+.mn-also b{color:var(--text);font-weight:600}
+.mn-still{margin-top:20px}
+.mn-still .big{font-size:clamp(19px,2.2vw,23px)}
+
+/* ---- block 2: the sweep ---- */
+.mn-sweep{display:block;width:max-content;max-width:100%;margin:0 auto;text-align:left}
+.mn-bk+.mn-bk{margin-top:16px}
+.mn-book{margin-bottom:4px}
+.mn-line{font-family:var(--display);font-size:18px;line-height:1.55;color:var(--text)}
+.mn-btn{display:none;white-space:nowrap}
+.js .mn-btn{display:inline-flex}
+.mn-stat{font-size:14.5px;color:var(--text-soft);line-height:1.5;margin-top:14px;min-height:2.9em}
+.mn-stat b{color:var(--text)}
+@media(max-width:720px){.mn-stat{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -571,7 +645,7 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 <section class="hero">
   <div class="wrap">
     <div class="eyebrow">Novel Writing Software</div>
-    <h1>Every character, every plot thread, every detail. <em>One place.</em></h1>
+    <h1>A writing tool for <em>ambitious authors</em>.</h1>
     <p class="lede">Bramble is the writing app for novelists whose stories outgrew their tools. Fantasy epics, LitRPG sagas, big casts: organized so you can stay in the story instead of struggling to manage it.</p>
     <div class="cta-row">
       <a class="btn btn-big" href="#pricing" data-evt="trial_cta_click" data-loc="hero" onclick="goSection('pricing');return false">Try Bramble Free</a>
@@ -625,13 +699,88 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
       <div class="col-card reveal">
         <svg class="glyph" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 30 C 14 22, 20 18, 17 11 C 15.5 7, 18 4, 17 2" stroke="#83B299" stroke-width="1.6" stroke-linecap="round"/><path d="M17 18 C 22 16.5, 25 13, 24 9 C 20 10.5, 17 14, 17 18 Z" fill="#2A523E"/></svg>
         <h3>Momentum, built-in</h3>
-        <p>Open your book and a "Previously On" card reminds you where you left off, plus any notes you left your future self. And then there's the sprints, goals, and quests to keep you motivated. You've got this!</p>
+        <p>Open Bramble and the shelf already knows where you were — the chapter, the scene, and any note you left your future self, one click from carrying on. And then there's the sprints, goals, and Challenges to keep you motivated. You've got this!</p>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="divider">
+<!-- ===== Names & Mentions ===== -->
+<section id="mentions" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">Names &amp; Mentions</div>
+    <h2 class="reveal">Tag a name once. Bramble keeps the index.</h2>
+    <p class="lede reveal">Mark a character, a place, or an item mid-sentence and it becomes a real entry in your Series Bible, indexed everywhere it turns up, in every book on the shelf. You decide what earns a card. The counting afterwards isn&rsquo;t your job.</p>
+
+    <!-- BLOCK 1 -- the featured Cast loop with its step rail, then places and items
+         as stills. COUPLING: the sentence ships RESOLVED. The loop steps it back to
+         its typed state only while playing, so with no JS, no IntersectionObserver
+         or under reduced motion the visitor reads a finished sentence, never "@Ka".
+         The step rail is an <ol> because the demo genuinely is a sequence. -->
+    <div class="mech reveal" id="mnA">
+      <h3 class="mech-h">@ for cast, # for places, * for items.</h3>
+
+      <div class="mn-cast" id="mnCast" data-pop="closed">
+        <div class="mn-rail">
+          <ol class="mn-steps" id="mnSteps">
+            <li data-s="1"><span class="n">1</span><span>Type <b class="g">@</b> and the list opens</span></li>
+            <li data-s="2"><span class="n">2</span><span>Keep typing and it narrows</span></li>
+            <li data-s="3"><span class="n">3</span><span>Return links the name</span></li>
+          </ol>
+          <button class="mn-pause" id="mnPause" type="button" aria-label="Pause the cast demonstration">Pause</button>
+        </div>
+        <div class="mswin">
+          <div class="msbar"><span class="msdot"></span><span class="msdot"></span><span class="msdot"></span><span class="mstitle">Chapter Two &middot; The Salt Road</span></div>
+          <div class="ms">
+          <p>He had not meant to come back to <span class="mn-tag">Ashfall</span>. He&rsquo;d left the <span class="mn-tag">salt-iron key</span> on the sill where the tide could take it, and told himself that was the end of it. The fog gave his name to the gate anyway, and the gate groaned open.</p>
+          <p>There stood <span class="mn-castline"><span class="mn-tag" id="mnTag">Kael Aldren</span>.<span class="mn-pop" id="mnPop" aria-hidden="true"><span class="mn-row" data-name="Aria Venn"><span class="mn-g">@</span><span class="mn-rt"><span class="mn-rn">Aria Venn</span></span><span class="mn-badge">CAST</span></span><span class="mn-row" data-name="Kael Aldren"><span class="mn-g">@</span><span class="mn-rt"><span class="mn-rn">Kael Aldren</span></span><span class="mn-badge">CAST</span></span><span class="mn-row" data-name="Kestrel Vane"><span class="mn-g">@</span><span class="mn-rt"><span class="mn-rn">Kestrel Vane</span></span><span class="mn-badge">CAST</span></span><span class="mn-row" data-name="Kaelith Vorn"><span class="mn-g">@</span><span class="mn-rt"><span class="mn-rn">Kaelith Vorn</span><span class="mn-rm">dormant &middot; book one</span></span><span class="mn-badge">SERIES</span></span><span class="mn-row mn-new"><span class="mn-g">&#65291;</span><span class="mn-rt"><span class="mn-rn">Create &ldquo;<span class="mn-q">Ka</span>&rdquo;</span></span><span class="mn-badge">NEW CAST</span></span></span></span></p>
+          </div>
+        </div>
+        <p class="vh" id="mnSR" role="status"></p>
+      </div>
+
+      <p class="mech-note mn-also"><b>Places and items work the same way</b>: same list, same card, different key.</p>
+      <div class="mech-grid mn3 mn-still">
+        <div>
+          <p class="mn-kind"><span class="g" aria-hidden="true">@</span><span class="vh">At sign, </span>Cast</p>
+          <p class="big"><span class="mn-tag">Kael</span> had lied before.</p>
+        </div>
+        <div>
+          <p class="mn-kind"><span class="g" aria-hidden="true">#</span><span class="vh">Hash, </span>Place</p>
+          <p class="big">The <span class="mn-tag">Ashfall</span> gate held fast.</p>
+        </div>
+        <div>
+          <p class="mn-kind"><span class="g" aria-hidden="true">*</span><span class="vh">Asterisk, </span>Item</p>
+          <p class="big">The <span class="mn-tag">Ember Knife</span> cooled.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCK 2 -- the retroactive sweep. The button label and the status numbers are
+         counted from the DOM, so keep the .loose spans or they go stale. -->
+    <div class="mech mn-center reveal">
+      <h3 class="mech-h">The ones you already typed still count.</h3>
+      <div>
+          <div class="mn-sweep" id="mnSweep">
+            <div class="mn-bk">
+              <p class="mn-kind mn-book">Book one</p>
+              <p class="mn-line">&ldquo;<span class="loose flag">Mara</span> lied,&rdquo; he said.</p>
+              <p class="mn-line"><span class="loose flag">Mara</span> lied beautifully.</p>
+            </div>
+            <div class="mn-bk">
+              <p class="mn-kind mn-book">Book two</p>
+              <p class="mn-line">He waited for <span class="loose flag">Mara</span>.</p>
+            </div>
+          </div>
+          <button class="sqfixbtn mn-btn" id="mnLink" type="button">Link mentions of Mara</button>
+          <p class="mn-stat" id="mnStat" role="status"></p>
+      </div>
+
+    </div>
+
+    <p class="microtrust mn-ct reveal">Bramble helps you build your bible as you write. You decide who&rsquo;s worth a card, and it does the tedious work behind the scenes.</p>
+  </div>
+</section>
 
 <section id="big">
   <div class="wrap">
@@ -785,7 +934,7 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
         <p class="fcap" id="fcap" role="status"></p>
       </div>
     </div>
-    <p class="microtrust reveal">Every export is versioned, so a new one never overwrites the last.</p>
+    <p class="microtrust reveal">Archive your whole library and every file is versioned — a new one never overwrites the last.</p>
   </div>
 </section>
 
@@ -891,12 +1040,12 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
     <h2 class="reveal">Fair questions, straight answers.</h2>
     <div class="faq" style="text-align:left">
       <details class="reveal"><summary>What is Bramble?</summary><p>Bramble is novel writing software that keeps characters, locations, storylines, and world rules organized in one place, beside the page. It is built for fantasy writers, LitRPG authors, series writers, and anyone whose story outgrew their tools.</p></details>
-      <details class="reveal"><summary>Can I import my existing manuscript?</summary><p>Yes. Bramble imports Word (.docx) files directly, so your book arrives with its chapters intact and zero copy-paste penance. Coming from Scrivener or Dabble? Export to Word first, then import.</p></details>
-      <details class="reveal"><summary>What happens when the trial ends?</summary><p>It ends. No card was taken, so nothing gets charged and nothing needs cancelling. Your work stays yours, and if you upgrade later it's all waiting where you left it.</p></details>
+      <details class="reveal"><summary>Can I import my existing manuscript?</summary><p>Yes. Bramble imports Word (.docx), EPUB, HTML, Markdown, and plain text, so your book arrives with its chapters intact and zero copy-paste penance. Scrivener compiles to EPUB and Ulysses speaks Markdown, so both import directly. Bramble also proposes the cast and places it finds on the way in; nobody joins your bible without your say-so.</p></details>
+      <details class="reveal"><summary>What happens when the trial ends?</summary><p>It ends. No card was taken, so nothing gets charged and nothing needs cancelling. Your books stay open in read-only, so everything is there to reread, and if you buy later the writing picks up exactly where you left it.</p></details>
       <details class="reveal"><summary>What does "lifetime" mean in the Founder Edition?</summary><p>The lifetime of Bramble's core product: every current and future core feature, one writer, forever. Test it first with the 14-day free trial, and if you buy and change your mind, our payment provider Lemon Squeezy offers a 30-day refund policy.</p></details>
       <details class="reveal"><summary>Is my writing private?</summary><p>Your manuscript is your manuscript. Bramble is a writing tool, not an AI that trains on your book.</p></details>
       <details class="reveal"><summary>Does Bramble work offline? Is it Mac-only?</summary><p>Yes. Bramble is a macOS app and your manuscripts are plain files on your Mac, so you can write on a plane, in a cabin, anywhere. We recommend keeping your library folder in iCloud, Dropbox, or Google for redundancy.</p></details>
-      <details class="reveal"><summary>What do I need to run Bramble?</summary><p>A Mac running macOS 14 Sonoma or later. That's the whole list.</p></details>
+      <details class="reveal"><summary>What do I need to run Bramble?</summary><p>A Mac running macOS 15 Sequoia or later. That's the whole list.</p></details>
     </div>
     <p class="microtrust reveal" style="margin-top:28px">Reach out to us at <a href="https://instagram.com/trybramble" target="_blank" rel="noopener">@trybramble</a> on Instagram or <a href="mailto:info@trybramble.app">info@trybramble.app</a> for questions and support!</p>
   </div>
@@ -1368,8 +1517,9 @@ function openArticle(slug){
   /* ---- green squiggle fix + sage flash feedback ---- */
   var sqfix=document.getElementById('sqfix'), sqword=document.getElementById('sqword');
   sqfix.addEventListener('click',function(){
+    if(sqfix.getAttribute('aria-disabled')==='true') return;
     sqword.textContent='could have'; sqword.classList.remove('flag');
-    sqfix.setAttribute('disabled',''); sqfix.textContent='Fixed ✓';
+    sqfix.setAttribute('aria-disabled','true'); sqfix.textContent='Fixed ✓';
     if(!reduce && sqword.animate){sqword.animate([{backgroundColor:'rgba(131,178,153,.55)'},{backgroundColor:'rgba(131,178,153,0)'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'});}
   });
 
@@ -1431,6 +1581,131 @@ function openArticle(slug){
     var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting && !seenStage){seenStage=true; if(!busy){outs.agent.classList.remove('show'); compile('agent');} sio.disconnect();}});},{threshold:.4});
     sio.observe(stage);
   }
+})();
+</script>
+<script>
+
+(function(){
+  if(!document.getElementById('mnCast')) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= BLOCK 1: the looping Cast demo + step rail ================= */
+  var cast=document.getElementById('mnCast'),
+      pop=document.getElementById('mnPop'),
+      pause=document.getElementById('mnPause'),
+      sr=document.getElementById('mnSR');
+  var TAG_HTML=document.getElementById('mnTag').outerHTML;
+  var rows=[].slice.call(pop.querySelectorAll('.mn-row'));
+  var newRow=pop.querySelector('.mn-new');
+  var qEl=pop.querySelector('.mn-q');
+  var steps=[].slice.call(document.querySelectorAll('#mnSteps li'));
+  var PICK='Kael Aldren';
+
+  var timers=[], live=null, car=null, running=false, paused=false, announced=false;
+  function clear(){ timers.forEach(clearTimeout); timers=[]; }
+  function at(ms,fn){ timers.push(setTimeout(fn,ms)); }
+  function setStep(n){
+    steps.forEach(function(li){ li.classList.toggle('on', +li.getAttribute('data-s')===n); });
+  }
+
+  function showRows(q){
+    var ql=q.toLowerCase(), first=null;
+    rows.forEach(function(r){
+      if(r===newRow) return;
+      var m=ql.length===0 || (r.getAttribute('data-name')||'').toLowerCase().indexOf(ql)===0;
+      r.hidden=!m;
+      if(m && !first) first=r;
+    });
+    newRow.hidden=(ql.length===0);   /* no empty-name create row; also keeps the tallest state inside the window */
+    rows.forEach(function(r){ r.classList.remove('on'); });
+    /* the app puts the highlight on the best match, not on the create row */
+    (first||newRow).classList.add('on');
+    if(qEl) qEl.textContent=q;
+  }
+
+  /* step the resolved sentence back to its typed state, in place */
+  function toTyped(){
+    var tag=document.getElementById('mnTag');
+    if(!tag) return;
+    live=document.createElement('span'); live.className='mn-live'; live.textContent='';
+    car=document.createElement('span'); car.className='caret'; car.setAttribute('aria-hidden','true');
+    tag.parentNode.insertBefore(live,tag);
+    tag.parentNode.insertBefore(car,tag);
+    tag.parentNode.removeChild(tag);
+  }
+  function toResolved(announce){
+    cast.setAttribute('data-pop','closed');
+    if(!live) return;
+    live.insertAdjacentHTML('beforebegin',TAG_HTML);
+    var tag=live.previousSibling;
+    live.parentNode.removeChild(live); live=null;
+    if(car){ car.parentNode.removeChild(car); car=null; }
+    if(!reduce && tag.animate){
+      tag.animate([{backgroundColor:'rgba(131,178,153,.42)',transform:'scale(.985)'},
+                   {backgroundColor:'rgba(131,178,153,.10)',transform:'none'}],
+                  {duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
+    }
+    setStep(3);
+    if(announce && !announced){ announced=true; sr.textContent='Tagged '+PICK+' as cast.'; }
+  }
+
+  /* one cycle: @ opens the list, K then a narrow it, Return links the name */
+  function cycle(){
+    if(paused||reduce) return;
+    running=true;
+    clear();
+    toResolved(false);          /* never leave a half-typed token behind */
+    toTyped();
+    showRows('');
+    var t=0;
+    at(t,      function(){ live.textContent='@';   cast.setAttribute('data-pop','open'); showRows(''); setStep(1); });
+    at(t+=560, function(){ live.textContent='@K';  showRows('K'); setStep(2); });
+    at(t+=320, function(){ live.textContent='@Ka'; showRows('Ka'); });
+    at(t+=940, function(){ toResolved(true); });                    /* Return */
+    at(t+=3000, function(){ if(!paused) cycle(); });                /* hold, then again */
+  }
+  function stop(){ clear(); running=false; toResolved(false); }
+
+  pause.addEventListener('click',function(){
+    paused=!paused;
+    pause.textContent=paused?'Play':'Pause';
+    pause.setAttribute('aria-label',(paused?'Play':'Pause')+' the cast demonstration');
+    if(paused) stop(); else cycle();
+  });
+
+  if(reduce){
+    pause.style.display='none';        /* nothing moves, so there is nothing to pause */
+  } else if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ if(!paused && !running) at(300,cycle); }
+        else if(!paused){ stop(); }     /* idle while off-screen */
+      });
+    },{threshold:.4});
+    io.observe(cast);
+  } else {
+    at(300,cycle);
+  }
+
+  /* ================= BLOCK 2: the retroactive sweep ================= */
+  var sweep=document.getElementById('mnSweep'), lb=document.getElementById('mnLink'), stat=document.getElementById('mnStat');
+  var loose=[].slice.call(sweep.querySelectorAll('.loose'));
+  var N=loose.length, B=sweep.querySelectorAll('.mn-bk').length;
+  lb.textContent='Link '+N+' mention'+(N===1?'':'s');
+  lb.addEventListener('click',function(){
+    if(lb.getAttribute('aria-disabled')==='true') return;
+    lb.setAttribute('aria-disabled','true'); lb.textContent='Linked \u2713';
+    loose.forEach(function(el,i){
+      setTimeout(function(){
+        el.classList.remove('flag','loose'); el.classList.add('mn-tag');
+        if(!reduce && el.animate){ el.animate([{backgroundColor:'rgba(131,178,153,.42)'},{backgroundColor:'rgba(131,178,153,.10)'}],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'}); }
+      }, reduce?0:i*110);
+    });
+    setTimeout(function(){
+      var BW=['zero','one','two','three','four','five'][B]||B;
+      stat.innerHTML='Her card now reads \u201c<b>In '+N+' scene'+(N===1?'':'s')+',</b>\u201d across '+BW+' books.';
+    }, reduce?0:N*110+200);
+  });
 })();
 </script>
 </body>

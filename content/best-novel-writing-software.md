@@ -63,7 +63,7 @@ The honest weaknesses: Bramble is new, and it skips screenwriting, academic writ
 | Pinboard mind map (the Board) | No | No | No | No | No | Yes |
 | LitRPG stat support | No | No | No | No | No | Yes |
 | Sprints/goals/gamification | Targets only | Goals | Basic | Goals | Goals | Full |
-| Formatting/export depth | Deep (compile) | Basic | Basic | Best-in-class | Good | Print studio + exports |
+| Formatting/export depth | Deep (compile) | Basic | Basic | Best-in-class | Good | Full book design studio built in: print PDF (5 trim sizes) + EPUB3 |
 
 ## FAQ
 

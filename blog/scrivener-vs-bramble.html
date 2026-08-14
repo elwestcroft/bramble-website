@@ -168,7 +168,6 @@ h2{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:8px;top:-56px;z-index:100;background:var(--green);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;transition:top .15s ease}
 .skip:focus{top:8px}
-.divider{border:none;border-top:1px solid var(--hairline);max-width:var(--max);margin:0 auto}
 .alt{background:var(--bg-soft)}
 @media(max-width:640px){section{padding:64px 0}.wrap{padding:0 22px}}
 
@@ -436,7 +435,7 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 .sqfixbtn{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);background:var(--green);border:none;border-radius:8px;padding:8px 15px;min-height:44px;transition:background .15s,transform .1s var(--eoq)}
 .sqfixbtn:hover{background:var(--sage-hover)}
 .sqfixbtn:active{transform:scale(.96)}
-.sqfixbtn[disabled]{background:var(--card-2);color:var(--text-soft);cursor:default}
+.sqfixbtn[disabled],.sqfixbtn[aria-disabled="true"]{background:var(--card-2);color:var(--text-soft);cursor:default}
 .mech-note{font-size:13.5px;color:var(--text-soft);margin-top:20px;line-height:1.5;max-width:74ch}
 /* autosave demo: type -> Saving… -> Saved */
 .save-editor{position:relative;background:var(--desk);border:1px solid var(--edge);border-radius:12px;padding:18px;min-height:104px;text-align:left;box-shadow:0 10px 30px rgba(8,18,13,.35)}
@@ -504,6 +503,81 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 .reader .bar i{display:block;width:38%;height:100%;background:#8a7a52;border-radius:2px}
 .fcap{margin-top:16px;font-size:14.5px;color:var(--text-soft);line-height:1.5;min-height:2.8em}
 .fcap b{color:var(--text)}
+
+/* ===== Names & Mentions section ===== */
+/* window chrome (.mswin/.msbar/.msdot/.mstitle) is reused from the Proofing section */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mn-kind{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);margin-bottom:10px}
+.mn-kind .g{font-family:var(--display);font-size:15px;letter-spacing:0;color:var(--text);margin-right:6px;vertical-align:-1px}
+.mn-live{color:var(--text-soft);border-bottom:1px solid rgba(131,178,153,.55)}
+.mn-tag{background:rgba(131,178,153,.10);border-radius:4px;padding:0 2px;
+  text-decoration:underline solid var(--green);text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* ---- the featured Cast demo: loops on its own; the step rail narrates it ---- */
+.mn-cast{text-align:left;position:relative}
+.mn-castline{position:relative;display:inline-block}      /* the popover anchors to this */
+.mn-pop{position:absolute;bottom:calc(100% + 2px);left:-3px;width:288px;transform-origin:0 100%;
+  background:var(--card-2);border:1px solid var(--hairline);border-radius:12px;
+  box-shadow:0 18px 44px rgba(8,18,13,.55);padding:6px;font-family:var(--body);z-index:3;
+  opacity:0;transform:translateY(6px) scale(.97);transition:opacity .16s var(--eoq),transform .16s var(--eoq);pointer-events:none}
+.mn-cast[data-pop="open"] .mn-pop{opacity:1;transform:none}
+@media(max-width:480px){
+  /* true phones: the token starts its own line at the left margin, so the menu's
+     corner stays pinned to the @ and still fits inside the window */
+  .mn-castline{display:block}
+  .mn-pop{width:min(288px,100%)}
+}
+.mn-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:10px;
+  min-height:36px;padding:0 10px;border-radius:8px}
+.mn-row[hidden]{display:none}
+.mn-row.on{background:var(--green-deep)}
+.mn-row.on .mn-g{color:var(--text)}
+.mn-g{color:var(--green);font-size:13px;font-weight:700;text-align:center}
+.mn-rt{min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.mn-rn{font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn-rm{font-size:11.5px;color:var(--text-soft)}
+.mn-badge{font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--text);
+  border:1px solid var(--hairline);border-radius:20px;padding:2px 7px;flex:0 0 auto;white-space:nowrap}
+.mn-new{border-top:1px solid var(--hairline);border-radius:0 0 8px 8px;margin-top:4px;padding-top:4px}
+
+/* ---- the step rail: the skim layer. Always visible, lights up as the loop plays. ---- */
+.mn-rail{display:flex;justify-content:space-between;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-bottom:12px}
+.mech-grid.mn3{grid-template-columns:1fr 1fr 1fr;max-width:640px;margin-left:auto;margin-right:auto}
+@media(max-width:720px){.mech-grid.mn3{grid-template-columns:1fr;gap:26px}}
+#mnA{max-width:760px}
+.mech.mn-center{margin-left:auto;margin-right:auto;text-align:center}
+.mn-ct{text-align:center;margin-top:34px}
+.mn-steps{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;font-size:13px;color:var(--text-soft);line-height:1.4}
+.mn-steps li{display:flex;align-items:baseline;gap:8px;transition:color .2s ease}
+.mn-steps .n{font-family:var(--display);font-size:13.5px;color:var(--text-soft);flex:0 0 auto;transition:color .2s ease}
+.mn-steps li.on{color:var(--text)}
+.mn-steps li.on .n{color:var(--green);font-weight:600}
+.mn-steps .g{font-family:var(--display);font-weight:500;color:inherit}
+/* the pause toggle is the WCAG 2.2.2 control for an auto-running loop, not a CTA:
+   quiet and text-only, so it never competes with the sage buttons in this section. */
+.mn-pause{display:none;background:none;border:0;padding:6px 2px;min-height:44px;min-width:44px;text-align:center;
+  font-size:12.5px;color:var(--text-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.js .mn-pause{display:inline-block}
+.mn-pause:hover{color:var(--text)}
+@media(prefers-reduced-motion:reduce){.mn-steps li,.mn-steps .n{transition:none}}
+
+/* ---- the still pair: places and items ---- */
+.mn-also{margin-top:26px}
+.mn-also b{color:var(--text);font-weight:600}
+.mn-still{margin-top:20px}
+.mn-still .big{font-size:clamp(19px,2.2vw,23px)}
+
+/* ---- block 2: the sweep ---- */
+.mn-sweep{display:block;width:max-content;max-width:100%;margin:0 auto;text-align:left}
+.mn-bk+.mn-bk{margin-top:16px}
+.mn-book{margin-bottom:4px}
+.mn-line{font-family:var(--display);font-size:18px;line-height:1.55;color:var(--text)}
+.mn-btn{display:none;white-space:nowrap}
+.js .mn-btn{display:inline-flex}
+.mn-stat{font-size:14.5px;color:var(--text-soft);line-height:1.5;margin-top:14px;min-height:2.9em}
+.mn-stat b{color:var(--text)}
+@media(max-width:720px){.mn-stat{min-height:0}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Scrivener vs Bramble: Which Fits How You Write?","description":"Scrivener vs Bramble compared honestly: organization philosophy, learning curve, series support, pricing model, and which tool fits which writer.","articleSection":"Comparisons","datePublished":"2026-07-08","dateModified":"2026-07-15","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/scrivener-vs-bramble"},"author":{"@type":"Organization","name":"Bramble"},"publisher":{"@type":"Organization","name":"Bramble"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"Scrivener vs Bramble: Which Fits How You Write?","item":"https://trybramble.app/blog/scrivener-vs-bramble"}]}</script>
@@ -542,7 +616,7 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
     <div class="tag">Comparisons</div>
     <h1>Scrivener vs Bramble: Which Fits How You Write?</h1>
     <p class="pubdate"><time datetime="2026-07-08">July 8, 2026</time> · Updated July 15, 2026</p>
-    <blockquote><strong>TL;DR:</strong> Scrivener organizes manuscripts, with unmatched compile control behind a steep learning curve. Bramble organizes stories, with characters, storylines, and a Series Bible built in from day one. Research-heavy project: Scrivener. Story complexity: Bramble.</blockquote><p>The short version: Scrivener organizes manuscripts, Bramble organizes stories. Scrivener gives you unmatched control over documents, research, and compile output, and charges you a steep learning curve plus do-it-yourself story tracking for the privilege. Bramble builds the story layer in (characters, locations, storylines, a Series Bible across books) behind a gentle learning curve, and skips Scrivener's infinite configurability. Both are serious tools for serious novelists. They answer different questions.</p><h2>What Scrivener Does Brilliantly</h2><p>Credit where due, and there is a lot of it. Scrivener's binder is the best manuscript-hierarchy system anyone has built: chapters, scenes, notes, and research (PDFs and images included) nest together in one project. The corkboard makes restructuring physical. Split-screen keeps notes beside prose. Compile exports to nearly any format with granular control, and the one-time pricing (around $60 per platform, paid major upgrades) is honest and affordable. Nearly twenty years of development shows. If your project runs research-heavy (historical fiction, academic-adjacent nonfiction), Scrivener remains the reference answer.</p><h2>Where Writers Hit Scrivener's Walls</h2><p>Three walls come up again and again in writing communities. The learning curve: Scrivener's power hides behind hundreds of manual pages, and many buyers end up using it as an expensive folder system, the depth still in its shrink wrap. The story layer: characters, world facts, and continuity live in whatever generic documents you build, so the tracking system every series writer needs is homework Scrivener assigns rather than a feature it ships. And the ecosystem: no native cloud sync (with well-documented conflict risks and a small folk tradition of recovery rituals), an aging interface, and multi-year gaps between major releases.</p><h2>What Bramble Does Differently</h2><p>Bramble starts from the other end: for big stories, the manuscript is the easy part and the story is the hard part. So the story layer is native. Every character is a tracked entity with a record you can pin to the Board and connect with vines. Locations and storylines get the same treatment. The Series Bible spans every book on a series shelf, so Book 4 checks what Book 1 established in one click. Arc templates support planning, sprints and challenges support momentum, a Previously On recap makes re-entry instant, desk themes make the environment yours, and LitRPG authors get stat boxes linked to characters. Manuscripts import from Word, and export includes a print preview studio.</p><p>What Bramble skips on purpose: Scrivener's infinite compile configurability and its research-repository depth. Focus for configurability is a real trade, and we made it with our eyes open.</p><h2>Head to Head</h2><div class="tblwrap"><table><thead><tr><th></th><th>Scrivener</th><th>Bramble</th></tr></thead><tbody><tr><td>Core philosophy</td><td>Organize the manuscript</td><td>Organize the story</td></tr><tr><td>Learning curve</td><td>Steep, deep payoff</td><td>Gentle</td></tr><tr><td>Character/location/storyline tracking</td><td>DIY from documents</td><td>Native and structured</td></tr><tr><td>Series-level bible</td><td>DIY</td><td>Built in, spans the shelf</td></tr><tr><td>Relationship mapping</td><td>No</td><td>Vine-linked Board</td></tr><tr><td>Research storage (PDFs, images)</td><td>Excellent</td><td>Lighter</td></tr><tr><td>Compile/export control</td><td>Deepest available</td><td>Print studio + core exports</td></tr><tr><td>Motivation tools</td><td>Word targets</td><td>Sprints, goals, quests, bests</td></tr><tr><td>Pricing</td><td>One-time per platform</td><td>$39.99 CAD one-time</td></tr><tr><td>Platforms</td><td>Mac/Win/iOS</td><td>macOS</td></tr></tbody></table></div><h2>Which Should You Choose?</h2><p>Choose Scrivener if your project leans on heavy research storage, you want maximal compile control, and you will honestly invest in learning it. Choose Bramble if your challenge is story complexity (a series, a big cast, a built world, a LitRPG system) and you want the tracking layer to exist on day one instead of being a project you build on weekends. Plenty of writers would be happy with either. The failure mode to avoid is the common one: buying Scrivener for organizational power, then never building the story-tracking system that power was supposed to enable.</p><h2>FAQ</h2><p><strong>Can I import my Scrivener project into Bramble?</strong> Export your manuscript from Scrivener to Word format and import the .docx into Bramble. Character sheets and notes move manually, since in Scrivener they live in free-form documents.</p><p><strong>Is Bramble easier to learn than Scrivener?</strong> Yes, by design. Bramble's structure comes built rather than configured, which is exactly the trade: less to set up, less to endlessly customize.</p><p><strong>Is Scrivener still worth it in 2026?</strong> For research-heavy projects and compile power users, genuinely yes. Its weaknesses are the story layer and the learning curve, and that gap is where Bramble lives.</p><p><strong>All of the organization. None of the 900-page manual.</strong> Import your manuscript, shake hands with your characters again, and feel what a story layer is like when it comes pre-assembled. Try Bramble free for 14 days. No credit card required.</p>
+    <blockquote><strong>TL;DR:</strong> Scrivener organizes manuscripts, with unmatched compile control behind a steep learning curve. Bramble organizes stories, with characters, storylines, and a Series Bible built in from day one. Research-heavy project: Scrivener. Story complexity: Bramble.</blockquote><p>The short version: Scrivener organizes manuscripts, Bramble organizes stories. Scrivener gives you unmatched control over documents, research, and compile output, and charges you a steep learning curve plus do-it-yourself story tracking for the privilege. Bramble builds the story layer in (characters, locations, storylines, a Series Bible across books) behind a gentle learning curve, and skips Scrivener's infinite configurability. Both are serious tools for serious novelists. They answer different questions.</p><h2>What Scrivener Does Brilliantly</h2><p>Credit where due, and there is a lot of it. Scrivener's binder is the best manuscript-hierarchy system anyone has built: chapters, scenes, notes, and research (PDFs and images included) nest together in one project. The corkboard makes restructuring physical. Split-screen keeps notes beside prose. Compile exports to nearly any format with granular control, and the one-time pricing (around $60 per platform, paid major upgrades) is honest and affordable. Nearly twenty years of development shows. If your project runs research-heavy (historical fiction, academic-adjacent nonfiction), Scrivener remains the reference answer.</p><h2>Where Writers Hit Scrivener's Walls</h2><p>Three walls come up again and again in writing communities. The learning curve: Scrivener's power hides behind hundreds of manual pages, and many buyers end up using it as an expensive folder system, the depth still in its shrink wrap. The story layer: characters, world facts, and continuity live in whatever generic documents you build, so the tracking system every series writer needs is homework Scrivener assigns rather than a feature it ships. And the ecosystem: no native cloud sync (with well-documented conflict risks and a small folk tradition of recovery rituals), an aging interface, and multi-year gaps between major releases.</p><h2>What Bramble Does Differently</h2><p>Bramble starts from the other end: for big stories, the manuscript is the easy part and the story is the hard part. So the story layer is native. Every character is a tracked entity with its own record; locations and storylines get the same treatment. Beside them sits the Board, a corkboard for the connective tissue: pin notes and ideas as cards and string vines between them. The Series Bible spans every book on a series shelf, so Book 4 checks what Book 1 established in one click. Arc templates support planning, sprints and challenges support momentum, a Previously On recap makes re-entry instant, desk themes make the environment yours, and LitRPG authors get stat boxes linked to characters. Manuscripts import from Word, and export includes a print preview studio.</p><p>What Bramble skips on purpose: Scrivener's infinite compile configurability and its research-repository depth. Focus for configurability is a real trade, and we made it with our eyes open.</p><h2>Head to Head</h2><div class="tblwrap"><table><thead><tr><th></th><th>Scrivener</th><th>Bramble</th></tr></thead><tbody><tr><td>Core philosophy</td><td>Organize the manuscript</td><td>Organize the story</td></tr><tr><td>Learning curve</td><td>Steep, deep payoff</td><td>Gentle</td></tr><tr><td>Character/location/storyline tracking</td><td>DIY from documents</td><td>Native and structured</td></tr><tr><td>Series-level bible</td><td>DIY</td><td>Built in, spans the shelf</td></tr><tr><td>Relationship mapping</td><td>No</td><td>Named character ties in the bible, plus a vine-linked idea Board</td></tr><tr><td>Research storage (PDFs, images)</td><td>Excellent</td><td>Lighter</td></tr><tr><td>Compile/export control</td><td>Deepest available</td><td>Print studio + core exports</td></tr><tr><td>Motivation tools</td><td>Word targets</td><td>Sprints, goals, quests, bests</td></tr><tr><td>Pricing</td><td>One-time per platform</td><td>$39.99 CAD one-time</td></tr><tr><td>Platforms</td><td>Mac/Win/iOS</td><td>macOS</td></tr></tbody></table></div><h2>Which Should You Choose?</h2><p>Choose Scrivener if your project leans on heavy research storage, you want maximal compile control, and you will honestly invest in learning it. Choose Bramble if your challenge is story complexity (a series, a big cast, a built world, a LitRPG system) and you want the tracking layer to exist on day one instead of being a project you build on weekends. Plenty of writers would be happy with either. The failure mode to avoid is the common one: buying Scrivener for organizational power, then never building the story-tracking system that power was supposed to enable.</p><h2>FAQ</h2><p><strong>Can I import my Scrivener project into Bramble?</strong> Export your manuscript from Scrivener to Word format and import the .docx into Bramble. Character sheets and notes move manually, since in Scrivener they live in free-form documents.</p><p><strong>Is Bramble easier to learn than Scrivener?</strong> Yes, by design. Bramble's structure comes built rather than configured, which is exactly the trade: less to set up, less to endlessly customize.</p><p><strong>Is Scrivener still worth it in 2026?</strong> For research-heavy projects and compile power users, genuinely yes. Its weaknesses are the story layer and the learning curve, and that gap is where Bramble lives.</p><p><strong>All of the organization. None of the 900-page manual.</strong> Import your manuscript, shake hands with your characters again, and feel what a story layer is like when it comes pre-assembled. Try Bramble free for 14 days. No credit card required.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/best-novel-writing-software">Best Novel Writing Software 2026: An Honest Comparison</a></li><li><a href="/blog/dabble-vs-bramble">Dabble vs Bramble: Friendly Cloud Writing or Deep Story Tracking?</a></li><li><a href="/blog/novelpad-vs-bramble">NovelPad vs Bramble: Minimalist Bible or Full Story Engine?</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>
   </div>

@@ -23,7 +23,7 @@ Three walls come up again and again in writing communities. The learning curve: 
 
 ## What Bramble Does Differently
 
-Bramble starts from the other end: for big stories, the manuscript is the easy part and the story is the hard part. So the story layer is native. Every character is a tracked entity with a record you can pin to the Board and connect with vines. Locations and storylines get the same treatment. The Series Bible spans every book on a series shelf, so Book 4 checks what Book 1 established in one click. Arc templates support planning, sprints and challenges support momentum, a Previously On recap makes re-entry instant, desk themes make the environment yours, and LitRPG authors get stat boxes linked to characters. Manuscripts import from Word, and export includes a print preview studio.
+Bramble starts from the other end: for big stories, the manuscript is the easy part and the story is the hard part. So the story layer is native. Every character is a tracked entity with its own record; locations and storylines get the same treatment. Beside them sits the Board, a corkboard for the connective tissue: pin notes and ideas as cards and string vines between them. The Series Bible spans every book on a series shelf, so Book 4 checks what Book 1 established in one click. Arc templates support planning, sprints and challenges support momentum, a Previously On recap makes re-entry instant, desk themes make the environment yours, and LitRPG authors get stat boxes linked to characters. Manuscripts import from Word, and export includes a print preview studio.
 
 What Bramble skips on purpose: Scrivener's infinite compile configurability and its research-repository depth. Focus for configurability is a real trade, and we made it with our eyes open.
 
@@ -35,7 +35,7 @@ What Bramble skips on purpose: Scrivener's infinite compile configurability and 
 | Learning curve | Steep, deep payoff | Gentle |
 | Character/location/storyline tracking | DIY from documents | Native and structured |
 | Series-level bible | DIY | Built in, spans the shelf |
-| Relationship mapping | No | Vine-linked Board |
+| Relationship mapping | No | Named character ties in the bible, plus a vine-linked idea Board |
 | Research storage (PDFs, images) | Excellent | Lighter |
 | Compile/export control | Deepest available | Print studio + core exports |
 | Motivation tools | Word targets | Sprints, goals, quests, bests |
