@@ -23,7 +23,7 @@ Ulysses has no concept of story. No character tracking, no locations, no timelin
 
 ## What Bramble Does Differently
 
-Bramble assumes the book is big and the story is the hard part. Characters are tracked entities, pinnable to a vine-linked Board. Locations and storylines are tracked. The Series Bible spans every book on the shelf. Arc templates, sprints, goals, challenges, desk themes, a Previously On recap, LitRPG stat boxes, Word import, and a print preview studio round out a tool that is unapologetically for novelists, on macOS. And Bramble is a one-time purchase, so the only thing that expires is your excuse.
+Bramble assumes the book is big and the story is the hard part. Characters are tracked entities, with a vine-linked idea Board alongside. Locations and storylines are tracked. The Series Bible spans every book on the shelf. Arc templates, sprints, goals, challenges, desk themes, a Previously On recap, LitRPG stat boxes, Word import, and a print preview studio round out a tool that is unapologetically for novelists, on macOS. And Bramble is a one-time purchase, so the only thing that expires is your excuse.
 
 ## Head to Head
 
@@ -34,7 +34,7 @@ Bramble assumes the book is big and the story is the hard part. Characters are t
 | Interface | Minimalist markdown | Full story workspace, themeable |
 | Story tracking | None | Characters, locations, storylines, bible |
 | Series support | Folders | Shelf-wide Series Bible |
-| Motivation | Goals | Sprints, goals, quests, bests |
+| Motivation | Goals | Sprints, goals, challenges, bests |
 | Pricing | Subscription ($40 to $50/yr) | $39.99 CAD one-time |
 
 ## Which Should You Choose?

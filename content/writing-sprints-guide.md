@@ -29,7 +29,7 @@ The same mechanisms explain why sprints appear in every productivity tradition u
 
 ## From Sessions to a System
 
-Sprints compound when you connect them to something larger. Daily and project word goals give each sprint a destination, personal bests make progress visible, and small challenges ("three sprints this week") turn practice into play. Bramble builds this exact loop: sprint timers with countdowns beside the manuscript, sessions feeding your goals automatically, quest-style challenges and personal bests keeping the loop rewarding, and the Previously On recap wiping out the reorientation time that usually eats a sprint's first five minutes. The tooling does not write the words. It removes every excuse standing between you and the timer, and then waits.
+Sprints compound when you connect them to something larger. Daily and project word goals give each sprint a destination, personal bests make progress visible, and small challenges ("three sprints this week") turn practice into play. Bramble builds this exact loop: sprint timers with countdowns beside the manuscript, sessions feeding your goals automatically, challenges and personal bests keeping the loop rewarding, and the Previously On recap wiping out the reorientation time that usually eats a sprint's first five minutes. The tooling does not write the words. It removes every excuse standing between you and the timer, and then waits.
 
 ## Common Sprint Failures and Fixes
 

@@ -27,7 +27,7 @@ The honest weaknesses: the learning curve is legendary and the manual runs to hu
 
 ## Dabble: The Friendly Cloud Writer
 
-Dabble pitches itself as Scrivener without the learning curve, and mostly delivers: a clean interface, drag-and-drop structure, reliable sync across desktop, web, and mobile, goal tracking with a warm community culture, and its standout Plot Grid for mapping threads across scenes. Subscription-priced across several tiers (roughly $10 to $30 monthly, less on annual billing), with a lifetime option at $699.
+Dabble pitches itself as Scrivener without the learning curve, and mostly delivers: a clean interface, drag-and-drop structure, reliable sync across desktop, web, and mobile, goal tracking with a warm community culture, and its standout Plot Grid for mapping threads across scenes. Subscription-priced across several tiers (roughly $19 to $49 monthly, less on annual billing), with a lifetime option at $699.
 
 The honest weaknesses: story notes run shallow for complex projects (text-only, no deep linking), export is basic, and the subscription keeps billing across every year a series takes. Dabble is genuinely pleasant to use. Depth is its ceiling.
 
@@ -43,11 +43,11 @@ Atticus (one-time, $147) is where manuscripts become books: professional ebook a
 
 ## Ulysses: The Beautiful Minimalist
 
-A subscription markdown editor (around $40 to $50 a year) exclusive to Mac, iPad, and iPhone. Gorgeous, fast, distraction-free, with excellent Apple-ecosystem sync. For novelists, the honest weaknesses: no story tracking of any kind, no Windows version, a library model built for writers of everything rather than builders of worlds, and if you ever stop paying, your library politely becomes read-only.
+A subscription markdown editor (about $40 a year) exclusive to Mac, iPad, and iPhone. Gorgeous, fast, distraction-free, with excellent Apple-ecosystem sync. For novelists, the honest weaknesses: no story tracking of any kind, no Windows version, a library model built for writers of everything rather than builders of worlds, and if you ever stop paying, your library politely becomes read-only.
 
 ## Bramble: For Stories That Outgrew Their Tools
 
-Bramble is a macOS writing app built around one idea: for a big book, typing is the easy part and keeping the story straight is the hard part. So the story layer is native. You track characters on the Board, a bulletin-board mind map where cards connect with vines. You track locations and storylines beside the manuscript. The Series Bible spans every book on a series shelf. Arc templates support planning, sprints and quest-style challenges support momentum, desk themes make the environment somewhere you want to be, and a Previously On recap re-orients you every time you open a book. LitRPG authors get first-class stat boxes linked to characters. Manuscripts import from Word, and export includes a print preview studio. Bramble is a one-time purchase: the Founder's Edition is $39.99 CAD for a lifetime license, not a subscription.
+Bramble is a macOS writing app built around one idea: for a big book, typing is the easy part and keeping the story straight is the hard part. So the story layer is native. You track characters, locations, and storylines beside the manuscript, and the Board, a bulletin-board mind map where idea cards connect with vines, holds the looser thinking. The Series Bible spans every book on a series shelf. Arc templates support planning, sprints and challenges support momentum, desk themes make the environment somewhere you want to be, and a Previously On recap on the shelf re-orients you before you dive back in. LitRPG authors get first-class stat boxes linked to characters. Manuscripts import from Word, and export includes a print preview studio. Bramble is a one-time purchase: the Founder's Edition is $39.99 CAD for a lifetime license, not a subscription.
 
 The honest weaknesses: Bramble is new, and it skips screenwriting, academic writing, and AI drafting on purpose. A standalone literary novel with four characters will be perfectly happy in simpler tools. Bramble earns its place when the cast passes a dozen and the series passes one book.
 

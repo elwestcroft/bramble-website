@@ -33,7 +33,7 @@ Still deciding whether you need a bible at all? Start with what a series bible i
 
 **Generic writing software with notes** (the Dabble and NovelPad class). Adjacency solved, structure shallow: text panels without entities, history, or series scope. Grade: fine until the cast passes a dozen.
 
-**Purpose-built: Bramble.** Our tool, and the reason this category page lives on our blog, so weigh the source and check every claim in a free trial. Bramble's Series Bible is native to the book and the shelf: characters, locations, and storylines are structured, linked entities (with a vine-linked Board for mapping the cast), the bible spans every book in a series, you capture beside the page, and status changes carry their history. Grade: the case for the category.
+**Purpose-built: Bramble.** Our tool, and the reason this category page lives on our blog, so weigh the source and check every claim in a free trial. Bramble's Series Bible is native to the book and the shelf: characters, locations, and storylines are structured, linked entities (with relationship ties on each profile and a vine-linked idea Board), the bible spans every book in a series, you capture beside the page, and status changes carry their history. Grade: the case for the category.
 
 ## Buying Checklist
 

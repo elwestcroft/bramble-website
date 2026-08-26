@@ -23,7 +23,7 @@ The limits show up as your story grows. Story Notes is a text panel, not a track
 
 ## What Bramble Does Differently
 
-Bramble treats the story layer as the product. Characters are structured, tracked entities, pinnable to the Board, where vines map the relationships. Locations and storylines are tracked, not noted. The Series Bible spans every book on a shelf, so you answer continuity questions in a click across a whole series. Arc templates support planning. Sprints, goals, and quest-style challenges cover the motivational ground Dabble's goals cover, and then keep going. Desk themes and the Previously On recap make sessions easy to start, and LitRPG stat boxes serve a genre Dabble does not address. Word import brings existing manuscripts in, and export includes a print preview studio. Bramble is macOS desktop software, which is the honest flip side of Dabble's everywhere-sync: your library is local files on your Mac, with no mobile or web app, though you can keep it in iCloud, OneDrive, or Google Drive for backup and rough cross-device access.
+Bramble treats the story layer as the product. Characters are structured, tracked entities, with relationship ties kept right on their bible profiles; beside them, the Board is a corkboard where idea cards connect with vines. Locations and storylines are tracked, not noted. The Series Bible spans every book on a shelf, so you answer continuity questions in a click across a whole series. Arc templates support planning. Sprints, goals, and challenges cover the motivational ground Dabble's goals cover, and then keep going. Desk themes and the Previously On recap make sessions easy to start, and LitRPG stat boxes serve a genre Dabble does not address. Word import brings existing manuscripts in, and export includes a print preview studio. Bramble is macOS desktop software, which is the honest flip side of Dabble's everywhere-sync: your library is local files on your Mac, with no mobile or web app, though you can keep it in iCloud, OneDrive, or Google Drive for backup and rough cross-device access.
 
 ## Head to Head
 
@@ -35,7 +35,7 @@ Bramble treats the story layer as the product. Characters are structured, tracke
 | Series-level bible | No | Yes, spans the shelf |
 | LitRPG support | No | Native stat boxes |
 | Devices | Desktop, web, mobile sync | macOS desktop, local files |
-| Motivation | Goals, community sprints | Sprints, goals, quests, bests |
+| Motivation | Goals, community sprints | Sprints, goals, challenges, bests |
 | Export | Basic | Print studio + exports |
 | Pricing | Subscription tiers ($699 lifetime) | $39.99 CAD one-time |
 
@@ -52,7 +52,7 @@ Export your manuscript from Dabble to Word and import the .docx into Bramble. No
 No. Bramble is a one-time purchase: the Founder's Edition is $39.99 CAD for a lifetime license.
 
 **Which is better for NaNo-style drafting months?**
-Both handle goals and sprints well. Dabble has the longer community tradition around drafting events. Bramble adds quests and personal bests on top of sprints and goals.
+Both handle goals and sprints well. Dabble has the longer community tradition around drafting events. Bramble adds challenges and personal bests on top of sprints and goals.
 
 
 **When the notes panel taps out, the bible steps in.** Bramble is for the book with forty characters, three open conspiracies, and a sequel already breathing down your neck. Try it free for 14 days, no credit card required.

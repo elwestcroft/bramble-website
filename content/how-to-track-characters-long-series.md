@@ -39,7 +39,7 @@ Here is the habit that pays for this entire guide: when the draft invents a fact
 
 ## See the Relationships, Not Just the List
 
-A list of forty names hides the thing that actually generates your plot, which is the web between them. Map the relationships visually and the problems announce themselves: the orphaned character nobody talks to, the protagonist carrying nine relationships like grocery bags, the two factions that have somehow never met. Bramble builds this into the Board, a bulletin-board mind map where every character is a pinned card and you draw connections by flicking a vine from one card to another, so "wait, have these two ever actually met?" takes a glance instead of a manuscript search.
+A list of forty names hides the thing that actually generates your plot, which is the web between them. Map the relationships visually and the problems announce themselves: the orphaned character nobody talks to, the protagonist carrying nine relationships like grocery bags, the two factions that have somehow never met. Bramble keeps named relationship ties right on each character's bible profile, so "wait, have these two ever actually met?" takes a glance instead of a manuscript search. And when you want the web itself on a wall, the Board is a bulletin-board mind map: lay out cards for your cast and flick vines between them.
 
 ## Handle Change Without Losing History
 

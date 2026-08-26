@@ -23,7 +23,7 @@ The bible is a note-taking layer rather than a tracking system. Entries are page
 
 ## What Bramble Does Differently
 
-Bramble is for the writer whose story is the complicated part. Characters, locations, and storylines are structured, tracked entities. The Board maps relationships visually with vine connections. The Series Bible spans every book on a shelf, so continuity survives across volumes. Around that core: story arc templates, writing sprints and goals, quest-style challenges, desk themes, a Previously On recap for instant re-entry, LitRPG stat boxes, Word import, and a print preview studio for export. It is macOS desktop software, local by design: your manuscripts are plain files on your Mac, and they stay yours.
+Bramble is for the writer whose story is the complicated part. Characters, locations, and storylines are structured, tracked entities. The Board is a corkboard for the looser ideas, its cards linked with vines. The Series Bible spans every book on a shelf, so continuity survives across volumes. Around that core: story arc templates, writing sprints and goals, challenges, desk themes, a Previously On recap for instant re-entry, LitRPG stat boxes, Word import, and a print preview studio for export. It is macOS desktop software, local by design: your manuscripts are plain files on your Mac, and they stay yours.
 
 ## Head to Head
 
@@ -35,7 +35,7 @@ Bramble is for the writer whose story is the complicated part. Characters, locat
 | Storyline tracking | Light | Native |
 | Platform | Web (desktop) + mobile apps | macOS desktop |
 | Offline | Mobile apps only | Yes, local files |
-| Motivation tools | Basic | Sprints, goals, quests |
+| Motivation tools | Basic | Sprints, goals, challenges |
 | LitRPG support | No | Native stat boxes |
 | Pricing | Subscription | $39.99 CAD one-time |
 

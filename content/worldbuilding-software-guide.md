@@ -25,7 +25,7 @@ Buy wrong and you get the classic failure, which we have watched happen in real 
 
 1. **Adjacency to the manuscript.** The single best predictor of whether a worldbuilding system survives contact with drafting. A fact one click from the cursor gets checked. A fact one app away gets guessed.
 2. **Fast retrieval.** Search and structure that answer a question in seconds. A beautiful entry page is worth nothing at question time, which is the only time that counts.
-3. **Linked entities.** Places connect to characters connect to events. Worlds are graphs, and flat documents lose the edges. Bramble's Board runs on the same principle: pin the entities, draw the vines between them.
+3. **Linked entities.** Places connect to characters connect to events. Worlds are graphs, and flat documents lose the edges. Bramble's Board runs on the same principle: jot the pieces as cards and draw the vines between them.
 4. **Series-scale continuity.** Facts tagged to where they appear in print, with history when they change. This is what turns worldbuilding notes into a canon you can actually defend.
 5. **Scope discipline.** A virtue of restraint: the best tool for finishing books lets you stub what the story doesn't touch, rather than presenting forty empty template fields that would like a national anthem for every village.
 

@@ -38,7 +38,7 @@ What Bramble skips on purpose: Scrivener's infinite compile configurability and 
 | Relationship mapping | No | Named character ties in the bible, plus a vine-linked idea Board |
 | Research storage (PDFs, images) | Excellent | Lighter |
 | Compile/export control | Deepest available | Print studio + core exports |
-| Motivation tools | Word targets | Sprints, goals, quests, bests |
+| Motivation tools | Word targets | Sprints, goals, challenges, bests |
 | Pricing | One-time per platform | $39.99 CAD one-time |
 | Platforms | Mac/Win/iOS | macOS |
 

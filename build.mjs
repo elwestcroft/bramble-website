@@ -129,7 +129,8 @@ const head = (parts) => `<!DOCTYPE html>
 ${ANALYTICS}
 <title>${escHtml(parts.title)}</title>
 <meta name="description" content="${escAttr(parts.desc)}">
-<link rel="canonical" href="${parts.url}">
+<link rel="canonical" href="${parts.url}">${parts.robots ? `
+<meta name="robots" content="${parts.robots}">` : ''}
 <meta property="og:type" content="${parts.ogType}">
 <meta property="og:title" content="${escAttr(parts.title)}">
 <meta property="og:description" content="${escAttr(parts.desc)}">
@@ -290,6 +291,41 @@ const privacyPage = head({
   jsonld: [],
 }) + privacyBody + FOOT;
 writeFileSync(join(ROOT, 'privacy.html'), privacyPage);
+
+// ---- thank-you (download) page: starts the DMG download, holds the visitor for the
+// one high-intent moment the trial funnel has. Noindexed; deliberately NOT in the sitemap.
+// The download URL is the unversioned latest-release asset — never link a versioned name.
+const DMG_URL = 'https://github.com/elwestcroft/bramble-releases/releases/latest/download/Bramble.dmg';
+const thankYouBody = `
+<main id="main">
+  <div class="article">
+    <a class="back" href="/">&larr; Back to Bramble</a>
+    <div class="tag">Your download</div>
+    <h1>Bramble is on its way.</h1>
+    <p><strong>The download starts in a moment.</strong> When it lands: open the file, drag Bramble into your Applications folder, and write. Your 14 days start the first time you open it. No card, nothing to cancel.</p>
+    <p class="microtrust">Download not starting? <a href="${DMG_URL}" data-evt="download_fallback_click" data-loc="thankyou">Get Bramble.dmg here</a>.</p>
+    <p class="microtrust">Bramble needs macOS 15 Sequoia or later.</p>
+    <div class="cta-block"><strong style="font-family:var(--display);font-size:19px">While it downloads: one email worth having.</strong><p class="microtrust" style="margin:10px 0 16px">Launch news, writing tips, and the occasional discount. Free on Substack, no spam, leave anytime.</p><a class="btn btn-ghost" href="https://trybramble.substack.com/subscribe" target="_blank" rel="noopener" data-evt="notify_click" data-loc="thankyou">Stay in the know</a></div>
+  </div>
+</main>
+<script>
+(function(){
+  var DMG='${DMG_URL}';
+  window.addEventListener('load',function(){
+    if(typeof gtag==='function'){gtag('event','download_start',{cta_location:'thankyou'});}
+    setTimeout(function(){window.location.href=DMG;},700);
+  });
+})();
+</script>`;
+const thankYouPage = head({
+  title: 'Your download | Bramble',
+  desc: 'Bramble is downloading. Drag it into Applications, open it, and your 14 free days begin.',
+  url: `${SITE}/thank-you`,
+  ogType: 'website',
+  jsonld: [],
+  robots: 'noindex',
+}) + thankYouBody + FOOT;
+writeFileSync(join(ROOT, 'thank-you.html'), thankYouPage);
 
 // ---- sitemap.xml + robots.txt ----
 const newest = withBody.map((a) => a.updated || a.date).filter(Boolean).sort().pop() || '';
