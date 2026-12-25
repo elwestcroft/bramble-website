@@ -1313,10 +1313,11 @@ function mdToHtml(md){
 function renderBlog(){
   const grid=document.getElementById('blog-grid');
   grid.innerHTML=ARTICLES.map(a=>{
-    const cls='post-card'+(a.body?'':' stub');
-    const more=a.body?'Read the article →':'Coming soon';
-    const click=a.body?`onclick="openArticle('${a.slug}');return false"`:'onclick="return false"';
-    const href=a.body?`/blog/${a.slug}`:'#';
+    const ready=a.body||a.page; // page: a post with its own header, so its card opens the real page
+    const cls='post-card'+(ready?'':' stub');
+    const more=ready?'Read the article →':'Coming soon';
+    const click=a.page?'':a.body?`onclick="openArticle('${a.slug}');return false"`:'onclick="return false"';
+    const href=ready?`/blog/${a.slug}`:'#';
     return `<a class="${cls}" href="${href}" ${click}><div class="tag">${a.tag}</div><h2>${a.title}</h2><p>${a.excerpt}</p><div class="more">${more}</div></a>`;
   }).join('');
 }

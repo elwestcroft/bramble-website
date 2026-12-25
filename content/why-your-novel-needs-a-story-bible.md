@@ -1,0 +1,88 @@
+---
+title: Why Your Novel Needs a Story Bible
+tag: Series
+excerpt: Dr. Watson was shot in the shoulder. One book later, it was his leg. What a story bible does for your novel, who needs one, and how to start mid-draft.
+cta:
+order: 18
+date: 2026-12-24
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
+feature: story-bible
+h1: Your novel needs a story bible.
+lede: Dr. Watson took a bullet in the shoulder. One book later, it was in his leg. A story bible keeps that sort of thing from happening to yours.
+---
+# Your novel needs a story bible.
+
+> **Short answer:** A story bible is one place for every fact your book has already told the reader: who people are, where things happen, how the rules work, and when it all took place. It stops you contradicting yourself, and it saves you rereading your own draft to find an eye colour. Start it while you’re drafting.
+
+## Good writers lose track too
+
+In [A Study in Scarlet](https://www.gutenberg.org/ebooks/244), Dr. Watson is “struck on the shoulder by a Jezail bullet.” In the next book, [The Sign of the Four](https://www.gutenberg.org/ebooks/2097), he sits nursing his wounded leg, because he’d “had a Jezail bullet through it some time before.” Then in [“The Man with the Twisted Lip”](https://www.gutenberg.org/ebooks/1661), his own wife calls him James. His name is John.
+
+Cervantes managed it inside a single book. In [Don Quixote](https://www.gutenberg.org/ebooks/996), Sancho Panza’s donkey is stolen, and a little later Sancho is riding it again with no explanation. Readers noticed. In Part Two the characters bring it up themselves, and the narrator blames the printers.
+
+If it can happen to them, it can happen to you on a Tuesday night after work.
+
+## What does a story bible do for you?
+
+**It saves your afternoon.** You need one detail from Chapter 4. You open Chapter 4, fix a comma, and come up for air somewhere around Chapter 11. With a bible, you look up the detail and go back to your scene.
+
+{{quote}}
+
+**It catches the slip before a reader does.** Somebody might finish your novel in a weekend. You’ve been writing it for a year or more. They’re going to remember the eye colour better than you do.
+
+**It gives you your head back.** Forty names, nine towns, and a magic system take up a lot of room. Put them on a page and you can think about the scene. That goes double if [you’re writing with ADHD](/blog/writing-with-adhd).
+
+## Do you really need one?
+
+It depends on the book.
+
+| You’re writing | Do you need one? |
+|---|---|
+| A short novel with a small cast | Probably not. A page of names and dates will do. |
+| A standalone with a big cast or two timelines | Yes, a small one. |
+| Book 1 of what might be a series | Yes. It’s much easier to start now than in Book 3. |
+| Fantasy, science fiction, or LitRPG | Yes. Your world has rules, and your readers will check them. |
+| Something you put down for months at a time | Yes. It’s a note to whoever picks the draft back up, and that’s you. |
+
+## What goes in it?
+
+Characters, places, rules, a timeline, and the storylines you haven’t finished yet. Beside each fact, write down the chapter it came from. There’s a six-part template you can copy in [what is a series bible](/blog/what-is-a-series-bible).
+
+The part people skip is change. Characters grow up, switch sides, and lose fingers. When a fact changes, add the new version and keep the old one, because sooner or later you’ll write a flashback.
+
+{{card}}
+
+## What if you’re already halfway through?
+
+Don’t stop to write a bible. You have a book to finish.
+
+1. Add the people in the scene you’re working on. Names and looks are enough.
+2. The next time you stop to look something up, write the answer down before you go back.
+3. Keep doing step 2.
+
+After a few weeks, you’ll have the facts you use. The rest can wait until you need them.
+
+## Where should you keep it?
+
+Wherever you’ll open it. A notebook works, and so does a spreadsheet.
+
+The thing to watch is distance. If checking a fact means leaving your scene, you’ll guess on a busy day, and that’s how a bullet moves from a shoulder to a leg.
+
+I make Bramble, so I’m biased. Its bible sits [right beside the page](/series-bible-software). Type @ and a name while you’re writing, and that mention links to the character’s record. The record lists every scene they’re in. You decide what goes in it, and nothing gets added without your say-so.
+
+If you’d like to compare a few ways of doing this, including the free ones, I wrote a guide to [series bible software](/blog/series-bible-software-buyers-guide).
+
+## FAQ
+
+**Is a story bible the same as a series bible?**
+People use the two terms loosely. A story bible usually covers one book, and a series bible carries facts from one book to the next.
+
+**Is it the same as an outline?**
+No. An outline says what you plan to write. A bible records what you’ve already written.
+
+**Do I have to fill it in before I start writing?**
+No. Write the scene first, then add whatever you made up along the way.
+
+**How long should it be?**
+Short enough that you can find things. If no scene has ever touched a fact, leave it out for now.

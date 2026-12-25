@@ -65,7 +65,7 @@ If you're weighing those up, I wrote a separate guide to [series bible software]
 No. An outline says what you plan to write. A bible records what you've already written. You'll throw parts of the outline away, and you'll keep the bible.
 
 **Do I need one for a standalone novel?**
-You can get by without one. A page of names, dates, and places still helps if the cast is large, and it's a head start if the book turns into a series.
+[You can get by without one](/blog/why-your-novel-needs-a-story-bible). A page of names, dates, and places still helps if the cast is large, and it's a head start if the book turns into a series.
 
 **How long should a series bible be?**
 Short enough that you can find things. If no scene has ever touched a fact, it can wait.

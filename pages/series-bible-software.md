@@ -47,7 +47,7 @@ It has no map maker, no public wiki pages, and no live co-writing. It runs on a 
 ## Common questions
 
 **Do I need a series to use it?**
-No. A single novel gets its own private bible. If it turns into a series later, you add a book and the bible comes along.
+No. [A single novel](/blog/why-your-novel-needs-a-story-bible) gets its own private bible. If it turns into a series later, you add a book and the bible comes along.
 
 **Can I give the bible to an editor or narrator?**
 Yes. Bramble exports it as a document called the Story Codex. For a series, each book's copy stops at the end of that book, so Book 1's won't spoil Book 3.

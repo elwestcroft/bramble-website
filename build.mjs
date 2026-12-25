@@ -79,6 +79,9 @@ const parseArticle = (file) => {
     date: meta.date || '',
     updated: meta.updated || '',
     byline: meta.byline || '',
+    feature: meta.feature || '', // name of a file in blocks/: gives the post its own header and figures
+    h1: meta.h1 || meta.title || '',
+    lede: meta.lede || '',
     body: m[2].replace(/\n+$/, '\n'),
   };
 };
@@ -88,7 +91,8 @@ const ARTICLES = readdirSync(join(ROOT, 'content'))
   .sort((a, b) => a.order - b.order);
 
 // ---- articles.js: the data the SPA (index.html) loads at runtime ----
-const spaData = ARTICLES.map(({ slug, title, tag, excerpt, body, cta, byline }) => ({ slug, title, tag, excerpt, body, cta, byline }));
+// Feature posts only exist as real pages, so the SPA gets a card that links there instead of the body.
+const spaData = ARTICLES.map(({ slug, title, tag, excerpt, body, cta, byline, feature }) => (feature ? { slug, title, tag, excerpt, page: 1 } : { slug, title, tag, excerpt, body, cta, byline }));
 writeFileSync(join(ROOT, 'articles.js'), 'window.ARTICLES = ' + JSON.stringify(spaData) + ';\n');
 
 // ---- helpers ----
@@ -159,7 +163,7 @@ ${ANALYTICS}
 ${ICON}
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentsans-latin.woff2" crossorigin>
-${STYLE}
+${STYLE}${parts.css ? `\n<style>${parts.css}</style>` : ''}
 ${parts.jsonld.map((j) => `<script type="application/ld+json">${ld(j)}</script>`).join('\n')}
 </head>
 <body>
@@ -206,7 +210,15 @@ const relatedTo = (a) => {
   return [...same, ...rest].slice(0, 3);
 };
 
+// {{name}} on its own line in a feature post becomes that figure from its blocks file
+const featureBody = (a, blocks) => a.body.split(/^\{\{(\w+)\}\}$/m).map((part, i) => {
+  if (i % 2 === 0) return mdToHtml(part);
+  if (!blocks.figures[part]) throw new Error(`${a.slug}: blocks/${a.feature}.mjs has no figure called ${part}`);
+  return blocks.figures[part];
+}).join('\n');
+
 for (const a of withBody) {
+  const blocks = a.feature ? await import(`./blocks/${a.feature}.mjs`) : null;
   const url = `${SITE}/blog/${a.slug}`;
   const cta = a.cta;
   const related = relatedTo(a);
@@ -215,6 +227,7 @@ for (const a of withBody) {
     desc: a.excerpt,
     url,
     ogType: 'article',
+    css: blocks?.css,
     jsonld: [
       {
         '@context': 'https://schema.org',
@@ -235,16 +248,21 @@ for (const a of withBody) {
       ]),
     ],
   }) + `
-<main id="main">
+<main id="main">${blocks ? `
+  ${blocks.header({ h1: escHtml(a.h1), lede: escHtml(a.lede) })}
+  <div class="sb-read" id="read">` : ''}
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">${escHtml(a.title)}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">${escHtml(a.title)}</span></nav>${blocks ? '' : `
     <div class="tag">${escHtml(a.tag)}</div>
-    <h1>${escHtml(a.title)}</h1>
+    <h1>${escHtml(a.title)}</h1>`}
     ${a.date ? `<p class="pubdate">${a.byline ? 'By ' + bylineHtml(a.byline) + ' · ' : ''}<time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated && a.updated !== a.date ? ' · Updated ' + fmtDate(a.updated) : ''}</p>` : ''}
-    ${mdToHtml(a.body)}
-    <div class="related"><h2>Related reading</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}">${escHtml(r.title)}</a></li>`).join('')}</ul></div>
-    <div class="cta-block">${cta ? `<strong style="font-family:var(--display);font-size:19px">${escHtml(cta)}</strong>` : ''}<div style="margin-top:${cta ? '16px' : '0'}"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>
+    ${blocks ? featureBody(a, blocks) : mdToHtml(a.body)}
+    <div class="related"><h2>Related reading</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}">${escHtml(r.title)}</a></li>`).join('')}</ul></div>${blocks ? `
   </div>
+  </div>
+  ${blocks.end}` : `
+    <div class="cta-block">${cta ? `<strong style="font-family:var(--display);font-size:19px">${escHtml(cta)}</strong>` : ''}<div style="margin-top:${cta ? '16px' : '0'}"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>
+  </div>`}
 </main>
 ` + FOOT;
   writeFileSync(join(ROOT, 'blog', `${a.slug}.html`), page);
