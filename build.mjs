@@ -349,11 +349,11 @@ const privacyBody = `
     <h2>What Bramble stores, and where</h2>
     <p>Your projects are non-proprietary files on your disk. They stay there. Bramble does not upload your writing to us, and there is no Bramble cloud your manuscript is copied to. If you choose to keep your library in iCloud, Dropbox, or Google Drive, that is your storage provider under their terms, not ours.</p>
     <h2>What we do collect</h2>
-    <p>Only what's needed to sell and license the app. When you buy Bramble or start a trial, our payment provider handles the transaction and we receive your email address and license status so we can support you and keep your license valid.</p>
+    <p>Only what's needed to sell and license the app. When you buy Bramble, our payment provider handles the transaction and we receive your email address and license status so we can support you and keep your license valid. The free trial runs on your Mac and doesn't ask for your name or email.</p>
     <ol>
       <li><strong>Purchase and license data.</strong> Handled by Lemon Squeezy (or any successor payment provider) acting as merchant of record. They process your payment and billing details; we never see or store your full card information. We receive your email, order, and license key status.</li>
       <li><strong>License validation.</strong> Bramble contacts the licensing service to confirm your license is active, with an offline grace period so you can keep writing without a connection. This exchanges your license key, not your writing.</li>
-      <li><strong>Update checks.</strong> Bramble checks for new versions so you get fixes and features.</li>
+      <li><strong>Update checks.</strong> Each time it opens, Bramble asks GitHub, where we publish new versions, whether there's a newer one. The request doesn't include your writing, your name, or your license key. As with any web request, GitHub can see your IP address. Nothing is downloaded until you say yes.</li>
       <li><strong>Optional support contact.</strong> If you email info@trybramble.app, we keep that correspondence to help you.</li>
     </ol>
     <h2>This website (analytics &amp; cookies)</h2>
