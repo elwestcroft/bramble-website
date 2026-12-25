@@ -14,7 +14,7 @@
 //
 // Only articles that have a `body` are emitted; stubs are skipped until written.
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -318,7 +318,7 @@ for (const p of PAGES) {
 
 // ---- every link between our own pages has to land somewhere ----
 const KNOWN = new Set(['/', '/blog', '/privacy', ...PAGES.map((p) => '/' + p.slug), ...withBody.map((a) => '/blog/' + a.slug)]);
-for (const x of [...withBody, ...PAGES]) for (const m of x.body.matchAll(/[^!]\[[^\]]+\]\((\/[^\s)#]*)/g)) if (!KNOWN.has(m[1])) throw new Error(`${x.slug}: links to ${m[1]}, which doesn't exist`);
+for (const x of [...withBody, ...PAGES]) for (const m of x.body.matchAll(/[^!]\[[^\]]+\]\((\/[^\s)#]*)/g)) if (!KNOWN.has(m[1]) && !(/\.\w+$/.test(m[1]) && existsSync(join(ROOT, m[1])))) throw new Error(`${x.slug}: links to ${m[1]}, which doesn't exist`);
 
 // ---- privacy policy (generated from the shared shell so it never drifts from index.html) ----
 const privacyBody = `
