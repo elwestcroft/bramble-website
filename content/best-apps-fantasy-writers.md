@@ -1,55 +1,78 @@
 ---
-title: Best Apps for Fantasy Writers (2026): Worldbuilding, Drafting, and Continuity
+title: Best Apps for Fantasy Writers, Sorted by Job
 tag: Comparisons
-excerpt: The best apps for fantasy writers in 2026 across drafting, worldbuilding, and continuity tracking, with honest picks for every workflow and budget.
+excerpt: Which apps help with drafting, maps, worldbuilding, and formatting a fantasy novel, what each one costs, and which combinations make sense together.
 cta:
 order: 13
 date: 2026-07-12
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# Best Apps for Fantasy Writers (2026)
+# Best Apps for Fantasy Writers, Sorted by Job
 
-> **TL;DR:** Bramble for all-in-one story organization at fantasy scale, Scrivener for DIY power, Dabble for cloud drafting, World Anvil or Campfire for dedicated wikis, Atticus for formatting the finished book. Pick by which job is currently beating you: the world, the cast, or the continuity.
+> **Short answer:** For drafting a fantasy novel with its world beside it, try Bramble on a Mac or Campfire on anything. For a large world wiki, use World Anvil. For drafting across devices, use Dabble, and for research-heavy books, Scrivener. For formatting the finished book, use Atticus. Most writers need one or two of these.
 
-Fantasy asks three jobs of you that other novelists get to skip: organizing a world, tracking a large cast, and keeping a long series consistent. Pick your app by which of those jobs is currently winning. This guide covers the real options, including our own tool, Bramble, which we built for fantasy and series writers and will therefore describe with visible enthusiasm.
+A fantasy novel comes with extra jobs. You're writing the book, and you're also running a small country with its own weather. I make one of the apps below (Bramble), so I've sorted this by job, and you can skip straight to the one that's giving you trouble.
 
-## The Quick Picks
+## Quick picks
 
-Want one home for a fantasy-scale story? **Bramble**. Want maximum manuscript control and don't mind building your own tracking? **Scrivener**. Want friendly cloud drafting? **Dabble**. Want a dedicated worldbuilding wiki beside another writing tool? **World Anvil** or **Campfire**. Finished the book and need to format it? **Atticus**.
+| Job | App | Cost |
+|---|---|---|
+| Drafting with the world beside the page, on a Mac | Bramble | CA$39.99 once |
+| Drafting and worldbuilding on any device | Campfire | Free with limits, paid plans for more |
+| A big world wiki, or a tabletop campaign | World Anvil | Free with limits, paid plans for more |
+| Drafting on several devices | Dabble | From US$19 a month |
+| Research-heavy projects | Scrivener | US$59.99 per desktop platform |
+| Formatting for ebook and print | Atticus | US$147 once |
+| Maps | Inkarnate or Wonderdraft | See their sites |
 
-## Bramble: The Story Engine
+Prices are from December 2026.
 
-We will state our bias and then try to earn it. We built Bramble because fantasy stories carry more organizational load than a general writing tool can hold: dozens of characters, invented geographies, magic systems your readers will audit like tax examiners, and a series that takes years. In Bramble, you track characters as entities and tie them together with relationships in the bible, so factions and dynamics sit in plain view instead of in your head. Locations and storylines live beside the manuscript. The Series Bible spans every book on a shelf. Arc templates help you plan, sprints and challenges keep the draft moving, and the desk themes turn the room gothic or sci-fi to match the book, which sounds cosmetic until it's 11pm and it isn't. The Previously On recap drops you back in where you left off, and Word import plus a print preview studio cover both ends of the pipeline. If the world and the series are the point, Bramble is the pick. Free 14-day trial, no card.
+## For drafting the book
 
-## Scrivener: Power for the Patient
+**Bramble** keeps your characters, places, items, and world rules in panels beside the draft. Items keep a record of who has held them, so you can check who had the cursed ring in Chapter 9. Everything is shared across a series. It has six desk themes too, including a Romantasy one and a Gothic one, for people who like their software to match the mood. It's Mac only.
 
-Scrivener remains the deepest manuscript organizer you can buy. The binder holds chapters, scenes, research, and images in one project, and compile exports to almost anything. Its limits for fantasy are two: you build the story layer yourself out of generic documents, and first you climb a learning curve with its own weather system. A strong choice if you enjoy building systems and your research runs deep. See our full Scrivener vs Bramble comparison.
+**Dabble** is a good choice if you write in different places. The Plot Grid helps with several points of view, and one project can hold a whole series with shared characters and notes.
 
-## Dabble: The Friendly Drafter
+**Scrivener** will hold everything you've ever collected about medieval bridges. It has templates for character and location sheets, and you keep them up to date yourself. I compare it more closely in [Scrivener vs Bramble](/blog/scrivener-vs-bramble).
 
-Clean, cloud-synced, and learnable in an afternoon, with the Plot Grid as its standout for mapping threads. For a fantasy-scale world its text-only story notes run shallow, and the subscription keeps billing across every year the series takes, which for fantasy is several. Best if your cast stays contained and you draft on multiple devices.
+## For building the world
 
-## World Anvil and Campfire: The Dedicated Worldbuilders
+**World Anvil** is made for depth: linked articles, layered maps, timelines, and family trees. It's popular for tabletop games as well as fiction. It has a manuscript tool, so you can draft in it. Free accounts have limits, and private worlds need a paid plan.
 
-Both put the world first. World Anvil is a deep wiki ecosystem with community features, and Campfire sells modular tools à la carte. Both do encyclopedic worldbuilding well, and both split your work across two apps: the world lives in one, the manuscript in another, and you commute between them, which is the exact commute the whole exercise was supposed to eliminate. Pick one if worldbuilding is the hobby, if you publish settings for players, or if collaborators share your canon. If the goal is finished novels, keep the bible beside the manuscript. Our story-first method explains why.
+**Campfire** splits everything into modules, like Characters, Maps, Magic, and Languages. You can pay for all of them or only the ones you want. It includes a word processor, and it runs in a browser, on the desktop, and on phones.
 
-## Atticus: The Finisher
+If you're deciding between these two and a writing app with a bible, I go into that in the [worldbuilding software guide](/blog/worldbuilding-software-guide).
 
-A pipeline pick rather than a drafting one. When the novel is done, Atticus ($147 one-time) turns it into professional print and ebook files. It pairs with any drafting tool above.
+## For maps
+
+Inkarnate and Wonderdraft are both popular map makers. A quick sketch on paper is often enough for the writer. Whatever you use, check the distances against your travel times, or someone will ride 600 miles by Thursday.
+
+## For formatting
+
+**Atticus** turns a finished manuscript into an ebook and a print PDF, and it runs on most computers. If you drafted in Bramble you can do this step there. If you drafted in Dabble, you'll need a separate tool, because it doesn't make EPUBs.
+
+## Which combinations make sense?
+
+1. On a Mac, writing a series: Bramble on its own, plus a map maker if you want one.
+2. On Windows, writing a series: Campfire on its own, or Dabble with Atticus at the end.
+3. Running a tabletop game in the same world: World Anvil for the world, and whatever you like for the novel.
+4. Spending nothing: Google Docs, a spreadsheet, and Reedsy Studio to format it.
+
+Two apps is a comfortable number. Past that, you'll be copying the same facts from place to place.
 
 ## FAQ
 
-**What app do most fantasy writers use?**
-Word, Google Docs, and Scrivener by volume, each with a sidecar of spreadsheets and notes apps. The sidecar is the problem the newer tools are competing to solve.
+**What's the best free app for fantasy writers?**
+Reedsy Studio for writing and formatting. World Anvil and Campfire both have free plans if you want worldbuilding tools, with limits on how much you can add.
 
-**What is the best app for worldbuilding?**
-For worldbuilding as its own pursuit, World Anvil or Campfire. For worldbuilding that ships novels, track the world beside the manuscript. That is Bramble's approach, and the full breakdown is in our worldbuilding software guide.
+**What's the best app for LitRPG?**
+Bramble has stat boxes that link to a character's record. If you'd prefer to use what you already have, a spreadsheet works, and there's a layout to copy in [how to track LitRPG stats](/blog/track-litrpg-stats-systems-progression).
 
-**Do I need different apps for drafting and worldbuilding?**
-The traditional answer says yes, and the traditional answer is why you pay the two-apps tax forever. Bramble's premise is that one home beats two.
+**Do I need a separate worldbuilding app?**
+Only if the world is a project of its own. If you're building it for one series, notes beside the draft are usually enough. Here's [a way to organize them](/blog/organize-fantasy-worldbuilding-notes).
 
-**What about free options?**
-Free tools ship books, and always have. Docs plus spreadsheets works right up until scale makes the manual system your bottleneck, and that is the moment a paid tool starts earning its price.
+**What do professional fantasy authors use?**
+All sorts of things, including plain Word. I don't have solid numbers on it, and I'd be suspicious of anyone who says they do.
 
-
-**Your world has seven kingdoms and one very tired custodian: you.** Bramble puts the whole realm one click from the page, so you can rule it instead of filing it. Try it free for 14 days, no credit card required.
+If your problem is keeping the world and the book in step, [try Bramble](/) for 14 days. There's no credit card, and there is a Gothic theme.

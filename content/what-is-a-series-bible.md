@@ -1,58 +1,79 @@
 ---
-title: What Is a Series Bible? (And Why You Need One by Book Two)
+title: What Is a Series Bible? (And What Goes in One)
 tag: Series
-excerpt: A series bible is the master reference for everything true in your story world. What goes in one, when to start it, and how to build a bible that prevents continuity errors.
+excerpt: A series bible records every fact your books have established. Here's what to put in one, when to start, and a simple six-part template you can copy.
 cta:
 order: 2
 date: 2026-07-02
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# What Is a Series Bible? (And Why You Need One by Book Two)
+# What Is a Series Bible? (And What Goes in One)
 
-> **TL;DR:** A series bible is the master record of everything established as true in your story world (characters, places, rules, timeline, storylines), tagged to where each fact appears in print. Start it during Book 1, capture facts the moment you invent them, and never overwrite an old truth: date the change instead.
+> **Short answer:** A series bible is a reference document that records everything your books have established as true: characters, places, world rules, timeline, and open storylines, with a note of where each fact appears. Authors use it to keep later books consistent with earlier ones. Start it while drafting Book 1.
 
-A series bible is a master reference recording everything established as true in your story world: characters and their details, locations, world rules, the timeline, and the status of every storyline, tagged to where each fact appears in print. Television writing rooms invented the form so a rotating staff could keep a show consistent. Novelists adopted it because a multi-book series has the same problem with a staff of one, and the one keeps forgetting things between seasons.
+The term comes from television. A [show bible](https://en.wikipedia.org/wiki/Bible_%28screenwriting%29) holds the established facts about the characters and the world, and it's updated as episodes add to them, so a whole room of writers can work on the same show. A novelist has the same problem with a smaller room.
 
-## What Goes in a Series Bible
+It happens to very successful novelists too. In [a 2014 Salon interview](https://www.salon.com/2014/04/28/meet_the_game_of_thrones_superfan_who_knows_westeros_better_than_george_r_r_martin/), Elio García, who runs a huge fan site and wiki for A Song of Ice and Fire, said George R. R. Martin checks details with him to avoid contradicting the earlier books. Most of us don't have an Elio, so we need a document.
 
-The working sections, in rough order of how often you'll open them:
+## What goes in a series bible?
 
-1. **Characters.** Every named character: appearance facts stated in print, relationships, motivation, and a status history (alive, located, titled, injured) with book and chapter references.
-2. **Locations.** Named places with their printed details and the travel times between them.
-3. **World rules.** Magic systems, technologies, laws, economies, and above all their constraints. This section is a list of promises you have made to strangers, in writing.
-4. **Timeline.** When events happen relative to each other, backstory included. Timeline drift is the subtlest continuity error and the hardest to fix after print.
-5. **Storylines.** Every open thread, its current state, and what each book did to it. This section is what stands between you and the dropped subplot.
-6. **Canon ledger.** The unglamorous core: facts as printed, not as intended. When your notes and your print disagree, print wins, so the bible records print.
+Here's a template. Copy these six headings into whatever you use.
 
-## When to Start One
+1. **Characters.** Looks, voice, relationships, what they want, and their current status. My guide to [tracking characters across a series](/blog/how-to-track-characters-long-series) goes deeper on this one.
+2. **Places.** Every named location, what you've said about it, and how long it takes to get to the next one.
+3. **Rules.** Magic, technology, law, religion, money. Write down the limits first, since those are what plots lean on.
+4. **Timeline.** What happened when, including backstory. "Two years before Book 1" is precise enough for most of it.
+5. **Storylines.** Each open thread and where every book left it.
+6. **Sources.** The book and chapter where each fact is stated. If your notes and the published page disagree, the page wins.
 
-During Book 1, the moment you suspect a sequel. The economics are lopsided in a way that should alarm you. Capturing a fact while drafting costs seconds. Reconstructing a bible from published books costs weeks of rereading your own work with a highlighter, and a few famous authors have ended up consulting fan wikis to find out what they themselves invented, which must be a strange afternoon. The bible you build as you go costs almost nothing. The one you build later costs a book's worth of writing time.
+A sample entry can be very short:
 
-## The Two Habits That Make a Bible Work
+| Field | Entry |
+|---|---|
+| Name | Mara Voss |
+| Eyes | Grey (Book 1, Ch. 2) |
+| Rank | Sergeant (Book 1), Captain (as of Book 2, Ch. 31) |
+| Tied to | Teo, brother. Hasn't spoken to him since Book 1 |
+| Status | Alive, in Harrow, broken left wrist (Book 2, Ch. 40) |
 
-**Capture at creation.** When the draft invents a fact, record it in the same session. Deferred record-keeping is abandoned record-keeping, and it defers very smoothly.
+That's enough to write her next scene.
 
-**Version the truth.** Do not overwrite facts when they change. Date the changes. A duke who dies in Book 3 should show as alive through Book 2 and dead after chapter 31, because "what did readers know at that point" is the question you will ask more than any other.
+## When should you start one?
 
-## Document, Wiki, or Dedicated Tool?
+When you think there might be a second book. (If you're at that point, here's [how to plan a series](/blog/how-to-plan-a-book-series).) Adding a fact while you draft takes seconds. Rebuilding a bible from finished books means rereading all of them with a highlighter.
 
-A bible can live in a Word document, a wiki, a spreadsheet, or purpose-built software, and the deciding factor is retrieval speed at the moment of drafting. A document scrolls. A wiki lives in a browser tab, with the rest of the internet. A spreadsheet handles facts and loses the prose context. All of them share one structural flaw: they sit outside the manuscript, so consulting them costs a context switch, and under deadline you quietly stop paying it.
+If you're already several books in, start with the characters and places in your current draft and add older facts as you need them. A partial bible is still useful on day one.
 
-Purpose-built tools fix the location problem. In Bramble, the Series Bible is part of the book itself: characters, locations, and storylines live one click from the page as structured records, with world rules and lore kept in notes and custom fields beside them. You capture where you write, and the bible travels with the series across every volume on the shelf. Our buyer's guide to series bible software covers the full decision.
+## How do you keep it up to date?
+
+Two habits cover most of it.
+
+Add facts in the same session you invent them. If you leave it for later, you'll be guessing about your own book.
+
+And when something changes, add a new dated line and leave the old one. A character who dies in Book 3 was still alive in Book 2, and sooner or later you'll write a flashback.
+
+## What should you keep it in?
+
+A Word document is fine to begin with and gets slow to search as it grows. Spreadsheets are good for facts and weak on relationships. A wiki handles links well, but it's a separate place to go while you're drafting. Dedicated apps put the bible next to the manuscript.
+
+If you're weighing those up, I wrote a separate guide to [series bible software](/blog/series-bible-software-buyers-guide). Bramble, the app I make, has [a bible with four sections](/series-bible-software) (Cast, Places, Items, and Rules) that every book in a series shares.
 
 ## FAQ
 
-**Do I need a series bible for a standalone novel?**
-A lighter version, often called a story bible, pays off for any novel with a large cast or a built world. If a sequel is even possible, build it properly from the start.
-
 **Is a series bible the same as an outline?**
-No. An outline plans what will happen; a bible records what is established. Outlines are disposable, bibles are permanent, and a mature series leans far harder on the bible.
+No. An outline says what you plan to write. A bible records what you've already written. You'll throw parts of the outline away, and you'll keep the bible.
+
+**Do I need one for a standalone novel?**
+You can get by without one. A page of names, dates, and places still helps if the cast is large, and it's a head start if the book turns into a series.
 
 **How long should a series bible be?**
-As short as completeness allows. A bible is a retrieval tool, not a creative work, and every entry no scene touches is weight without value.
+Short enough that you can find things. If no scene has ever touched a fact, it can wait.
 
-**Is there a series bible template?**
-The six sections above are the template. In Bramble they exist as structured tracking out of the box, which beats any document template because the entries link to each other and to the manuscript.
+**What's the difference between a story bible and a series bible?**
+People use the two terms loosely. A story bible usually covers one book, and a series bible carries facts from one book to the next.
 
+**Can I share it with an editor or co-writer?**
+Yes, and it's a kind thing to send a copyeditor. Bramble can export a series bible as a document called the Story Codex, which stops at the end of its own book so it won't spoil the next one.
 
-**Somewhere out there, a reader is fact-checking you.** Give them nothing. Bramble builds the bible into the book, so canon stays one click from the page and the receipts stay yours. Try it free for 14 days, no credit card required.
+If you want to try building one beside your draft, [Bramble](/) is free for 14 days with no credit card. The six headings above will work just as well in a notebook.

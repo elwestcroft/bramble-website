@@ -1,52 +1,91 @@
 ---
-title: Scrivener Alternatives (2026): 7 Options by What Actually Drove You Away
+title: Scrivener Alternatives: Pick by Why You're Leaving
 tag: Comparisons
-excerpt: The best Scrivener alternatives in 2026, organized by the reason you're leaving: the learning curve, the missing story tracking, the sync, or the aging interface.
+excerpt: The best Scrivener alternative depends on what bugged you: the learning curve, syncing, the lack of story tracking, or the price. Free options included.
 cta:
 order: 15
 date: 2026-07-13
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# Scrivener Alternatives (2026): Choose by What Drove You Away
+# Scrivener Alternatives: Pick by Why You're Leaving
 
-> **TL;DR:** Pick by your complaint. Never learned it: Bramble or Dabble. No story tracking: Bramble. The sync scared you: Dabble or NovelPad. It feels old: Ulysses or Bramble. You only kept it for compile: Atticus. Free: Manuskript or Reedsy Studio.
+> **Short answer:** If Scrivener was too complicated, try Dabble. If syncing worried you, try Dabble or NovelPad. If you wanted it to track characters and a series, try Bramble on a Mac or NovelPad on Windows. If you only used it to format books, try Atticus. For free, try Reedsy Studio or Manuskript.
 
-The best Scrivener alternative depends on which of Scrivener's problems sent you searching. Writers leave for four distinct reasons: the learning curve, the missing story tracking, the sync, or plain interface fatigue. Different reasons point to different tools, so this guide is organized by the complaint rather than by a ranked list, since you already know your complaint.
+Scrivener is good software, and it isn't for everyone. Since people leave it for different reasons, a ranked list wouldn't be much help. Find your complaint below. One of the apps here, Bramble, is mine.
 
-## "I never learned it" → Bramble or Dabble
+## "It was too much to learn"
 
-The most common Scrivener story: you bought it for the power and used it as an expensive folder tree, because the power lived behind a manual longer than your manuscript. If what you wanted was organization without the curriculum, there are two paths. **Bramble** (our tool, bias declared) hands you the organizational depth pre-built: character, location, and storyline tracking, a Series Bible, and arc templates exist on day one instead of being systems you construct. **Dabble** gives you a gentler version of the manuscript side: clean drafting, drag-and-drop structure, the Plot Grid, and lighter story depth.
+**Dabble** is the easiest one to settle into. It has chapters and scenes you can drag around, a Plot Grid, and goals. It costs US$19 to $49 a month, or less if you pay by the year.
 
-## "It never tracked my story" → Bramble
+**Bramble** is also simpler than Scrivener, mostly because it only does novels. The character records, storylines, and export formats are already set up when you open it.
 
-Scrivener organizes documents brilliantly and knows nothing about stories. Characters, world rules, and continuity live in whatever DIY system you assemble, and the assembly is left as an exercise for the reader. If that gap sent you searching, you want the story layer native. Bramble was built on exactly this gap: tracked characters in a visual relationship web, locations, storylines, a bible that spans a whole series shelf, and stat boxes linked to characters for LitRPG authors. The full head-to-head is in Scrivener vs Bramble.
+Before you leave, though, try ignoring most of Scrivener. You can write a whole novel with the binder and the editor and never open Compile until the end.
 
-## "The sync scared me" → Dabble or NovelPad
+## "Syncing made me nervous"
 
-Scrivener has no native cloud sync, and syncing projects through Dropbox carries documented conflict risks that community forums discuss the way sailors discuss storms. If you write across devices, leaving is rational. **Dabble** is the strongest answer: true cloud sync across desktop, web, and mobile. **NovelPad** offers a calmer, lighter option, browser-based on desktop with mobile apps that write offline. The trade cuts both ways: cloud tools want subscriptions and a connection, while local tools like Scrivener and Bramble keep your manuscript on your machine, where it belongs to you.
+Scrivener relies on services like Dropbox to move projects between computers. Its makers publish [clear instructions](https://scrivener.tenderapp.com/help/kb/cloud-syncing/using-scrivener-with-cloud-sync-services) and say no syncing method is completely reliable. If you follow the steps you'll probably be fine. If you'd like to stop thinking about it, use an app with sync built in.
 
-## "It just feels old" → Ulysses or Bramble
+**Dabble** syncs across computers and phones, and keeps working offline.
 
-If the complaint is the aging, cluttered interface, the answer depends on platform and needs. On Mac and iOS, **Ulysses** is the most refined writing environment money rents, at the cost of zero story features. Story-focused and modern, **Bramble** takes interface seriously in the opposite direction: a macOS workspace with desk themes that make the environment fit the book.
+**NovelPad** has a desktop app that works offline and an optional paid cloud service for syncing.
 
-## "I only needed it for compile" → Atticus
+Bramble isn't the answer to this one. It keeps your books as files on your Mac, and you'd be using iCloud Drive or something like it to move them.
 
-Some Scrivener users keep it around for compile alone, the way you keep a specific screwdriver. If formatting was the value, skip the middleman: **Atticus** ($147 one-time) produces professional print and ebook files and pairs with any drafting tool.
+## "It didn't keep track of my story"
 
-## The Free Answers
+Scrivener has templates for character sheets, and filling them in is up to you. If you were hoping for more, there are two I'd look at.
 
-**Manuskript** (open-source, Scrivener-like organization) and **Reedsy Studio** (free web drafting and formatting) are the credible zero-cost paths. Both are usable, both trail the paid tools in polish and depth, and at the price that is a fair trade.
+**Bramble** links each name in your draft to a record, lists the scenes that person is in, and shares it all across a series. It costs CA$39.99 once and needs a Mac.
+
+**NovelPad** finds your characters by reading the text, nicknames and all. It runs on Mac, Windows, and Linux, and costs US$89 for the desktop version. I compare the two in [NovelPad vs Bramble](/blog/novelpad-vs-bramble).
+
+## "I just want a nicer place to write"
+
+**Ulysses** is beautiful and simple, on Mac, iPad, and iPhone, for US$39.99 a year. On Windows, have a look at **iA Writer**.
+
+## "I only kept it for Compile"
+
+**Atticus** makes ebook and print files from templates for a single payment of US$147. It runs on Mac, Windows, Linux, and Chromebooks.
+
+Bramble makes EPUBs and print-ready PDFs as well, so on a Mac you may not need a second app.
+
+## "I'd like it to be free"
+
+**Reedsy Studio** is free for writing and formatting, and it works in a browser. Some planning tools cost extra.
+
+**Manuskript** is free and open source, with an outliner and places for characters and plots. It's the closest in spirit to Scrivener. The project says it's still in development, so keep backups.
+
+## Everything in one table
+
+| | Price | Platforms | Main reason to switch |
+|---|---|---|---|
+| Dabble | US$19 to $49 a month, or US$699 lifetime | Browser, desktop, mobile | Easy to learn, syncs |
+| Bramble | CA$39.99 once | Mac | Series and character tracking |
+| NovelPad | US$89 once, US$349 lifetime, or US$15 a month | Browser, Mac, Windows, Linux | Automatic character tracking |
+| Ulysses | US$39.99 a year | Mac, iPad, iPhone | Clean writing space |
+| Atticus | US$147 once | Most computers | Formatting |
+| Reedsy Studio | Free, with paid add-ons | Browser | Price |
+| Manuskript | Free | Desktop | Price, open source |
+
+Prices are from each company's site in December 2026.
+
+## How do you move your project?
+
+Compile your manuscript to a Word document, then import it into the new app. Notes, research, and metadata usually need to be copied by hand. Keep the old project somewhere safe until the new book is finished.
 
 ## FAQ
 
-**What is the closest one-to-one Scrivener replacement?**
-Nothing replicates Scrivener exactly; its configurability is unique. Manuskript comes closest structurally for free. Bramble covers the organizational intent with less setup.
+**Is there anything exactly like Scrivener?**
+Not that I know of. Manuskript has a similar layout. Nothing I've looked at matches Compile for flexibility.
 
-**Can I export my Scrivener projects?**
-Yes: compile to .docx and import into your new tool (Bramble imports Word files directly). Binder notes and metadata migrate manually everywhere.
+**What's the best Scrivener alternative for Windows?**
+Dabble or NovelPad. Bramble is Mac only.
 
-**Is Scrivener worth relearning instead of switching?**
-If your projects are research-heavy and compile-dependent, possibly yes. If the gap was story tracking, relearning will not fix it. The feature does not exist to learn.
+**What's the best Scrivener alternative for Mac?**
+Bramble for a series or a big cast, and Ulysses for a simple writing space.
 
+**Should I just stay with Scrivener?**
+If you use the research tools or rely on Compile, probably. There's a full side-by-side in [Scrivener vs Bramble](/blog/scrivener-vs-bramble).
 
-**You bought Scrivener for the organization.** This time, get organization that arrives already assembled. Try Bramble free for 14 days. No credit card, no manual, no folder tree of shame.
+If story tracking was your complaint and you're on a Mac, [import your book into Bramble](/) and look at what it finds. The trial is 14 days, with no credit card and no manual to read first.

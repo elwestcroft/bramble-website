@@ -41,11 +41,11 @@
   })();
 </script>
 <!-- consent+analytics:end -->
-<title>Bramble | Novel writing software for stories that outgrew their tools</title>
+<title>Novel Writing Software for Mac, Pay Once | Bramble</title>
 <meta name="description" content="Bramble is novel-writing software that keeps every character, plot thread, and world detail in one place, beside the page. Built for fantasy, LitRPG, and series writers on macOS.">
 <link rel="canonical" href="https://trybramble.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bramble | Novel writing software for stories that outgrew their tools">
+<meta property="og:title" content="Novel Writing Software for Mac, Pay Once | Bramble">
 <meta property="og:description" content="Bramble is novel-writing software that keeps every character, plot thread, and world detail in one place, beside the page. Built for fantasy, LitRPG, and series writers on macOS.">
 <meta property="og:url" content="https://trybramble.app/">
 <meta property="og:site_name" content="Bramble">
@@ -54,7 +54,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://trybramble.app/img/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bramble","operatingSystem":"macOS","applicationCategory":"Productivity","description":"Novel writing software that keeps every character, plot thread, and world detail organized in one place, beside the page. Built for fantasy, LitRPG, and series writers.","url":"https://trybramble.app/","image":"https://trybramble.app/img/og.jpg","offers":{"@type":"Offer","name":"Founder Edition","price":"39.99","priceCurrency":"CAD","description":"One-time purchase, lifetime access. 14-day free trial available."},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bramble","operatingSystem":"macOS","applicationCategory":"Productivity","description":"Novel writing software that keeps every character, plot thread, and world detail organized in one place, beside the page. Built for fantasy, LitRPG, and series writers.","url":"https://trybramble.app/","image":"https://trybramble.app/img/og.jpg","offers":{"@type":"Offer","name":"Founder Edition","price":"39.99","priceCurrency":"CAD","description":"One-time purchase, lifetime access. 14-day free trial available."},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"founder":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","url":"https://trybramble.app/about"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Bramble?","acceptedAnswer":{"@type":"Answer","text":"Bramble is novel writing software that keeps characters, locations, storylines, and world rules organized in one place, beside the page. It is built for fantasy writers, LitRPG authors, series writers, and anyone whose story outgrew their tools."}},{"@type":"Question","name":"Can I import my existing manuscript?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bramble imports Word (.docx), EPUB, HTML, Markdown, and plain text, so your book arrives with its chapters intact and zero copy-paste penance. Scrivener compiles to EPUB and Ulysses speaks Markdown, so both import directly. Bramble also proposes the cast and places it finds on the way in; nobody joins your bible without your say-so. A one-pass Tidy Up sweeps out the double spaces and tab indents that an old draft drags in."}},{"@type":"Question","name":"What happens when the trial ends?","acceptedAnswer":{"@type":"Answer","text":"It just ends. No card was taken, so nothing gets charged and nothing needs canceling. Your books stay open to reread anytime; editing waits until you buy. Everything picks up right where you left it."}},{"@type":"Question","name":"What does \"lifetime\" mean in the Founder Edition?","acceptedAnswer":{"@type":"Answer","text":"The lifetime of Bramble's core product: every current and future core feature, one writer, forever. Test it first with the 14-day free trial, and if you buy and change your mind, our payment provider Lemon Squeezy offers a 30-day refund policy."}},{"@type":"Question","name":"Is my writing private?","acceptedAnswer":{"@type":"Answer","text":"Your manuscript is your manuscript. Bramble is a writing tool, not an AI that trains on your book. The app phones home for exactly two things — updates and your license key — and neither call carries a single word of your writing. There is no server for your book to reach; we never built one."}},{"@type":"Question","name":"Does Bramble work offline? Is it Mac-only?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bramble is a macOS app and your manuscripts are plain files on your Mac, so you can write on a plane, in a cabin, anywhere. We recommend keeping your library folder in iCloud, Dropbox, or Google for redundancy."}},{"@type":"Question","name":"What do I need to run Bramble?","acceptedAnswer":{"@type":"Answer","text":"A Mac running macOS 15 Sequoia or later. That's the whole list."}}]}</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
@@ -322,6 +322,11 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 .article table td:first-child,.article table th:first-child{color:var(--text);font-weight:500}
 .article .cta-block{margin-top:48px;background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px}
 .pubdate{font-size:13.5px;color:var(--text-soft);margin:-16px 0 26px}
+.article.page h1{margin:0 0 18px;text-wrap:balance}
+.article.page .lede{color:var(--text-soft);margin:0}
+.page-cta{margin:26px 0 38px}
+.page-shot{margin:28px 0}
+.page-shot img{display:block;width:100%;height:auto;border:1px solid var(--hairline);border-radius:12px}
 .related{margin-top:44px}
 .related ul{list-style:none;margin:10px 0 0}
 .related li{margin:9px 0}
@@ -1109,6 +1114,10 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
       <a href="#pricing" onclick="goSection('pricing');return false">Pricing</a>
       <a href="/blog" onclick="go('blog');return false">Blog</a>
       <a href="#faq" onclick="goSection('faq');return false">Support</a>
+      <a href="/series-bible-software">Series bible</a>
+      <a href="/litrpg-writing-software">LitRPG</a>
+      <a href="/book-formatting-software">Formatting</a>
+      <a href="/about">About</a>
       <a href="/privacy" onclick="if(window.brambleOpenConsent){brambleOpenConsent();return false}">Cookie choices</a>
       <a href="/privacy">Privacy</a>
       <a class="ig" href="https://instagram.com/trybramble" target="_blank" rel="noopener" aria-label="Bramble on Instagram (@trybramble)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg></a>
@@ -1268,7 +1277,7 @@ window.addEventListener('resize', onScroll);
 
 function mdToHtml(md){
   const lines=md.split('\n'); let html=''; let inList=false; let para=[]; let tbl=[]; let quote=[];
-  const inline=s=>s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+  const inline=s=>s.replace(/\[([^\[\]]+)\]\((\/[^\s)"]*|https:\/\/[^\s)"]+|mailto:[^\s)"]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
   const flush=()=>{ if(para.length){ html+='<p>'+inline(para.join(' '))+'</p>'; para=[]; } };
   const closeList=()=>{ if(inList){ html+='</ol>'; inList=false; } };
   const flushQuote=()=>{ if(quote.length){ html+='<blockquote>'+quote.map(inline).join('<br>')+'</blockquote>'; quote=[]; } };
@@ -1314,7 +1323,7 @@ function renderBlog(){
 function renderArticle(slug){
   const a=ARTICLES.find(x=>x.slug===slug);
   if(!a||!a.body) return null;
-  document.getElementById('article-body').innerHTML='<div class="tag">'+a.tag+'</div><h1>'+a.title+'</h1>'+mdToHtml(a.body);
+  document.getElementById('article-body').innerHTML='<div class="tag">'+a.tag+'</div><h1>'+a.title+'</h1>'+(a.byline?'<p class="pubdate">By <a href="/about">'+a.byline.replace(',','</a>,')+'</p>':'')+mdToHtml(a.body);
   document.getElementById('article-cta').innerHTML=(a.cta?'<strong style="font-family:var(--display);font-size:19px">'+a.cta+'</strong>':'')+'<div style="margin-top:'+(a.cta?'16px':'0')+'"><a class="btn" href="#pricing" data-evt="trial_cta_click" data-loc="article" onclick="goSection(\'pricing\');return false">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div>';
   setBreadcrumb(a);
   return a;

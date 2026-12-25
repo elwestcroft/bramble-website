@@ -1,56 +1,72 @@
 ---
-title: Ulysses vs Bramble: Minimalist Prose Tool or Novelist's Story Engine?
+title: Ulysses vs Bramble for Writing a Novel
 tag: Comparisons
-excerpt: Ulysses vs Bramble compared: writing philosophy, platform support, story organization, and which tool serves novelists versus writers of everything.
+excerpt: Ulysses is a beautiful writing app for Mac, iPad, and iPhone. Bramble is built for novels with lots to track. How they differ on price and features.
 cta:
 order: 12
 date: 2026-07-11
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# Ulysses vs Bramble: Minimalist Prose Tool or Novelist's Story Engine?
+# Ulysses vs Bramble for Writing a Novel
 
-> **TL;DR:** Ulysses is the most polished blank page on Apple platforms and has no concept of story. Bramble is story machinery for novelists on macOS, bought once instead of rented. Prose in many forms: Ulysses. One big story to manage: Bramble.
+> **Short answer:** Ulysses is a calm, polished writing app for Mac, iPad, and iPhone, and it suits people who write many kinds of things. Bramble is a Mac app made for novels, with character records, storyline tracking, and a shared series bible. If you write on an iPad, choose Ulysses. If your story is hard to keep straight, choose Bramble.
 
-Ulysses and Bramble barely compete, which is exactly why the comparison is useful. Ulysses is a beautiful markdown environment for Apple users who write everything: essays, articles, journals, and yes, novels. Bramble is a novelist's tool where the machinery of fiction (characters, worlds, storylines, series continuity) is the product. If your writing life is prose in many forms on Mac and iOS, Ulysses is superb. If your writing life is one big story that needs managing, Ulysses hands you a lovely blank page and wishes you the very best.
+These two don't compete much. Plenty of novels have been written in Ulysses, and it was never meant to track your plot. I make Bramble, and I'd still point a lot of writers to Ulysses.
 
-## What Ulysses Gets Right
+## Who is Ulysses for?
 
-Ulysses may be the most polished writing app on any platform: fast, gorgeous, distraction-free in the way other apps only claim to be, with a unified library, excellent iCloud sync across Mac, iPad, and iPhone, flexible export, and goals. The subscription (around $40 to $50 a year) buys continuous refinement. As a place to produce clean prose, it has few equals.
+Somebody who writes essays, blog posts, and the odd novel, and wants them all in one tidy library. It syncs through iCloud, so a paragraph you start on your phone is waiting on your Mac.
 
-## Where Ulysses Leaves Novelists Alone
+You write in plain text with light markup, and the formatting happens at export. It has a grammar and style check that covers more than 20 languages, writing goals with deadlines, and direct publishing to WordPress, Ghost, Medium, and Micro.blog. It exports to PDF, Word, and ebook.
 
-Ulysses has no concept of story. No character tracking, no locations, no timelines, no series structure. A novel is a folder of sheets, and every organizational system is one you invent from groups and keywords. There is no Windows version at all, and the subscription is the most common complaint among its own users: stop paying, and your library politely becomes read-only, a museum of your own work. For an essayist the minimalism is freedom. For the author of a five-book epic it means the entire continuity apparatus lives somewhere else, which is the scattered-tools problem wearing a beautiful interface.
+For a novel, you'd make a group for the book and a sheet for each scene. Notes about characters are more sheets. That's a perfectly good system for a book with a small cast.
 
-## What Bramble Does Differently
+## Who is Bramble for?
 
-Bramble assumes the book is big and the story is the hard part. Characters are tracked entities, with a vine-linked idea Board alongside. Locations and storylines are tracked. The Series Bible spans every book on the shelf. Arc templates, sprints, goals, challenges, desk themes, a Previously On recap, LitRPG stat boxes, Word import, and a print preview studio round out a tool that is unapologetically for novelists, on macOS. And Bramble is a one-time purchase, so the only thing that expires is your excuse.
+Somebody whose book has outgrown that. Characters, places, items, and world rules each have records beside the page. Records link to the scenes they appear in, and every book in a series shares them. There are storyline tracks for planning, sprints for getting words down, and a design studio that makes ebook and print files.
 
-## Head to Head
+There's more on the screen because of it. Focus Mode hides the panels when you only want the page, but if a very plain window is what helps you write, Ulysses has the edge.
+
+## Side by side
 
 | | Ulysses | Bramble |
 |---|---|---|
-| Built for | Writers of everything | Novelists specifically |
-| Platforms | Mac, iPad, iPhone | macOS |
-| Interface | Minimalist markdown | Full story workspace, themeable |
-| Story tracking | None | Characters, locations, storylines, bible |
-| Series support | Folders | Shelf-wide Series Bible |
-| Motivation | Goals | Sprints, goals, challenges, bests |
-| Pricing | Subscription ($40 to $50/yr) | $39.99 CAD one-time |
+| Price | US$5.99 a month or US$39.99 a year | CA$39.99, one time |
+| Devices | Mac, iPad, iPhone | Mac only (macOS 15 or later) |
+| Sync | iCloud, built in | Keep the folder in iCloud Drive or similar |
+| Character and place records | No, use your own sheets | Yes |
+| Series | Groups and folders | Shared bible across books |
+| Grammar check | Yes | Revision lenses for things like adverbs and echoes, with no full grammar checker |
+| Blog publishing | Yes | No |
+| Ebook and print | Ebook and PDF | EPUB and print-ready PDF with trim sizes |
 
-## Which Should You Choose?
+Ulysses prices are for the US as of December 2026. The App Store shows your local price.
 
-Choose Ulysses if you live in the Apple ecosystem, write in many forms, and want the most refined blank page money rents. Choose Bramble if the blank page was never the problem, the four hundred story facts orbiting it were. Both are Mac-first tools, so the real question is not platform but whether you need story machinery or just a beautiful page.
+## What happens when you stop paying?
+
+Ulysses is subscription only. When a subscription lapses the app goes read-only, and you can still export your work.
+
+Bramble is a one-time purchase. If you try it and don't buy it, your books stay readable and you can still export them.
+
+## Could you use both?
+
+Yes, and it's a sensible setup. Write on your phone or iPad in Ulysses, then export to Word and bring the chapters into Bramble when you're back at the Mac. Just decide which app holds the real copy of the manuscript, and stick with it.
 
 ## FAQ
 
+**Is Ulysses good for writing a novel?**
+Yes, particularly for a standalone with a manageable cast. You'll be making your own system for notes.
+
 **Is there a Ulysses alternative for Windows?**
-For minimalist prose on Windows, iA Writer is the usual answer. Bramble is macOS-only, so it is not a Windows option; on Mac, it is the story-organization pick.
+For a similar clean, plain-text feel, iA Writer has a Windows version. Bramble won't help here, since it's Mac only.
 
-**Can I import Ulysses projects into Bramble?**
-Export to .docx from Ulysses and import into Bramble.
+**Can I import from Ulysses into Bramble?**
+Yes. Export your book as a Word file and import that.
 
-**Can a minimalist tool handle a novel?**
-Plenty of novels have shipped from minimalist tools. The cost appears at scale: a series, a cast, and a world need tracking somewhere, and "somewhere" has a way of becoming everywhere.
+**Which is cheaper?**
+Ulysses costs less for the first few months. After that Bramble does, because you've stopped paying.
 
+If you want to compare more than two, here are [six novel writing apps side by side](/blog/best-novel-writing-software).
 
-**The blank page was never the problem. The 400 facts orbiting it were.** Bramble handles the facts so the page stays the fun part. Try it free for 14 days, no credit card required.
+If your notes about the book are now longer than the book, [give Bramble a try](/). It's 14 days, no credit card.

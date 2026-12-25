@@ -1,53 +1,70 @@
 ---
-title: Writing Sprints: How Timed Sessions Beat Waiting for Motivation
+title: Writing Sprints: What They Are and How to Run One
 tag: Productivity
-excerpt: How writing sprints work, why timed sessions outperform waiting for motivation, and how to build a sprint practice with timers, goals, and personal bests.
+excerpt: A writing sprint is a short timed session with no editing allowed. How long to go, how to run one, and what to do when you keep fixing typos anyway.
 cta:
 order: 6
 date: 2026-07-05
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# Writing Sprints: How Timed Sessions Beat Waiting for Motivation
+# Writing Sprints: What They Are and How to Run One
 
-> **TL;DR:** A sprint is 15 to 30 timed minutes with one rule: words go forward and editing waits. Set a target before you start, forbid the backspace, and record the number at the bell. Connect sprints to goals and history, and the trick becomes a practice.
+> **Short answer:** A writing sprint is a short timed session, usually 10 to 30 minutes, where you write without stopping to edit. Pick a scene, set a timer, keep going until it rings, and note how many words you wrote. Take a proper break before starting another. It's a good way to get past the blank page.
 
-A writing sprint is a short, timed writing session (commonly 15 to 30 minutes) with one rule: words go forward and editing waits. Sprints work because they flip the usual order of operations. You do not wait for motivation to start writing. You start writing, and motivation shows up around minute eight, looking a little sheepish about the delay. The timer manufactures the momentum you were planning to wait for.
+Sprints work for a pretty ordinary reason. "Write the novel" is a terrible item on a to-do list, and "write for fifteen minutes" is a manageable one. Once you've started, carrying on is easier.
 
-## Why Sprints Work
+You don't need an app for this. A phone timer is fine, and so is the oven.
 
-Three mechanisms, all of them boring and all of them effective. **Bounded commitment:** "write the novel" is unstartable, "write for twenty minutes" is startable, and starting is most of the battle. **Deferred judgment:** the no-editing rule silences your inner critic by appointment. You are not writing badly; you are sprinting, and cleanup has its own slot on the calendar. **Fast feedback:** a sprint ends with a number, and a number that arrives within the hour beats a payoff that arrives at publication, as every abandoned manuscript in every drawer quietly attests.
+## How do you run a writing sprint?
 
-The same mechanisms explain why sprints appear in every productivity tradition under different names, and why ADHD writing communities swear by them: bounded, visible, low-stakes units of work are the format the brain says yes to. (More in our writing with ADHD guide.)
+1. **Pick a length.** Try 15 minutes the first time. If that feels long, do 10.
+2. **Pick one thing to write.** A scene, a conversation, the bit where the door opens. Decide before the timer starts, or you'll spend the first five minutes deciding.
+3. **Go, and leave the mistakes in.** When you don't know something, use a bracket and keep moving: [HER NAME], [WHAT ARE BOATS MADE OF].
+4. **Stop when it rings.** Write down your word count and one line about what comes next.
+5. **Take a break.** Get up, get some water, look at a tree. Then decide if you want another one.
 
-## How to Run a Sprint
+Those brackets are the part I'd push hardest. They let you skip a question without losing track of it, and you can search for "[" when you edit. Bramble has a lens that highlights every bracket you've left behind, and it reminds you about them before you export.
 
-1. **Pick the unit.** Twenty to 25 minutes is the popular default. Drafting-heavy writers often prefer 15, deep-focus writers 45. Experiment for a week and keep whichever one you actually finish.
-2. **Set the target before starting.** A scene, a beat, or a word count. A vague sprint leaks. A targeted sprint lands.
-3. **Start the timer and forbid the backspace.** Typos stay. Bracketed placeholders ([HER NAME], [FIX THIS]) absorb every research urge, because research mid-sprint is procrastination with a library card.
-4. **Stop at the bell and record the number.** The record is the point. A visible history of sessions is what turns sprints from a trick into a practice.
-5. **Rest for real, then repeat if you have another in you.** Two honest sprints beat four depleted ones.
+## How long should a sprint be?
 
-## From Sessions to a System
+The longest you can go without editing. For some people that's 10 minutes and for others it's 45. If you keep going back to fix sentences, make the sprint shorter and see if that helps.
 
-Sprints compound when you connect them to something larger. Daily and project word goals give each sprint a destination, personal bests make progress visible, and small challenges ("three sprints this week") turn practice into play. Bramble builds this exact loop: sprint timers with countdowns beside the manuscript, sessions feeding your goals automatically, challenges and personal bests keeping the loop rewarding, and the Previously On recap wiping out the reorientation time that usually eats a sprint's first five minutes. The tooling does not write the words. It removes every excuse standing between you and the timer, and then waits.
+| Length | Good for |
+|---|---|
+| 10 minutes | Bad days, first sprint in a while, lunch breaks |
+| 15 to 20 minutes | Most drafting |
+| 25 minutes | Matching a standard Pomodoro timer |
+| 45 minutes | Long scenes, when you already know what happens |
 
-## Common Sprint Failures and Fixes
+## What if it isn't working?
 
-**"I edit anyway."** Shrink the sprint until the no-editing rule is survivable. Ten disciplined minutes beat thirty contested ones. **"My numbers make me feel bad."** Compare sessions to your own baseline, never to strangers on the internet, whose numbers are self-reported anyway. A sprint's only competitor is the blank page it beat. **"I sprint, then vanish for two weeks."** Normal, and survivable. Build for cheap returns (recaps, visible goals waiting patiently) rather than perfect streaks. The practice that forgives gaps is the practice that outlives them.
+**You keep editing.** Turn your screen brightness down, or write with the text scrolled out of view. It's strange, and it's hard to fix a typo you can't see.
+
+**The numbers make you feel bad.** Then stop counting for a while. If you do count, compare today with your own last few sessions and leave everyone else's word counts on the internet where you found them.
+
+**You did it for a week and then stopped for a month.** That's fine. Do one 10-minute sprint today. You don't owe anybody the ones you missed.
+
+**You have ADHD and timers stress you out.** Some people love the race and others freeze. There are other ways in, and I wrote about the ones that help me in [writing with ADHD](/blog/writing-with-adhd).
+
+## How do sprints fit into a bigger goal?
+
+Use the word count from a normal week to work out what a deadline would take. If you write about 400 words in a sprint and you want a 90,000-word draft, that's 225 sprints. At five a week, it's most of a year.
+
+Some people find that number motivating. If you'd prefer never to think about it again, just do the next sprint.
 
 ## FAQ
 
-**How long should a writing sprint be?**
-Fifteen to 30 minutes suits most writers. The right length is the longest one you can finish without editing.
+**How many words should you write in a sprint?**
+Whatever you wrote. Speeds vary a lot from one writer to the next, and even from scene to scene. Track your own average over ten sprints if you want a number to plan with.
 
-**How many words should a sprint produce?**
-Drafting speeds land anywhere from 200 to 800 words per 20 minutes, and the range is enormous by genre and writer. Track your own average and improve against it.
+**Are group sprints better than solo sprints?**
+They're better if company gets you to show up. WordSprints.org, from the people behind Dabble, runs sprints you can do with friends. Solo sprints are easier to fit around your day.
 
-**Are group sprints better than solo?**
-Group sprints add accountability and company. Solo sprints add scheduling freedom. Many writers mix both, and the timer is the active ingredient either way.
+**Can you use sprints for editing?**
+Yes. Swap the word count for a page count or a scene, and keep the timer.
 
-**What is the best writing sprint timer?**
-Any countdown works. A timer inside your writing app, connected to goals and history, works better because the results accumulate somewhere useful. That is how Bramble builds it.
+**What's the best timer for writing sprints?**
+The one you've already got. Pomofocus is a free one that runs in a browser. In Bramble you can start a 10, 20, or 25 minute sprint from the top of the page, and it shows your words and your best so far when it ends.
 
-
-**Motivation is flaky. Timers show up.** Bramble puts the sprint clock, your goals, and your personal bests right beside the page, and recaps you back into the story before every session. Try it free for 14 days, no credit card required.
+If you want the timer, your word goal, and the draft in one place, you can [try Bramble](/) free for 14 days with no credit card. The oven timer remains a strong competitor.

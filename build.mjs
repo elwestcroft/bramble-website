@@ -9,6 +9,7 @@
 // Pure Node, zero dependencies. Run:  node build.mjs  (after editing content/*.md)
 // Output (committed to the repo, served as-is by Vercel):
 //   articles.js (data the SPA loads), blog/index.html, blog/<slug>.html,
+//   <page>.html for each pages/<page>.md (feature pages + About),
 //   sitemap.xml, robots.txt
 //
 // Only articles that have a `body` are emitted; stubs are skipped until written.
@@ -28,6 +29,18 @@ const grab = (re, label) => {
   if (!m) throw new Error('Could not find ' + label + ' in index.html');
   return m[0];
 };
+
+// ---- safeguards: stop the build if a new homepage loses what search engines rely on ----
+const MUST_HAVE = [
+  [/<title>[^<]{20,}<\/title>/, 'a <title>'],
+  [/<meta name="description" content="[^"]{50,}"/, 'a meta description'],
+  [/<link rel="canonical" href="https:\/\/trybramble\.app\/">/, 'the canonical link'],
+  [/<meta property="og:title"/, 'og:title'],
+  [/<meta property="og:image"/, 'og:image'],
+  [/"@type":"SoftwareApplication"/, 'the SoftwareApplication schema'],
+];
+for (const [re, label] of MUST_HAVE) if (!re.test(src)) throw new Error('index.html is missing ' + label + '. Search and social previews depend on it.');
+if (/<meta[^>]+name="robots"[^>]+noindex/i.test(src)) throw new Error('index.html is set to noindex, which would remove the site from search.');
 
 const ICON = grab(/<link rel="icon"[^>]*>/, 'favicon link');
 const STYLE = grab(/<style>[\s\S]*?<\/style>/, '<style> block');
@@ -75,7 +88,7 @@ const ARTICLES = readdirSync(join(ROOT, 'content'))
   .sort((a, b) => a.order - b.order);
 
 // ---- articles.js: the data the SPA (index.html) loads at runtime ----
-const spaData = ARTICLES.map(({ slug, title, tag, excerpt, body, cta }) => ({ slug, title, tag, excerpt, body, cta }));
+const spaData = ARTICLES.map(({ slug, title, tag, excerpt, body, cta, byline }) => ({ slug, title, tag, excerpt, body, cta, byline }));
 writeFileSync(join(ROOT, 'articles.js'), 'window.ARTICLES = ' + JSON.stringify(spaData) + ';\n');
 
 // ---- helpers ----
@@ -87,7 +100,7 @@ const ld = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 // output matches the in-app rendering exactly.
 function mdToHtml(md){
   const lines=md.split('\n'); let html=''; let inList=false; let para=[]; let tbl=[]; let quote=[];
-  const inline=s=>s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+  const inline=s=>s.replace(/\[([^\[\]]+)\]\((\/[^\s)"]*|https:\/\/[^\s)"]+|mailto:[^\s)"]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
   const flush=()=>{ if(para.length){ html+='<p>'+inline(para.join(' '))+'</p>'; para=[]; } };
   const closeList=()=>{ if(inList){ html+='</ol>'; inList=false; } };
   const flushQuote=()=>{ if(quote.length){ html+='<blockquote>'+quote.map(inline).join('<br>')+'</blockquote>'; quote=[]; } };
@@ -159,6 +172,17 @@ ${BANNER}
 </html>
 `;
 
+const PUBLISHER = {
+  '@type': 'Organization',
+  name: 'Bramble',
+  url: `${SITE}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE}/img/logo.webp` },
+  sameAs: ['https://www.instagram.com/trybramble', 'https://trybramble.substack.com'],
+};
+// "SJ McKay, founder of Bramble" -> a Person that points at the About page
+const personLd = (byline) => ({ '@type': 'Person', '@id': `${SITE}/about#sj`, name: byline.split(',')[0].replace(/^By /i, ''), jobTitle: 'Founder of Bramble', url: `${SITE}/about` });
+const bylineHtml = (byline) => { const [name, ...rest] = byline.split(','); return `<a href="/about">${escHtml(name)}</a>${rest.length ? ',' + escHtml(rest.join(',')) : ''}`; };
+
 const crumbLd = (items) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -200,8 +224,9 @@ for (const a of withBody) {
         articleSection: a.tag,
         ...(a.date ? { datePublished: a.date, dateModified: a.updated || a.date } : {}),
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        author: a.byline ? { '@type': 'Person', name: a.byline.split(',')[0].replace(/^By /i, '') } : { '@type': 'Organization', name: 'Bramble' },
-        publisher: { '@type': 'Organization', name: 'Bramble' },
+        image: `${SITE}/img/og.jpg`,
+        author: a.byline ? personLd(a.byline) : { '@type': 'Organization', name: 'Bramble', url: `${SITE}/` },
+        publisher: PUBLISHER,
       },
       crumbLd([
         { name: 'Home', url: `${SITE}/` },
@@ -215,7 +240,7 @@ for (const a of withBody) {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">${escHtml(a.title)}</span></nav>
     <div class="tag">${escHtml(a.tag)}</div>
     <h1>${escHtml(a.title)}</h1>
-    ${a.date ? `<p class="pubdate">${a.byline ? 'By ' + escHtml(a.byline) + ' · ' : ''}<time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated && a.updated !== a.date ? ' · Updated ' + fmtDate(a.updated) : ''}</p>` : ''}
+    ${a.date ? `<p class="pubdate">${a.byline ? 'By ' + bylineHtml(a.byline) + ' · ' : ''}<time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated && a.updated !== a.date ? ' · Updated ' + fmtDate(a.updated) : ''}</p>` : ''}
     ${mdToHtml(a.body)}
     <div class="related"><h2>Related reading</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}">${escHtml(r.title)}</a></li>`).join('')}</ul></div>
     <div class="cta-block">${cta ? `<strong style="font-family:var(--display);font-size:19px">${escHtml(cta)}</strong>` : ''}<div style="margin-top:${cta ? '16px' : '0'}"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>
@@ -250,6 +275,50 @@ const blogIndex = head({
 </main>
 ` + FOOT;
 writeFileSync(join(ROOT, 'blog', 'index.html'), blogIndex);
+
+// ---- feature pages + About: one Markdown file per page in pages/ ----
+// Same Markdown as the articles, plus image lines: ![alt](/img/x.webp 880x1019)
+const parsePage = (file) => {
+  const m = readFileSync(join(ROOT, 'pages', file), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error('Bad frontmatter in pages/' + file);
+  const meta = {};
+  for (const line of m[1].split('\n')) { const i = line.indexOf(':'); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
+  for (const k of ['title', 'crumb', 'h1', 'desc', 'updated']) if (!meta[k]) throw new Error('pages/' + file + ' has no ' + k);
+  return { slug: file.replace(/\.md$/, ''), ...meta, body: m[2] };
+};
+const pageBody = (md) => md.split(/^(!\[[^\]]*\]\(\S+ \d+x\d+\))$/m).map((part) => {
+  const im = part.match(/^!\[([^\]]*)\]\((\S+) (\d+)x(\d+)\)$/);
+  return im ? `<figure class="page-shot"><img src="${im[2]}" alt="${escAttr(im[1])}" width="${im[3]}" height="${im[4]}"></figure>` : mdToHtml(part);
+}).join('\n');
+const PAGES = readdirSync(join(ROOT, 'pages')).filter((f) => f.endsWith('.md')).map(parsePage);
+const TRY = (loc) => `<a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="${loc}">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span>`;
+for (const p of PAGES) {
+  const url = `${SITE}/${p.slug}`, about = p.slug === 'about';
+  writeFileSync(join(ROOT, p.slug + '.html'), head({
+    title: p.title, desc: p.desc, url, ogType: about ? 'profile' : 'website',
+    jsonld: [
+      about
+        ? { '@context': 'https://schema.org', '@type': 'ProfilePage', url, dateModified: p.updated, mainEntity: { ...personLd('SJ McKay'), worksFor: PUBLISHER } }
+        : { '@context': 'https://schema.org', '@type': 'WebPage', url, name: p.h1, description: p.desc, dateModified: p.updated, about: { '@type': 'SoftwareApplication', name: 'Bramble', operatingSystem: 'macOS', url: `${SITE}/` }, publisher: PUBLISHER },
+      crumbLd([{ name: 'Home', url: `${SITE}/` }, { name: p.crumb, url }]),
+    ],
+  }) + `
+<main id="main">
+  <div class="article page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">${escHtml(p.crumb)}</span></nav>
+    <h1>${escHtml(p.h1)}</h1>
+    ${p.lede ? `<p class="lede">${escHtml(p.lede)}</p>` : ''}
+    ${about ? '' : `<div class="page-cta">${TRY(p.slug)}</div>`}
+    ${pageBody(p.body)}
+    <div class="cta-block"><strong style="font-family:var(--display);font-size:19px">${escHtml(p.cta || 'See how it feels in your own book.')}</strong><div style="margin-top:16px">${TRY(p.slug + '-end')}</div></div>
+  </div>
+</main>
+` + FOOT);
+}
+
+// ---- every link between our own pages has to land somewhere ----
+const KNOWN = new Set(['/', '/blog', '/privacy', ...PAGES.map((p) => '/' + p.slug), ...withBody.map((a) => '/blog/' + a.slug)]);
+for (const x of [...withBody, ...PAGES]) for (const m of x.body.matchAll(/[^!]\[[^\]]+\]\((\/[^\s)#]*)/g)) if (!KNOWN.has(m[1])) throw new Error(`${x.slug}: links to ${m[1]}, which doesn't exist`);
 
 // ---- privacy policy (generated from the shared shell so it never drifts from index.html) ----
 const privacyBody = `
@@ -333,6 +402,7 @@ const entries = [
   { loc: `${SITE}/`, lastmod: newest },
   { loc: `${SITE}/blog`, lastmod: newest },
   { loc: `${SITE}/privacy`, lastmod: newest },
+  ...PAGES.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: p.updated })),
   ...withBody.map((a) => ({ loc: `${SITE}/blog/${a.slug}`, lastmod: a.updated || a.date })),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

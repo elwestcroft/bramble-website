@@ -1,83 +1,82 @@
 ---
-title: Best Novel Writing Software 2026: An Honest Comparison
+title: Best Novel Writing Software: 6 Apps Compared
 tag: Comparisons
-excerpt: Scrivener, Dabble, NovelPad, Atticus, Ulysses, and Bramble compared honestly: strengths, weaknesses, pricing models, and which tool fits which kind of writer.
+excerpt: Scrivener, Dabble, NovelPad, Atticus, Ulysses, and Bramble compared on price, platforms, and what each is good at, by the person who makes one of them.
 cta:
 order: 8
 date: 2026-07-07
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# Best Novel Writing Software 2026: An Honest Comparison
+# Best Novel Writing Software: 6 Apps Compared
 
-> **TL;DR:** Scrivener for maximum power if you'll truly learn it, Dabble for friendly cloud drafting, NovelPad for minimalist calm, Atticus for formatting, Ulysses for beautiful prose on Apple devices. Bramble (ours) for series, big casts, and built worlds, at $39.99 CAD one-time. The full cases, including where the others beat us, are below.
+> **Short answer:** Scrivener suits writers who want deep control and lots of research in one file. Dabble is the friendliest across devices. NovelPad tracks characters for you and can be bought once. Atticus is for formatting. Ulysses is for clean prose on Apple devices. Bramble is for series and big casts on a Mac.
 
-The best novel writing software depends on which problem slows you down. Scrivener offers the deepest manuscript organization behind the steepest learning curve. Dabble and NovelPad trade depth for friendliness in the cloud. Atticus owns formatting rather than drafting. Ulysses is elegant minimalism for Apple users. Bramble, our own tool, serves the writer whose real problem is story complexity: series, big casts, built worlds, and the organizational load they pile on.
+I make Bramble, so please read this with one eyebrow up. I've tried to be fair about where the others are the better choice, and I checked the prices and features on each company's own site in December 2026 wherever I could.
 
-Yes, Bramble publishes this comparison, and we are aware of how that sounds. We think a roundup earns trust by being accurate about competitors, including where they beat us, so that is what follows.
+## Price and platform at a glance
 
-## The Quick Answer
+| | Price (US$ unless noted) | Runs on | Best for |
+|---|---|---|---|
+| Scrivener | $59.99 once per desktop platform, $23.99 for iOS | Mac, Windows, iPhone, iPad | Research-heavy books |
+| Dabble | $19 to $49 a month, less if you pay yearly, or $699 lifetime | Browser, Mac, Windows, Linux, mobile | Writing on several devices |
+| NovelPad | $15 a month, $89 once for desktop, or $349 lifetime | Browser, Mac, Windows, Linux | Automatic character tracking |
+| Atticus | $147 once | Browser-based, installs on Mac, Windows, Linux, Chromebook | Formatting the finished book |
+| Ulysses | $5.99 a month or $39.99 a year | Mac, iPhone, iPad | Prose of all kinds |
+| Bramble | CA$39.99 once | Mac only (macOS 15 or later) | Series, large casts, built worlds |
 
-Choose **Scrivener** for maximum organizational power at a one-time price, if you will genuinely invest in learning it. Choose **Dabble** for the friendliest cloud drafting with visual plotting. Choose **NovelPad** for minimalist cloud writing with a light story bible. Choose **Atticus** to format and publish, not to draft. Choose **Ulysses** for beautiful distraction-free writing on Mac and iOS. Choose **Bramble** if your story has outgrown your tools: a long series, a large cast, a deep world, a LitRPG system, or a brain that wants everything tracked in one place.
+Prices change, and several of these companies run sales in December, so check before you buy.
 
-## Scrivener: The Organizational Powerhouse
+## Scrivener
 
-The default recommendation for serious novelists since 2007. The binder nests chapters, scenes, notes, and research in one project. The corkboard rearranges scenes visually. Compile exports to nearly anything with granular control. One-time purchase (around $60 per platform, with a multi-platform bundle and paid major upgrades), on Mac, Windows, and iOS.
+Scrivener came out in 2007 and it's still the one many writers think of first. Your chapters, notes, PDFs, and images all sit in one project. You can shuffle index cards on a corkboard and the manuscript moves with them. Its export tool, Compile, gives you a lot of control.
 
-The honest weaknesses: the learning curve is legendary and the manual runs to hundreds of pages, which for some buyers is longer than the novel they were planning to write. The interface shows its age, there is no native cloud sync (community forums are full of conflict warnings and recovery rituals), and the story layer is something you build yourself from generic documents. Scrivener organizes your manuscript brilliantly and leaves your story entirely to you.
+It takes a while to learn. Syncing between computers goes through a service like Dropbox, and there are [rules to follow](https://scrivener.tenderapp.com/help/kb/cloud-syncing/using-scrivener-with-cloud-sync-services) so you don't damage a project. Character sheets are documents you fill in and look after yourself. There's a longer look in [Scrivener vs Bramble](/blog/scrivener-vs-bramble).
 
-## Dabble: The Friendly Cloud Writer
+## Dabble
 
-Dabble pitches itself as Scrivener without the learning curve, and mostly delivers: a clean interface, drag-and-drop structure, reliable sync across desktop, web, and mobile, goal tracking with a warm community culture, and its standout Plot Grid for mapping threads across scenes. Subscription-priced across several tiers (roughly $19 to $49 monthly, less on annual billing), with a lifetime option at $699.
+Dabble is easy to pick up, and your book follows you from laptop to phone. The Plot Grid lays scenes against storylines and it's very good. You can keep a whole series in one project with shared characters and notes, and write with a co-author live.
 
-The honest weaknesses: story notes run shallow for complex projects (text-only, no deep linking), export is basic, and the subscription keeps billing across every year a series takes. Dabble is genuinely pleasant to use. Depth is its ceiling.
+It doesn't make EPUB files or print-ready PDFs, and Dabble says so itself, so you'd add a formatting tool at the end. The subscription also adds up over a long series. More in [Dabble vs Bramble](/blog/dabble-vs-bramble).
 
-## NovelPad: The Minimalist With a Story Bible
+## NovelPad
 
-A distraction-free, cloud-based editor with a light story bible for characters, places, and lore, plus a well-liked version history. Subscription-priced. The desktop version runs in the browser, while the mobile apps can write offline and sync when you reconnect.
+NovelPad has been rebuilt recently, so be wary of older reviews. It now has desktop apps for Mac, Windows, and Linux that work fully offline. It reads your scenes and gathers each character's appearances without any tagging, nicknames included. You can subscribe or pay once.
 
-The honest weaknesses: the feature set trails similarly priced competitors, large manuscripts can feel sluggish in the browser, and the story bible is a note-taking layer rather than a tracking system. A fine tool if what you want is calm and a little structure.
+Its own comparison page gives Dabble the edge for keeping several books of a series in one project. More in [NovelPad vs Bramble](/blog/novelpad-vs-bramble).
 
-## Atticus: The Formatter
+## Atticus
 
-Atticus (one-time, $147) is where manuscripts become books: professional ebook and print formatting, theme templates, device previews. It includes a writing mode, but its organization is a flat chapter list with no research or tracking layer, and it is browser-based with limited offline support: you need a connection to log in and to export. Buy Atticus for the end of the pipeline. Many authors pair it with a drafting tool, ours included.
+Atticus is mostly bought for the end of the job. It turns a manuscript into a nicely formatted ebook and print PDF, on almost any computer. You can write in it as well, though I'd look elsewhere if you need to track a large cast. One payment covers future updates.
 
-## Ulysses: The Beautiful Minimalist
+## Ulysses
 
-A subscription markdown editor (about $40 a year) exclusive to Mac, iPad, and iPhone. Gorgeous, fast, distraction-free, with excellent Apple-ecosystem sync. For novelists, the honest weaknesses: no story tracking of any kind, no Windows version, a library model built for writers of everything rather than builders of worlds, and if you ever stop paying, your library politely becomes read-only.
+Ulysses is a lovely place to write if everything you own is made by Apple. It syncs through iCloud, checks grammar and style, and exports to Word, PDF, and ebook. It isn't built specifically for fiction, so there are no character records or plot tools. If your subscription lapses you can still read and export your work, but not edit it. More in [Ulysses vs Bramble](/blog/ulysses-vs-bramble).
 
-## Bramble: For Stories That Outgrew Their Tools
+## Bramble
 
-Bramble is a macOS writing app built around one idea: for a big book, typing is the easy part and keeping the story straight is the hard part. So the story layer is native. You track characters, locations, and storylines beside the manuscript, and the Board, a bulletin-board mind map where idea cards connect with vines, holds the looser thinking. The Series Bible spans every book on a series shelf. Arc templates support planning, sprints and challenges support momentum, desk themes make the environment somewhere you want to be, and a Previously On recap on the shelf re-orients you before you dive back in. LitRPG authors get first-class stat boxes linked to characters. Manuscripts import from Word, and export includes a print preview studio. Bramble is a one-time purchase: the Founder's Edition is $39.99 CAD for a lifetime license, not a subscription.
+Bramble keeps the story's facts beside the manuscript. Characters, places, items, and world rules live in a bible that every book in a series shares. Details can change over time and keep their history. There are storyline tracks, sprints, LitRPG stat boxes, and [an export studio](/book-formatting-software) that makes EPUBs and print-ready PDFs.
 
-The honest weaknesses: Bramble is new, and it skips screenwriting, academic writing, and AI drafting on purpose. A standalone literary novel with four characters will be perfectly happy in simpler tools. Bramble earns its place when the cast passes a dozen and the series passes one book.
+It's also new, it's made by one person, and it only runs on a Mac. There's no phone app and no live co-writing. If you need either of those, one of the others will serve you better.
 
-## Comparison Table
+## Which one should you pick?
 
-| | Scrivener | Dabble | NovelPad | Atticus | Ulysses | Bramble |
-|---|---|---|---|---|---|---|
-| Pricing model | One-time | Subscription | Subscription | One-time | Subscription | One-time ($39.99 CAD) |
-| Platforms | Mac/Win/iOS | Cloud + apps | Web + mobile apps | Web | Mac/iOS | macOS |
-| Learning curve | Steep | Gentle | Gentle | Gentle | Gentle | Gentle |
-| Character/story tracking | DIY | Light | Light | None | None | Deep, native |
-| Series-level bible | DIY | No | No | No | No | Yes |
-| Pinboard mind map (the Board) | No | No | No | No | No | Yes |
-| LitRPG stat support | No | No | No | No | No | Yes |
-| Sprints/goals/gamification | Targets only | Goals | Basic | Goals | Goals | Full |
-| Formatting/export depth | Deep (compile) | Basic | Basic | Best-in-class | Good | Full book design studio built in: print PDF (5 trim sizes) + EPUB3 |
+If you move between devices all day, start with Dabble. If you're on Windows and want to pay once, try NovelPad or Scrivener. If your book is finished and you're on Windows, look at Atticus. If you're on a Mac and you keep losing track of your own story, try Bramble.
+
+Nearly all of them have a free trial. Import a real chapter into two of them and write for a week.
 
 ## FAQ
 
-**What software do most novelists use?**
-Word and Google Docs by raw numbers, Scrivener among dedicated tools. "Most used" and "best for your project" are different questions.
+**What's the best free novel writing software?**
+Reedsy Studio is free for writing and formatting, with paid add-ons for extra planning tools. Manuskript is free and open source. Google Docs is fine too.
 
-**Is free software enough to write a novel?**
-Completely. Software does not write books. Dedicated tools earn their cost when organization, not typing, becomes the bottleneck, and with a series and a large cast, it will.
+**Do I need special software to write a novel?**
+No. People write very good novels in Word. Dedicated apps start to help when the book gets hard to keep track of.
 
-**Which tool is best for writing a book series?**
-The one with a real series-level bible and continuity tracking. That is Bramble's core design; with the others you build the tracking layer yourself. See our series software guide.
+**Which app is best for writing a series?**
+It depends on how much you need to track between books. I go through that in [writing software for a book series](/blog/best-writing-software-series-authors).
 
-**Do any of these include AI writing?**
-Not meaningfully, Bramble included. These are tools for writers who are writing.
+**Do these apps use AI to write?**
+Dabble and NovelPad both say on their sites that they don't have generative AI, and Bramble doesn't have it either. I didn't check the others for this, so look at their sites if it matters to you.
 
-
-**The writers with the fewest tabs open are winning.** If your story outgrew your tools, Bramble is the one built for exactly that. Try it free for 14 days, no credit card, and bring the whole seventeen-document mess with you. The Word import doesn't judge.
+If Bramble sounds like your kind of thing, you can [try it](/) for 14 days without a credit card. Your books stay readable and exportable after the trial ends, whether you buy it or not.

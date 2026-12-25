@@ -1,57 +1,81 @@
 ---
-title: Series Bible Software: A Buyer's Guide for Authors
+title: Series Bible Software: What to Look For
 tag: Series
-excerpt: What series bible software does, the five capabilities that matter, and how the options compare, from spreadsheets and wikis to purpose-built tools.
+excerpt: Spreadsheet, wiki, Notion, or a dedicated app? What matters when choosing series bible software, and a ten-minute test to try before you pay for one.
 cta:
 order: 17
 date: 2026-07-15
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# Series Bible Software: A Buyer's Guide for Authors
+# Series Bible Software: What to Look For
 
-> **TL;DR:** A working bible needs five things: it lives beside the manuscript, uses structured records instead of pages, keeps history, spans the whole series, and captures a fact in seconds. Spreadsheets and wikis each fail at least two. Purpose-built tools (ours is Bramble) exist because of those failures.
+> **Short answer:** Good series bible software lets you look up a fact without leaving your draft, share one bible across every book, and keep a record of details that change. Spreadsheets and Notion are fine for small series. Dabble and Bramble keep the bible in the writing app, and Bramble adds dated history for each fact.
 
-Series bible software stores and retrieves the established facts of a book series (characters, locations, world rules, timeline, storylines) so you can check continuity in seconds while drafting. Purpose-built versions of it barely existed until recently, so most authors improvise bibles from spreadsheets, wikis, and documents, with the results you would expect from improvised infrastructure. This guide covers the five capabilities that separate a working bible from an abandoned one, and how the current options score.
+If you're not sure what a bible is or what goes in one, start with [what is a series bible](/blog/what-is-a-series-bible). This post is about where to keep it.
 
-Still deciding whether you need a bible at all? Start with what a series bible is. The short answer: by Book 2 you are fact-checking yourself for a living, and the bible is the fact-checker's database.
+I make Bramble, and a series bible is a big part of it. So I'll begin with the option that costs nothing.
 
-## The Five Capabilities That Matter
+## Could you just use a spreadsheet?
 
-1. **Adjacency.** The bible must live where you draft. Every system fails the same way: switching to a separate app costs friction, friction kills the checking habit, the bible falls behind the books, and a stale bible is worse than none because you still trust it. Adjacency comes first because it protects all the others.
-2. **Structured entities, not pages.** Characters, places, and threads should be records with fields and links, not prose documents. Structure is what makes "every scene this character appears in" or "everyone connected to this faction" an answerable question rather than an archaeology project.
-3. **History, not just state.** A series bible answers questions about the past: what readers knew at the end of Book 2, when the duke died, what the rule was before the exception. A system that overwrites facts on change cannot do continuity, and continuity is the entire job.
-4. **Series scope.** The bible spans books. Per-project notes silos are standalone-novel thinking in a series costume.
-5. **Capture speed.** Recording a fact must cost seconds, mid-draft, or it will not happen. The bible gets written in the margins of drafting sessions or it does not get written.
+Yes, and lots of people should. Make a tab each for characters, places, rules, timeline, and open threads. Add two columns to every tab: "where stated" and "changed in." That's a working bible.
 
-## How the Options Score
+You'll outgrow it when you spend more time scrolling than reading, or when you want to know who's connected to whom.
 
-**Spreadsheets.** Free, structured, and workable for pure facts; plenty of working series run on one heroic spreadsheet with a tab nobody remembers making. They fail adjacency (another app), relationships (rows do not link), and prose context. Grade: the honorable baseline.
+## What about Notion or Obsidian?
 
-**Wikis** (personal, or platforms like World Anvil). Excellent linkage and depth, strong for shared or reader-facing canons. They fail adjacency hardest of all (a browser away is a world away mid-draft) and reward expansion over retrieval, which is the wiki-spiral trap. Grade: right tool for world publishing, wrong tool for drafting-time continuity.
+Both are flexible and both can link entries together. You'll design the setup yourself, or start from somebody's template and then adjust it. If you enjoy that sort of thing, it's a pleasant afternoon. If you enjoy it a lot, it's a pleasant three weeks, and you should probably use the spreadsheet.
 
-**Documents and notes apps.** Zero structure, fastest decay, and the system most people arrive here fleeing. Grade: the problem, not the answer.
+They also sit in a separate window from your manuscript.
 
-**Generic writing software with notes** (the Dabble and NovelPad class). Adjacency solved, structure shallow: text panels without entities, history, or series scope. Grade: fine until the cast passes a dozen.
+## What about World Anvil or Campfire?
 
-**Purpose-built: Bramble.** Our tool, and the reason this category page lives on our blog, so weigh the source and check every claim in a free trial. Bramble's Series Bible is native to the book and the shelf: characters, locations, and storylines are structured, linked entities (with relationship ties on each profile and a vine-linked idea Board), the bible spans every book in a series, you capture beside the page, and status changes carry their history. Grade: the case for the category.
+They're good at detailed worlds, and both include a writing tool. They make the most sense if you also want maps, public pages, or a game setting. I cover them in the [worldbuilding software guide](/blog/worldbuilding-software-guide).
 
-## Buying Checklist
+## What does a dedicated writing app add?
 
-Before committing to any system, test it with your own series. Import or recreate one book's worth of facts, then run five real continuity checks from your actual drafting history, timed, with a stopwatch, like it matters, because it does. A system that averages under fifteen seconds a check and lets you capture a new fact without leaving the draft will genuinely change how you write. A system that fails those two tests will be abandoned by chapter ten, whatever it cost.
+The bible is next to the page, so checking a fact doesn't mean leaving your scene.
+
+**Dabble** keeps several books in one project, and its characters, notebook, and plots are shared between them. It's a subscription, starting at US$19 a month as of December 2026.
+
+**Bramble** gives a series [one bible](/series-bible-software) with characters, places, items, and rules. Names in your draft link to their records, each record lists its scenes, and details can carry dates such as "as of Book 2, Chapter 31." You can read your prose and see the record at the same time. It's CA$39.99, one time, for Mac.
+
+**NovelPad** builds character pages from your text automatically. Its strength is a single novel, and its own site gives Dabble the edge for series.
+
+## How do they compare?
+
+| | Beside your draft | One bible for all books | Keeps old versions of a fact | Cost |
+|---|---|---|---|---|
+| Spreadsheet | No | Yes | If you add a column | Free |
+| Notion or Obsidian | No | Yes | If you build it | Free to start |
+| World Anvil, Campfire | If you draft there | Yes | Add your own notes | Free with limits, then paid |
+| Dabble | Yes | Yes | Add your own notes | From US$19 a month |
+| Bramble | Yes | Yes | Yes, dated | CA$39.99 once |
+
+## The ten-minute test
+
+Try this with whatever you're considering.
+
+1. Add five characters from a book you've already written.
+2. Open a chapter and pretend to write.
+3. Look up one character's eye colour, one place, and one date.
+4. Change a fact, then find out what it used to be.
+5. Add a brand new character without leaving the chapter.
+
+If any of those annoyed you, they'll annoy you more in the middle of Book 3.
 
 ## FAQ
 
-**Is there dedicated series bible software?**
-Yes; it is the core of what Bramble is. Most alternatives are general tools adapted with varying success.
+**How do I move my spreadsheet into a new app?**
+Start with the characters in your current book and copy them over as you need them. Check each fact against the published page on the way, since old spreadsheets collect old mistakes.
 
-**Can I use Notion or Obsidian as a series bible?**
-Writers who enjoy building systems can make either into a capable bible, with two standing costs: adjacency (a separate app) and maintenance (congratulations, you are now the developer).
-
-**How do I convert my existing spreadsheet bible?**
-Migrate entity by entity, characters first, and treat it as an audit: verify stale spreadsheet facts against print as they move.
+**Can software build the bible for me?**
+Partly. NovelPad gathers mentions of a character on its own. When you import a manuscript, Bramble suggests the characters, places, and items it found, along with details like ages, and you decide what goes in. Read through the suggestions either way.
 
 **What does series bible software cost?**
-From free (spreadsheets, wikis) to subscription or one-time purchases for dedicated tools. Weigh the cost against the hours per book you currently spend on manual continuity checks. For most series authors that number is measured in days, and nobody bills for them.
+Anything from free to a monthly subscription. If you're choosing a full writing app at the same time, I worked out some five-year costs in [writing software for a book series](/blog/best-writing-software-series-authors).
 
+**Can I export a bible if I leave?**
+Check before you commit. Bramble exports one as a document, and it works after the trial ends too.
 
-**Run the fifteen-second test on us.** Import a book, ask Bramble five continuity questions your spreadsheet has been dodging, and see who flinches first. Free for 14 days, no credit card required.
+[Bramble's trial](/) is 14 days and doesn't ask for a credit card. The ten-minute test takes ten minutes, so there's some slack in the schedule.

@@ -1,67 +1,91 @@
 ---
-title: How to Keep Track of Characters in a Long Series (Without a Spreadsheet)
+title: How to Keep Track of Characters in a Book Series
 tag: Craft
-excerpt: A practical system for tracking characters across a book series: what to record, when to record it, and how to stop continuity errors before readers catch them.
+excerpt: What to write down for each character, when to write it down, and how to handle facts that change between books, so Book 4 still agrees with Book 1.
 cta:
 order: 1
 date: 2026-07-01
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# How to Keep Track of Characters in a Long Series
+# How to Keep Track of Characters in a Book Series
 
-> **TL;DR:** Keep every character's fixed traits, relationships, and status changes in one searchable place, updated in the same session that invents them. The test: can you answer "what color are her eyes and where did I say so" in ten seconds, mid-draft? If not, the system fails before Book 3 does.
+> **Short answer:** Give every named character one searchable record that covers looks, relationships, motivation, and current status. Update it in the same session you invent something. When a fact changes in a later book, add the new version with the chapter where it changed and keep the old one underneath.
 
-The system fits in one paragraph: record each character's fixed traits, relationships, and story-relevant changes in one searchable place, and update that record while you draft rather than after. Writers who rely on memory or scattered notes almost always ship continuity errors by Book 3, because a series can carry forty named characters and hundreds of small facts, and your readers will check every one of them.
+That's the whole system. The hard part is keeping it up for four books, so most of this guide is about making it small enough that you'll bother.
 
-The rest of this guide is about running that system without turning record-keeping into a second unpaid job.
+Full disclosure: I make Bramble, a novel-writing app for the Mac that does a lot of this. Everything here also works in a notebook or a spreadsheet, and I'll say where those start to creak.
 
-## Why Character Tracking Breaks Down Around Book 2
+## Why does it fall apart around Book 2?
 
-Book 1 fits in your head. Book 2 does not, because now you're drafting new material and fact-checking old material at the same time, and the two jobs use the same tired brain. You probably know the failure pattern personally: some character notes live in a Word doc, some in a notebook, a few in manuscript comments, and the rest in your memory, where they are safe from everyone including you. Checking one detail means searching three places, so under deadline you stop checking and start guessing. Your readers do not guess. Series readers reread, annotate, and post about the eye color that changed between books, and they do it with screenshots.
+Book 1 mostly fits in your head. With Book 2 you're writing new scenes while checking old ones, often a year after you wrote them. Some of the details are in a Word doc, some are in manuscript comments, and a few only ever existed in your memory.
 
-The fix is not more discipline, which you already tried. The fix is making a fact-check cost five seconds, so that checking stays cheaper than guessing. Everything below serves that one economy.
+When checking a detail means opening three files, you'll skip it on a busy day and guess. That's usually how the eye colour changes.
 
-## What to Record for Every Character
+So the goal is a fast check. If looking something up takes a few seconds, you'll do it.
 
-Record less than you think you should, but record it every time. For each named character:
+## What should you record for each character?
 
-1. Fixed physical facts: age and birth order, the appearance details you've stated in print, distinguishing marks, voice quirks.
-2. Relationships: who they love, hate, owe, and report to. Relationships change, so date the changes ("as of Book 2, Chapter 14").
-3. Wants and wounds: the motivation line that keeps their decisions consistent across five books and several years of your life.
-4. Status: alive or dead, current location, injuries, titles, and any possession the plot cares about.
-5. First and last appearance per book, so that when something changes you can find every scene they touch.
+Less than most templates ask for. For every named character I'd keep:
 
-Skip biography for its own sake. If no scene touches a fact, tracking it is procrastination wearing a productivity costume, and it knows what it did.
+1. Physical facts you've stated on the page: age, birth order, eyes, hair, scars, the way they talk.
+2. Relationships: family, exes, enemies, bosses, debts.
+3. What they want, in one line. This is the one that keeps their choices consistent over several books.
+4. Status: alive or dead, where they are, injuries, titles, anything important they're carrying.
+5. Where they appear, so you can find the scenes again.
 
-## Record While Drafting, Not After
+You can leave out the favourite breakfast unless somebody eats it in a scene. Backstory is fun to write, and it's also a very comfortable way to avoid Chapter 12.
 
-Here is the habit that pays for this entire guide: when the draft invents a fact, capture it in the character record before the session ends. A fact captured at creation costs ten seconds. The same fact reconstructed six months later costs a chapter reread, performed at midnight, muttering. Writers who batch their record-keeping "for later" are writing a second book called Later, and Later has never once been finished.
+## When should you write it down?
 
-## See the Relationships, Not Just the List
+In the same session you made it up. If Chapter 9 gives the innkeeper a limp, add the limp before you close the file. It takes a few seconds while you still remember which leg.
 
-A list of forty names hides the thing that actually generates your plot, which is the web between them. Map the relationships visually and the problems announce themselves: the orphaned character nobody talks to, the protagonist carrying nine relationships like grocery bags, the two factions that have somehow never met. Bramble keeps named relationship ties right on each character's bible profile, so "wait, have these two ever actually met?" takes a glance instead of a manuscript search. And when you want the web itself on a wall, the Board is a bulletin-board mind map: lay out cards for your cast and flick vines between them.
+Saving it all for a big tidy-up later rarely works. By then you're rereading whole chapters to recover a detail you once knew.
 
-## Handle Change Without Losing History
+If stopping mid-scene breaks your flow, leave yourself a bracketed note like [ADD: limp, left leg] and sweep them up at the end of the session.
 
-Characters in a series are moving targets, and the classic mistake is overwriting: you update a record to reflect Book 4 and quietly erase what was true in Book 1. Keep the history. When a character's status changes, add the change with its book and chapter instead of replacing the old fact. Half of series continuity is knowing what used to be true and exactly when it stopped.
+## How do you track facts that change?
 
-## The Ten-Second Test
+Don't overwrite them. Say Mara is a sergeant in Book 1 and a captain by the end of Book 2. If you replace "sergeant" with "captain," you've lost the answer to "what was her rank in the flashback?"
 
-Whatever system you use, it passes or fails on a single question: can you answer "what color are her eyes and where did I say so?" in ten seconds, mid-draft? A notebook fails. A spreadsheet passes for facts and fails for relationships. A dedicated tool passes if the records live beside the manuscript, which is exactly why Bramble keeps characters, locations, and storylines inside the book itself instead of in a separate app that you open faithfully for one month and then never again.
+Write the change as a new line with a location:
+
+1. Sergeant (as of Book 1, Chapter 1)
+2. Captain (as of Book 2, Chapter 31)
+
+Do the same for injuries, addresses, marriages, and deaths. Deaths especially.
+
+## Do you need a relationship map?
+
+If your cast is bigger than about ten people, it helps to see it drawn out. Put names on sticky notes, draw lines between them, and look for the odd ones. You might find someone who never speaks to anyone else, or two rivals who haven't shared a scene since Book 1.
+
+A wall works. So does a free whiteboard tool like Excalidraw.
+
+## Notebook, spreadsheet, or app?
+
+| | Good at | Gets awkward when |
+|---|---|---|
+| Notebook | Thinking on paper | You need to search it |
+| Spreadsheet | Fixed facts, sorting, being free | Facts change over time, or you need relationships |
+| Notes app or wiki | Long entries and links | It's one more window to keep open while drafting |
+| Writing app with a built-in bible | Checking a fact beside the scene | You don't want to change writing apps |
+
+The test I'd use is simple. In the middle of a scene, look up a minor character's eye colour and where you first mentioned it. If you gave up and guessed, the system needs to be closer to your draft.
+
+In Bramble you type @ and a name while you write, and that links the mention to the character's record. The record lists the scenes they're in, their relationships, and dated "as of" history for any detail that changes. Rename someone and the linked mentions update across every book in the series.
 
 ## FAQ
 
-**How many characters is too many to track by memory?**
-Most writers start shipping errors somewhere past a dozen recurring characters. A series multiplies the problem, because facts age between books and so, unhelpfully, do you.
+**How many characters can you track from memory?**
+It depends on you and on how long you take between books. I'd start a record for anyone who appears in more than one scene, because those are the people you'll need to describe twice.
 
-**Should I use a spreadsheet to track characters?**
-A spreadsheet beats nothing, and plenty of writers have shipped good books with one. Its weaknesses are relationships, history, and friction: it lives outside your manuscript, and under pressure you will stop opening it.
+**Is a spreadsheet good enough for tracking characters?**
+Yes, for a lot of books. Use one row per character and one column per fact, and add a "changed in" column. It gets clumsy when you need history or relationships.
 
-**What is the difference between character tracking and a series bible?**
-Character tracking is one section of a series bible. The bible also covers locations, timelines, world rules, and storylines. See our guide to what a series bible is.
+**What's the difference between character tracking and a series bible?**
+Character records are one part of a bible. A bible also covers places, world rules, timeline, and open plot threads. Here's [what goes in a series bible](/blog/what-is-a-series-bible).
 
-**When should I start tracking characters?**
-The moment you suspect a sequel. Building records during Book 1 costs hours. Reconstructing them from three published books costs weeks, and they are not good weeks.
+**What if I've already published three books and have no notes?**
+Start with the characters in the book you're writing now and work backwards only when you need something. You don't have to catalogue everyone at once. If you're choosing a tool for the job, see [what to look for in series bible software](/blog/series-bible-software-buyers-guide).
 
-
-**Your cast remembers everything. Do you?** Bramble keeps every character, grudge, and eye color one click from the page, so you can write Book 4 without rereading Books 1 through 3 like a detective at your own crime scene. Try it free for 14 days. No credit card, no homework.
+If you'd like the records and the draft in one window, [Bramble](/) has a 14-day trial with no credit card. Import a book you've already written and it will suggest the names it finds, and you pick which ones to keep.

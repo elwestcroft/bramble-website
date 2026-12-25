@@ -1,56 +1,69 @@
 ---
-title: How to Organize Fantasy Worldbuilding Notes (Without Losing Your Mind)
+title: How to Organize Fantasy Worldbuilding Notes
 tag: Worldbuilding
-excerpt: A story-first method for organizing worldbuilding notes: what to track, what to skip, and how to escape the wiki spiral that stalls fantasy novels.
+excerpt: A simple way to organize fantasy worldbuilding notes: record what your scenes use, stub the rest, and set the whole thing up in one afternoon.
 cta:
 order: 4
 date: 2026-07-04
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# How to Organize Fantasy Worldbuilding Notes (Without Losing Your Mind)
+# How to Organize Fantasy Worldbuilding Notes
 
-> **TL;DR:** Track only the facts a scene touches, keep the notes beside the manuscript, and stub everything else without guilt. Four buckets cover nearly all of it: places, rules, factions and history, and stated canon. Optimize for retrieval, not expansion, and the wiki spiral never starts.
+> **Short answer:** Sort your notes into four groups: places, rules, factions and history, and facts you've already put on the page. Record only what a scene uses, and give everything else a one-line stub. Keep the notes next to your draft so you can look something up without losing your place.
 
-Organize your worldbuilding story-first: track the facts your narrative touches, keep them in one place beside the manuscript, and let the world grow from the story's needs instead of racing ahead of them. Your notes exist to answer questions quickly while you draft. A system that can't answer in seconds, or that grows faster than the book does, is not a system so much as a rival project.
+You sit down to write and need the name of a river. You open your notes, notice that the entry for that region looks thin, and forty minutes later you know a great deal about watersheds. Nothing has happened to your main character.
 
-## The Wiki Spiral, and Why It Eats Novels
+Worldbuilding is fun, and I don't want to talk anyone out of it. If the goal is a finished novel, though, the notes should help you write scenes.
 
-You know the spiral, possibly from this week. You sit down to draft, you need the name of a river, you open your notes to check, you notice the notes on that region look thin, and forty minutes later you know a great deal about regional watersheds and nothing new has happened to your protagonist. The world grew. The story sat in the car.
+## What should you write down?
 
-The spiral happens because most worldbuilding systems reward expansion over retrieval. Wikis and folders of documents make adding easy and finding slow, which is precisely backwards. Organizing worldbuilding is mostly the discipline of optimizing for the opposite.
+Ask whether a scene uses it. If a scene mentions the fact, hints at it, or depends on it, write it down properly. If not, leave a stub: "Eastern provinces exist. Details when someone goes there."
 
-## Story-First: The One Rule That Prevents Bloat
+Tolkien built the languages first, and it worked out well for him. You can still build yours. Just don't make Chapter 3 wait for it.
 
-Before recording any world fact, ask one question: does a scene touch this? If a scene states it, implies it, or depends on it, record it. If not, a one-line stub is enough ("the eastern provinces exist, details when needed"). This rule feels wrong to a worldbuilder's heart, and it is the thing that finishes books. Yes, Tolkien built the languages first. He is the exception every stalled novelist cites, usually while stalled, and you are allowed to build the language after the trilogy sells.
+## The four groups
 
-## The Four Buckets That Cover Almost Everything
+**Places.** Each named location gets what you've said about it so far, who's in charge, and travel times to its neighbours. Travel times are worth the extra minute, because a journey that takes three days in Book 1 and three hours in Book 3 is an easy mistake to make.
 
-1. **Places.** Every named location, with the details you've stated in print: geography, who rules it, what it smells like, and the travel time to its neighbors. Travel times prevent the classic fantasy error, the journey that takes three days in Book 1 and three hours in Book 3, apparently by train.
-2. **Rules.** Magic systems, economies, religions, laws. Record the constraints above all: what magic costs, what it cannot do, who is forbidden from it. Readers will forgive vague geography. Broken rules they will never forgive, and some of them will write essays.
-3. **Factions and history.** Who hates whom and why, in the shortest form that keeps your politics consistent. Date events on a simple timeline; relative dates ("two centuries before Book 1") work fine.
-4. **Stated canon.** The unglamorous bucket that saves you: facts as you actually printed them, tagged by book and chapter. Your notes can say whatever they like. The published sentence is the law you obey.
+**Rules.** How magic, religion, law, and money work. Start with the limits: what magic costs, what it can't do, and who isn't allowed to use it.
 
-## Keep the Notes Where You Write
+**Factions and history.** Who hates whom, and why, in a sentence or two. Rough dates are fine ("two centuries before Book 1").
 
-Where your notes live matters more than how you structure them. Notes in a separate app, notebook, or wiki charge you a context switch for every fact-check, and context switches are where drafting momentum goes to die. We designed Bramble around this: characters, locations, and storylines live inside the book as a Series Bible, with world rules and lore a note or custom field away, one click from the page. Checking the river's name costs five seconds and zero momentum. Under deadline you will use the system closest to the cursor and abandon every other one, and we say this with the confidence of people who have abandoned several.
+**What's on the page.** The exact facts you've published or drafted, with the chapter. When your notes disagree with the book, go with the book.
 
-## A Setup That Takes One Afternoon
+## How do you set this up in an afternoon?
 
-Start with what the story already touches. List every named place in your draft and give each a record holding only its stated facts. Write your magic system's three constraints. Sketch the faction map. Stub everything else without guilt. A working story-first bible for a novel-in-progress takes an afternoon. The encyclopedic version you're imagining takes a decade, and the afternoon version is the one that ships books.
+You can do this with an existing draft and a pot of coffee.
+
+1. Skim the draft and list every named place.
+2. Give each one an entry with only what the draft says about it.
+3. Write down your magic system's limits. Three is plenty to begin with.
+4. List the factions and draw a line between any two that have a grudge.
+5. Stub everything else and stop.
+
+Step five is the hard one.
+
+## Where should the notes live?
+
+Wherever you'll open them while drafting. For some people that's a binder on the desk. A folder of documents works too, as long as you name the files so you can find them.
+
+Wikis are good at linking entries together, and World Anvil and Campfire both have a writing tool built in these days. They also make it very easy to keep adding. If that's your weak spot (no judgement, see the river), something plainer may suit you better. I compare the options in the [worldbuilding software guide](/blog/worldbuilding-software-guide).
+
+In Bramble, the notes sit in a panel beside the page. Places and items have their own records, and there's a Rules section for the laws of your world. Type # and a name in your draft to link a place, or to create one on the spot, and carry on with the sentence.
 
 ## FAQ
 
-**How much worldbuilding should I do before writing?**
-Enough to start the first scene: the protagonist's immediate world, the story's central rule, and the conflict. Build the rest as scenes demand it. Discovery is allowed.
-
-**Should I use a wiki for worldbuilding?**
-Wikis shine for big collaborative canons and reader-facing lore. For a working novelist they optimize the wrong things: easy expansion, slow retrieval, and a home outside your manuscript.
+**How much worldbuilding should I do before I start writing?**
+Enough for the first scene: where your character is, the one rule the story depends on, and what's gone wrong. You can build the rest as you reach it.
 
 **How do I organize worldbuilding for a series?**
-Same buckets, plus versioning: record when facts change and which book changed them. A bible that only shows the present cannot answer continuity questions about the past, which are most of them.
+Use the same four groups, and add the book and chapter to anything that changes. It becomes part of your [series bible](/blog/what-is-a-series-bible).
 
-**What worldbuilding software should I use?**
-See our full guide to worldbuilding software. The short answer: pick the tool that keeps notes beside the manuscript and makes retrieval instant, because retrieval is the feature you will use every single writing day.
+**Should I use a wiki?**
+Use one if you're sharing the world with players, readers, or collaborators. For a solo novelist it's optional.
 
+**What do I do with all the notes I've already made?**
+Keep them in one folder called "Archive" and move pieces into the four groups when a scene needs them. You don't have to sort years of notes before you're allowed to write.
 
-**The world can be infinite. Your afternoon isn't.** Bramble keeps your places, rules, and lore beside the page, so checking the river's name costs five seconds instead of forty minutes and a small identity crisis. Try Bramble free for 14 days. No credit card required.
+If you'd like your notes beside your draft, [Bramble](/) has a free 14-day trial and doesn't ask for a credit card. Bring the river.

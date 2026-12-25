@@ -1,61 +1,78 @@
 ---
-title: How to Plan a Book Series: Bibles, Arcs, and Continuity
+title: How to Plan a Book Series Before Book 1 Ships
 tag: Series
-excerpt: How to plan a book series that holds together: what to decide in Book 1, how to structure series arcs, and the continuity system that prevents Book 5 from collapsing.
+excerpt: Five things to decide before you publish Book 1, how to give each book its own ending, and how to keep track of the threads that run through all of them.
 cta:
 order: 7
 date: 2026-07-06
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# How to Plan a Book Series: Bibles, Arcs, and Continuity
+# How to Plan a Book Series Before Book 1 Ships
 
-> **TL;DR:** Decide five things before Book 1 ships: the series promise, the scope, the escalation ceiling, the load-bearing mysteries, and the ending's shape. Give every book its own complete arc plus one permanent move of the series arc, and build the bible while you draft, not after.
+> **Short answer:** Decide five things before you publish Book 1: the question the whole series answers, how many books it needs, how big the stakes can get, the answers to your mysteries, and roughly how it ends. Then give every book its own complete story, and keep notes on what you've established.
 
-Planning a series comes down to three jobs. You decide the series-level promises before you finish Book 1, you structure each book as a complete story that also moves the larger arc, and you build a bible that grows with every draft. You do not need five books outlined in detail, and the writers who claim to have done this are usually lying to one of us. You do need to know what you're promising readers and which facts you've committed to, because a series is a long contract and your readers keep a copy.
+You don't need five detailed outlines. Plans change once you're drafting, and a very precise outline for Book 4 is mostly a prediction. What you do need are the decisions that are hard to take back once people have bought the first one.
 
-## Decide These Five Things Before Book 1 Ships
+## What should you decide before Book 1?
 
-Once Book 1 is in print, its facts are permanent. Before that happens, choose deliberately:
+**The question.** What does a reader want to know by the end of the last book? Will she get home? Can the empire be stopped? Every book should move that along a bit.
 
-1. **The series promise.** The question the whole series answers, or the transformation it delivers. Every book advances it, and the last book pays it off.
-2. **The scope.** Trilogy, open-ended saga, or episodic series in a shared world. A trilogy front-loads the payoff planning. An open series front-loads a world and cast that can generate conflict for as long as you need them to, which may be a decade.
-3. **The power and stakes ceiling.** Decide where this world can escalate to before you spend any of it. Series die when Book 2 blows the escalation Book 6 was counting on.
-4. **The load-bearing mysteries.** Whatever you dangle in Book 1, you owe readers an answer. Know the answers before you print the questions, or at minimum know which questions are holding up the roof.
-5. **The ending's shape.** Not the details, just the shape. A writer who knows the final image writes middles that point somewhere, and it shows.
+**The size.** A trilogy, an open-ended series, or standalone stories in a shared world. A trilogy needs its ending planned early. An open series needs a cast and a setting that can keep producing trouble.
 
-## Structure: Every Book Complete, Every Book a Step
+**The ceiling.** How strong can people get, and how bad can things get? If Book 2 nearly destroys the world, Book 6 has a problem.
 
-The craft standard is the dual arc: each book resolves its own story question while advancing the series question. Readers will forgive an unresolved series arc. A book with no ending they will remember for years, and mention. In practice this means every book gets its own beginning, middle, and climax, moves the series arc once in a way that sticks, and closes on a hook that reopens tension without cheating the ending you just delivered.
+**The answers.** If you raise a mystery in Book 1, know the solution, or at least have one you'd be willing to use. You can always find a better one later.
 
-Arc templates help here, treated as pre-flight checklists rather than formulas. Lay your outline against one and the missing beats surface while the book is still an outline, when they are cheap. Bramble ships ten structures for exactly this purpose.
+**The ending.** A rough shape is enough. Even one image, like who's standing there and what it cost, gives you something to aim the middle books at.
 
-## Continuity: The Series Bible Is Not Optional
+## How do you structure each book?
 
-By Book 2 you're writing two things at once: new story, and compliance with old story. The second job needs a series bible, one home for characters, locations, world rules, timeline, and storylines, recording what you stated in print and when you stated it. Build it during Book 1, while everything is fresh. Reconstructing a bible from published books means weeks of rereading your own work with a highlighter, and a few famous authors have ended up consulting fan wikis to find out what they themselves invented, which is its own kind of ghost story.
+Give each one its own beginning, middle, and end. The main problem of that book should be settled by the last page, even while the larger story stays open. Readers will wait for the big answer if each book gives them a finished story on the way.
 
-Two habits matter more than any structural choice. Record facts in the same session that invents them. And keep the history when facts change, because a bible that shows only the current state cannot answer "what did readers know at the end of Book 2," and that is half of everything you will ever ask it. (Full guide: what is a series bible.)
+Then move the series forward once in a way you can't undo: somebody dies, a secret comes out, or a side is chosen.
 
-## Track Storylines, Not Just Books
+Here's a simple grid you can fill in before you draft. The examples are made up.
 
-A series carries threads that span volumes: the slow-burn romance, the background conspiracy, the mentor's secret. A thread that lives only in your head will get dropped, and dropped threads are the most-cited complaint in long-series reviews, right ahead of the eye colors. List every open thread, note what each book did to it, and reread the list when you outline the next book. Bramble tracks storylines beside the manuscript, so the conspiracy you planted in Book 1 stays visible while you draft Book 4, glaring at you patiently.
+| | This book's problem | How it's settled | What changes for good |
+|---|---|---|---|
+| Book 1 | Find the missing heir | Found, and she refuses the crown | The heir knows she's a target |
+| Book 2 | Survive the siege | The city holds | The mentor was working for the other side |
+| Book 3 | Take back the capital | They win it | She takes the crown after all |
 
-## Plan for the Reread Gap
+If a book's last column is empty, it might be a side story. Those are fine to write, as long as you know that's what it is.
 
-Your readers wait a year between your books and remember less than you think. So do you, which is somehow more embarrassing. Give yourself a refresher before drafting (Bramble opens each book with a Previously On recap), and re-establish key facts for readers in early chapters through action rather than summary.
+If you like story structures, lay one over each book and see which beats are missing. Bramble has ten built in, including the three-act structure and the Hero's Journey, and you can swap them without touching your prose.
+
+## How do you keep track of storylines across books?
+
+Make a list of open threads. Each gets a name and one line per book: the romance, the conspiracy, whatever the mentor isn't saying. Read the list when you outline the next book, so nothing gets left behind in Book 2 by accident.
+
+In Bramble these are tracks on the Story Map, one line per storyline, and you can tie a track to a character.
+
+You'll also want a record of plain facts, like eye colours, dates, and rules of magic. That's a [series bible](/blog/what-is-a-series-bible), and the best time to start one is during Book 1.
+
+## What should you do between books?
+
+Read your own notes before you start the next one, and skim the last few chapters of the previous book. A year is a long time, and your readers will have forgotten things too. Work the key facts into early scenes and spare them the page of summary.
+
+It also helps to leave yourself a note when you finish. Write down what you'd do next while you still remember why.
 
 ## FAQ
 
-**Should I outline the entire series before writing Book 1?**
-Outline the promise, the ceiling, and the ending's shape. Detailed multi-book outlines rarely survive contact with drafting. The five decisions above are the durable core.
+**Should I outline the whole series first?**
+Outline the five decisions above and the book you're about to write. If you enjoy outlining further ahead, go for it, and expect to change it.
 
-**How is planning a series different from planning a standalone?**
-A standalone spends everything it has. A series budgets: escalation, revelations, and character growth get rationed across books, and every printed fact becomes a constraint you live with, like a roommate.
+**How many books should a series have?**
+As many as the main question needs. If you can't say what Book 4 changes, you may have a trilogy.
 
-**When should I start my series bible?**
-During Book 1. Capturing facts as you draft costs minutes per session. Reconstruction costs weeks.
+**Can I turn a standalone into a series?**
+Yes. Go back and list everything the first book established before you plan the second. In Bramble you can turn a standalone into a series and its bible goes with it.
 
-**What software should I use to plan a series?**
-See our best writing software for series authors guide. You need character and location tracking, storyline tracking, a bible shared across books, and all of it beside the manuscript.
+**Should I write the whole series before publishing Book 1?**
+You don't have to. Drafting ahead gives you a chance to fix early details, and it also means waiting longer to find out if anyone wants to read it.
 
+**What software helps with planning a series?**
+Something that can hold more than one book and share notes between them. I compared the options in [writing software for a book series](/blog/best-writing-software-series-authors).
 
-**Book 5 is already coming for you.** Bramble gives every series a bible, arc templates, and a memory that never takes a year off between books. Try it free for 14 days. No credit card, no dropped threads.
+If you're planning Book 2 right now, you can import Book 1 into [Bramble](/), check which characters and places it finds, and plan from there. The trial is 14 days and doesn't need a credit card.

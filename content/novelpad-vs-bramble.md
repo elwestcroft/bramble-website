@@ -1,58 +1,75 @@
 ---
-title: NovelPad vs Bramble: Minimalist Bible or Full Story Engine?
+title: NovelPad vs Bramble: Two Story Bibles Compared
 tag: Comparisons
-excerpt: NovelPad vs Bramble compared: story bible depth, tracking features, platform models, and which minimalist-versus-maximalist trade fits your writing.
+excerpt: NovelPad finds your characters automatically and runs on Windows, Mac, and Linux. Bramble shares one bible across a series. Prices and trade-offs.
 cta:
 order: 11
 date: 2026-07-10
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# NovelPad vs Bramble: Minimalist Bible or Full Story Engine?
+# NovelPad vs Bramble: Two Story Bibles Compared
 
-> **TL;DR:** NovelPad pairs a calm editor with a light story bible, on subscription. Bramble makes the bible the engine: structured records, a vine-linked Board, and series-wide continuity, $39.99 CAD once. Minimalism: NovelPad. Complexity: Bramble.
+> **Short answer:** NovelPad is the better pick if you use Windows or Linux, want sync, or like having characters tracked automatically from your prose. Bramble is the better pick if you're on a Mac writing several connected books that need one shared bible, dated facts, LitRPG stat boxes, or print-ready files.
 
-NovelPad and Bramble both believe a novelist needs a story bible beside the manuscript. They disagree about how deep it should go. NovelPad pairs a calm, distraction-free editor with a light bible for characters, places, and lore. Bramble makes the bible the engine: structured character records with a visual relationship web, location and storyline tracking, and series-spanning continuity, in a more featureful (and, we admit, busier) environment. Minimalists will prefer NovelPad's quiet. Complexity wranglers will hit its ceiling, probably around Book 2.
+I make Bramble, so do check my work. The NovelPad details here come from its own site.
 
-## What NovelPad Gets Right
-
-NovelPad's editor is calm in a way few apps manage: clean, distraction-free, with manuscript stats and a well-liked version history ("Rewind") that punch above the tool's size. The story bible concept is correct, keeping characters, places, and lore beside the draft, and for a standalone with a moderate cast it may be all the structure you need. Higher tiers add an AI assistant for brainstorming. It is subscription-priced, browser-based on desktop, with mobile apps that can write offline and sync when you reconnect.
-
-## Where NovelPad Runs Out
-
-The bible is a note-taking layer rather than a tracking system. Entries are pages, not structured records, with no relationship mapping, no versioned continuity, and no series-level view across books. Reviewers keep noting that the feature set trails similarly priced competitors, and large manuscripts can feel sluggish in the browser. Your manuscript also lives in their cloud rather than in files you hold. NovelPad is a pleasant place to write one book. Nobody built it to manage five.
-
-## What Bramble Does Differently
-
-Bramble is for the writer whose story is the complicated part. Characters, locations, and storylines are structured, tracked entities. The Board is a corkboard for the looser ideas, its cards linked with vines. The Series Bible spans every book on a shelf, so continuity survives across volumes. Around that core: story arc templates, writing sprints and goals, challenges, desk themes, a Previously On recap for instant re-entry, LitRPG stat boxes, Word import, and a print preview studio for export. It is macOS desktop software, local by design: your manuscripts are plain files on your Mac, and they stay yours.
-
-## Head to Head
+## How they compare
 
 | | NovelPad | Bramble |
 |---|---|---|
-| Editor feel | Minimalist, calm | Full-featured, themeable |
-| Story bible | Light note pages | Structured, tracked, series-wide |
-| Relationship mapping | No | Vine-linked Board |
-| Storyline tracking | Light | Native |
-| Platform | Web (desktop) + mobile apps | macOS desktop |
-| Offline | Mobile apps only | Yes, local files |
-| Motivation tools | Basic | Sprints, goals, challenges |
-| LitRPG support | No | Native stat boxes |
-| Pricing | Subscription | $39.99 CAD one-time |
+| Price | US$89 once for desktop, US$349 lifetime, or US$15 a month | CA$39.99, one time |
+| Platforms | Mac, Windows, Linux, browser | Mac only (macOS 15 or later) |
+| Works offline | Yes, in the desktop app | Yes |
+| Sync | Optional paid cloud | Your own cloud folder, if you want one |
+| Finding characters | Automatic, by name and nickname | You link names as you write, or link old ones in bulk |
+| Character records | Profile, aliases, mentions per chapter | Profile, relationships, dated history, scenes, stat boxes |
+| Several books, one bible | Its own site gives this one to Dabble | Yes |
+| Boards | The same scene can sit on chapter, plot, and timeline boards | Storyline tracks, a grid, and a sticky-note board |
+| Beta readers | Shared online, with roles | Export a PDF or Word file |
+| Export | Word and EPUB | Word, EPUB, print PDF, agent submission format, and more |
 
-## Which Should You Choose?
+NovelPad prices are its regular ones as of December 2026. It had a holiday sale running when I looked.
 
-Choose NovelPad if minimalism is the point: one book at a time, a modest cast, and quiet over capability. Choose Bramble when quiet stops being enough: a series, a big cast, a deep world, a system-driven genre. The dividing question is simple. Is your bible a place you jot things, or a system you rely on?
+## What does NovelPad do better?
+
+The automatic tracking is clever. You pick a character, and every scene that mentions them shows up on their board, including scenes that use a nickname. A chart shows mentions per chapter, so you can see when someone has dropped out of the story. There's nothing to tag.
+
+Its boards are strong as well. One scene can appear in a chapter view, a subplot view, and a timeline without being copied.
+
+It also runs on Windows and Linux, and you can add sync and online sharing if you want them.
+
+## What does Bramble do better?
+
+**Series.** Every book in a Bramble series uses the same characters, places, items, and rules. NovelPad's own [comparison with Dabble](https://novelpad.co/compare/dabble) lists several manuscripts in one project as a point in Dabble's favour, so if you're writing five connected books, look closely at how it handles that.
+
+**History.** You can record that something became true at a certain point, and the earlier version stays underneath. Items keep track of who has had them.
+
+**Deliberate links.** Bramble asks you to link names, with @ for people, # for places, and * for items. It's a small extra step. In return, you can rename a character and have the linked mentions change in every book. It can also sweep up older, unlinked mentions for you.
+
+**Printing.** Bramble has a design studio for ebook and print interiors, with a preview of the actual pages.
+
+**Price.** It costs less than NovelPad's desktop licence, though of course it only runs on one kind of computer.
+
+## Which should you try first?
+
+If you're not on a Mac, it's NovelPad, easily. If you are, think about how many books share this world. For a single novel, NovelPad's automatic boards may be all you need. For a series, start with Bramble and see if the shared bible earns its keep.
 
 ## FAQ
 
-**Can I move a NovelPad project to Bramble?**
-Export your manuscript to Word and import the .docx into Bramble; bible notes migrate manually.
+**Is NovelPad a subscription?**
+It can be. There's a US$15 monthly plan, a US$89 desktop licence, and a US$349 lifetime licence that includes two years of its cloud service.
 
-**Does Bramble have AI writing features?**
-No. Bramble organizes and motivates. The writing is yours, which was rather the point of becoming a writer.
+**Can I move a book from NovelPad to Bramble?**
+Yes. Export it as a Word file and import that. Bramble finds the chapters and suggests names for the bible, and you choose which to keep. Your NovelPad notes would need to be copied over.
 
-**Is web-based or desktop better for novelists?**
-Web wins for any-device access. Desktop wins for offline reliability and local ownership of your manuscript. Decide by how and where you actually write, not how you imagine you might someday.
+**Does NovelPad have AI?**
+Its site says no AI reads your words or writes for you. Bramble doesn't have AI writing features either.
 
+**Which one works offline?**
+Both do on the desktop.
 
-**Jotting is lovely until Book 3 asks a question.** Bramble turns your notes into a system that answers back. Try it free for 14 days, no credit card required.
+**What about Dabble?**
+Dabble is stronger on phones and co-writing. I cover it in [Dabble vs Bramble](/blog/dabble-vs-bramble).
+
+You can try both without a credit card. If you're writing a series on a Mac, [start the Bramble trial](/) with Book 1 and see what it picks up.

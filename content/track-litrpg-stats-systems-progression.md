@@ -1,54 +1,71 @@
 ---
-title: How to Keep Track of LitRPG Stats, Systems, and Progression
+title: How to Track LitRPG Stats, Skills, and Systems
 tag: LitRPG
-excerpt: The complete tracking system for LitRPG authors: stats, skills, levels, inventory, and system rules, and how to keep progression consistent across a long series.
+excerpt: How to keep LitRPG stats, XP, skills, loot, and System rules consistent over a long series, with a change-log layout you can copy into a spreadsheet.
 cta:
 order: 3
 date: 2026-07-03
-updated: 2026-07-15
+updated: 2026-12-24
+byline: SJ McKay, founder of Bramble
 ---
-# How to Keep Track of LitRPG Stats, Systems, and Progression
+# How to Track LitRPG Stats, Skills, and Systems
 
-> **TL;DR:** Track six ledgers, each with change history: stats, skills, levels and XP, inventory, currencies, and the System's own rules. Snapshot every character sheet at the end of each book, and never do level math in your head. Your readers have spreadsheets.
+> **Short answer:** Keep a change log as well as a character sheet. Each time a number moves, record the chapter, the old value, the new value, and the reason. Track stats, skills, levels and XP, inventory, currency, and System rules this way, and save a full snapshot of every sheet when a book ends.
 
-You need to track six things with database-grade reliability: character stats, skills and abilities, levels and experience, inventory, currencies, and the System's own rules. LitRPG readers are the most continuity-sensitive audience in fiction, because the genre's promise is a consistent system, and they arrive with spreadsheets, like auditors, which is essentially what they are. They will notice when your protagonist's Strength drops ten points between chapters. They will also notice the cooldown.
+Most novelists track facts that change once in a while. In LitRPG the numbers change on purpose, sometimes several times a chapter, and they're printed on the page where anyone can check them. A single "current stats" sheet can't tell you whether Strength 31 in Chapter 95 is a debuff you wrote or a typo.
 
-This guide covers what to track, how to structure it, and how to keep a progression fantasy honest across hundreds of chapters and one increasingly suspicious comment section.
+## What does a good stat log look like?
 
-## Why LitRPG Tracking Is Harder Than Normal Character Tracking
+One row per change. This works in any spreadsheet:
 
-A regular novelist tracks facts that change occasionally. You track values that change constantly, by design, because change is the product. Every fight can touch HP, XP, and durability. Every level-up touches multiple stats. Every loot drop touches inventory. Multiply by a supporting cast with their own sheets, then by a Royal Road schedule of several chapters a week, and memory-based tracking fails inside a single arc. The genre quietly requires you to become your own game database administrator, a job you did not apply for.
+| Chapter | Character | Stat | From | To | Why |
+|---|---|---|---|---|---|
+| 80 | Kesh | Strength | 31 | 34 | Level 12, 3 points |
+| 88 | Kesh | Strength | 34 | 31 | Marrow Curse, lasts until cleansed |
+| 97 | Kesh | Strength | 31 | 34 | Curse cleansed |
 
-## The Six Ledgers Every LitRPG Author Needs
+The "Why" column does most of the work. When a reader asks about Chapter 95, you'll have an answer.
 
-1. **Stat sheets.** Current values for every statted character, with a change history. History is the part most authors skip and most need. When a reader asks why Strength was 34 in chapter 80 and 31 in chapter 95, you need to know whether that is a debuff you wrote or an error you shipped, and you would prefer to know before they do.
-2. **Skills and abilities.** Name, rank, effect, cost, cooldown, and acquisition chapter. Cooldowns and costs generate more reader-reported errors than anything else in the genre.
-3. **Levels and XP.** The curve itself (how much XP each level requires) plus each character's position on it. If your math is visible, readers will check it. Some will build spreadsheets. Yours has to be better than theirs, which is a strange arms race to be in, but here we are.
-4. **Inventory.** Plot-relevant items only, with acquisition and loss points. Nobody cares about the 400th rat pelt. Everyone cares about the artifact sword you forgot the protagonist sold.
-5. **Currencies and resources.** Gold, mana crystals, contribution points, whatever your economy runs on. An untracked economy drifts, and a drifting economy quietly breaks your stakes.
-6. **System rules.** The constitution of your world: how the System works, what it forbids, the edge cases you have already ruled on. Every rule you print is a promise. Keep the promises in one list and reread it before writing exploits.
+## What else needs tracking?
 
-## Stat Blocks in the Manuscript Are Data, Not Decoration
+**Skills and abilities.** Name, rank, effect, cost, cooldown, and the chapter where it was learned. Cooldowns are easy to forget in the middle of a fight scene, so keep them somewhere you can see while you write one.
 
-The genre's signature blue boxes are also a tracking opportunity. If your stat blocks are formatted text pasted into the manuscript, every one of them is a fresh chance to typo a number that contradicts your ledger. Bramble treats stat boxes as first-class objects: you insert them into the page as structured blocks linked to the character they belong to, so the box in the prose and the record in your tracker stay connected instead of drifting apart like parallel systems, which is what they were. In a genre where the interface is the aesthetic, that link is the difference between decoration and a source of truth.
+**Levels and XP.** Decide the curve once, meaning how much XP each level takes, and put it in a table. If you show XP totals on the page, check each one against the table before you publish.
 
-## Progression Across a Long Series
+**Inventory.** Only what matters to the plot, with where it was gained and lost. You can skip the rat pelts. You can't skip the artifact sword your hero sold two arcs ago.
 
-Progression fantasy runs long: five, ten, fifteen books. Three habits keep a long system coherent. Snapshot every character sheet at the end of each book, so each new book starts from a known state. Log rule additions with their chapter, because the System you have at Book 8 is an accumulation of rulings and you will need the case law. And track your power ceiling on purpose. Write down where the top of your world sits, so escalation stays a choice instead of an accident you explain in an author's note.
+**Currency.** Rough income and prices. If a healing potion costs 5 gold in the first town and 500 in the third, that's fine as long as you meant it.
+
+**System rules.** Every ruling the System has made on the page, with its chapter. Reread the list before you write an exploit, since your readers will know if it was already forbidden.
+
+## How do you keep stat blocks and notes in sync?
+
+Every stat block you paste into a chapter is a second copy of your numbers, and second copies drift. You've got two decent options.
+
+If you use a spreadsheet, update the log first and copy from it into the chapter. Never do it the other way around.
+
+If you use Bramble, a stat box is its own kind of block on the page. You insert it, tell it whose it is, and it links to that character. Any level, class, or HP you type as you create it is saved to their record, and the character's profile lists every stat box they've had, with book and chapter. It won't do the XP math for you, so keep your curve handy.
+
+## How do you manage progression over ten books?
+
+Take a snapshot of every sheet at the end of each book. When you start the next one, that's your starting point, and you don't have to replay the log.
+
+Pick a power ceiling early, too. Write down who sits at the top of the world and roughly what they can do. It's much easier to pace levels when you know how much room is left.
+
+For everything that isn't a number, like who betrayed whom and where the guild hall is, you'll want a regular [series bible](/blog/what-is-a-series-bible) alongside the log.
 
 ## FAQ
 
-**What is the best software for writing LitRPG?**
-Generic writing tools handle prose and ignore systems, which is half the genre. Look for structured character tracking, in-manuscript stat blocks, and change history. Bramble was built with LitRPG authors as a primary audience, stat boxes and all.
+**What software is best for writing LitRPG?**
+A word processor plus a spreadsheet will do it. If you'd like stat boxes, character records, and the manuscript in one place, that's one of the things [I built Bramble for](/litrpg-writing-software). It runs on macOS only.
 
-**How do I keep XP math consistent?**
-Define the curve once, write it in your system rules ledger, and never do level math in your head mid-chapter. Check every visible number against the curve before publishing.
+**Should I track stats for side characters?**
+Track anyone whose numbers appear on the page. If you've only described someone as "strong," you're off the hook.
 
-**Do readers really audit stats?**
-Yes. Royal Road comment sections routinely include reconstructed spreadsheets of protagonist stats. Treat your most obsessive reader as your QA department and stay one step ahead of them.
+**How do I fix a stat mistake I've already published?**
+On a serial site, correct the chapter and mention it in the author's note. In a finished book, either fix the file and upload it again, or add an in-world reason to your rules list and make it official.
 
-**Should I track side characters' stats too?**
-Track any character whose numbers appear in print. An untracked printed number is a future error with a publication date.
+**How crunchy should the numbers be?**
+As crunchy as you're willing to maintain. Every stat you show is one you have to keep right for the rest of the series, so it's fine to start with fewer.
 
-
-**Your readers have spreadsheets. Outgun them.** Bramble tracks the stats, links every blue box to its character, and keeps your System's rules a note away, so chapter 200 agrees with chapter 4. Try it free for 14 days. No credit card required.
+[Bramble](/) is free to try for 14 days, no credit card. If you already have chapters written, import them and see how the stat boxes feel in your own story.

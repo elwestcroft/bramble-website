@@ -41,7 +41,7 @@ When I learned about tools like Miro and Whimsical, it changed how I planned thi
 
 I recommend taking your word-vomit notes and putting them up on a wall. Whether that's post-its on your fridge, a big old scrap of paper with some scribbled lines, or a free tool like Excalidraw or Whimsical, it does two things. It makes it easy to look at your story from a different perspective, and it lets you spot tangential side stories branching off the main arc, gaps in the plot, and more.
 
-My go-to format is to map out your main plot points, map out your main character's arc, and then expand from there. Line things up, use a traditional story archetype like the Hero's Journey, and make it visual. In Bramble, I added several story templates so you can pick whichever archetypal journey matches the story you're writing, or you can create your own. I made sure there were plenty of ways to view these arcs, to fit different writers or even what mood you're in. Sometimes I like seeing lines, sometimes I like seeing a chart.
+My go-to format is to [map out](/blog/how-to-plan-a-book-series) your main plot points, map out your main character's arc, and then expand from there. Line things up, use a traditional story archetype like the Hero's Journey, and make it visual. In Bramble, I added several story templates so you can pick whichever archetypal journey matches the story you're writing, or you can create your own. I made sure there were plenty of ways to view these arcs, to fit different writers or even what mood you're in. Sometimes I like seeing lines, sometimes I like seeing a chart.
 
 ## Tip 3: Make your future self happy (leave yourself a note)
 
@@ -59,7 +59,7 @@ Set up a timer. Use your phone, use an egg timer, look at a clock (so old school
 
 The one key: never guilt yourself about missing a goal. Creatives can be the hardest on ourselves, but the point is to light the fire within yourself, not under yourself.
 
-If you have a timer on your phone, set a 10 or 15 minute sprint and race against the clock. It helped me blast through a few extra pages a day, and I could still stop and take a bio break.
+If you have a timer on your phone, set a 10 or 15 minute [sprint](/blog/writing-sprints-guide) and race against the clock. It helped me blast through a few extra pages a day, and I could still stop and take a bio break.
 
 ## Tip 5: Read (refill the tank)
 
