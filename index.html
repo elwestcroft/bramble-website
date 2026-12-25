@@ -1062,31 +1062,6 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 
 </div><!-- /view-home -->
 
-<div id="view-privacy" class="hidden">
-  <div class="article">
-    <a class="back" href="#" onclick="go('home');return false">← Back to Bramble</a>
-    <div class="tag">Legal</div>
-    <h1>Privacy Policy</h1>
-    <p><strong>The short version.</strong> Bramble is a macOS app that runs on your computer. Your manuscripts, characters, notes, and everything else you create live as plain files on your Mac, not on our servers. We can't read your book. We don't want to. We don't train anything on it.</p>
-    <h2>What Bramble stores, and where</h2>
-    <p>Your projects are non-proprietary files on your disk. They stay there. Bramble does not upload your writing to us, and there is no Bramble cloud your manuscript is copied to. If you choose to keep your library in iCloud, Dropbox, or Google Drive, that is your storage provider under their terms, not ours.</p>
-    <h2>What we do collect</h2>
-    <p>Only what's needed to sell and license the app. When you buy Bramble, our payment provider handles the transaction and we receive your email address and license status so we can support you and keep your license valid. The free trial runs on your Mac and doesn't ask for your name or email.</p>
-    <ol>
-      <li><strong>Purchase and license data.</strong> Handled by Lemon Squeezy (or any successor payment provider) acting as merchant of record. They process your payment and billing details; we never see or store your full card information. We receive your email, order, and license key status.</li>
-      <li><strong>License validation.</strong> Bramble contacts the licensing service to confirm your license is active, with an offline grace period so you can keep writing without a connection. This exchanges your license key, not your writing.</li>
-      <li><strong>Update checks.</strong> Each time it opens, Bramble asks GitHub, where we publish new versions, whether there's a newer one. The request doesn't include your writing, your name, or your license key. As with any web request, GitHub can see your IP address. Nothing is downloaded until you say yes.</li>
-      <li><strong>Optional support contact.</strong> If you email info@trybramble.app, we keep that correspondence to help you.</li>
-    </ol>
-    <h2>What we don't do</h2>
-    <p>We don't sell your data. We don't use your writing to train AI. We don't run advertising trackers inside the app. There is no generative AI in your manuscript, by design.</p>
-    <h2>Your choices</h2>
-    <p>You can request a copy of the limited data we hold (your email, order, and license status), ask us to delete it, or deactivate a license from your device. Because your writing lives on your Mac, deleting your account with us does not touch your manuscripts; those are yours to keep or remove.</p>
-    <h2>Contact</h2>
-    <p>Questions about privacy? Email <strong>info@trybramble.app</strong>. The full, current policy is published at https://trybramble.app/privacy.</p>
-    <div class="cta-block"><strong style="font-family:var(--display);font-size:19px">Your words never leave your Mac unless you send them.</strong><div style="margin-top:16px"><a class="btn" href="#pricing" data-evt="trial_cta_click" data-loc="privacy" onclick="goSection('pricing');return false">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>
-  </div>
-</div>
 <div id="view-blog" class="hidden">
   <div class="wrap blog-hero">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/" onclick="go('home');return false">Home</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Blog</span></nav>
@@ -1127,7 +1102,7 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 
 <script>
 function showView(view, skipScroll){
-  ['home','blog','article','privacy'].forEach(v=>document.getElementById('view-'+v).classList.toggle('hidden', v!==view));
+  ['home','blog','article'].forEach(v=>document.getElementById('view-'+v).classList.toggle('hidden', v!==view));
   document.querySelector('.nav-links').classList.remove('open');
   var burger=document.querySelector('.burger'); if(burger) burger.setAttribute('aria-expanded','false');
   if(view!=='article'){ const ld=document.getElementById('breadcrumb-jsonld'); if(ld) ld.remove(); }
@@ -1140,7 +1115,6 @@ let navState={view:'home'};
 function hashFor(s){
   if(s.view==='article' && s.slug) return '#article/'+s.slug;
   if(s.view==='blog') return '#blog';
-  if(s.view==='privacy') return '#privacy';
   return location.pathname+location.search;
 }
 function pushNav(s){
@@ -1157,6 +1131,7 @@ function goSection(id){
   requestAnimationFrame(()=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:reduceMotion?'auto':'smooth'}); });
 }
 window.addEventListener('popstate', function(e){
+  if(location.hash==='#privacy'){ location.replace('/privacy'); return; }
   const s=e.state||{view:'home'};
   navState=s;
   if(s.view==='article' && s.slug && !renderArticle(s.slug)){ showView('blog'); return; }
@@ -1166,7 +1141,7 @@ function initNav(){
   const h=location.hash; let s={view:'home'};
   if(h.indexOf('#article/')===0){ const slug=h.slice(9); s=renderArticle(slug)?{view:'article',slug:slug}:{view:'blog'}; }
   else if(h==='#blog'){ s={view:'blog'}; }
-  else if(h==='#privacy'){ s={view:'privacy'}; }
+  else if(h==='#privacy'){ location.replace('/privacy'); return; } // old address: the policy has its own page
   navState=s;
   try{ history.replaceState(s,'',hashFor(s)); }catch(e){ history.replaceState(s,''); }
   showView(s.view, true); // initial load: don't force a scroll/reflow
