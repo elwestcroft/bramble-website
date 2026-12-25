@@ -2,13 +2,13 @@
 // Static page generator for Bramble.
 //
 // Source of truth for article content: content/<slug>.md (frontmatter + body).
-// Shared style/nav/footer chrome is pulled from index.html so pages match the app.
+// The shared header, footer and styles come from blocks/shell.html. The homepage (index.html) is written by hand.
 // Emits real, crawlable static HTML so search engines and non-JS crawlers get
 // full article content, meta tags, and JSON-LD.
 //
 // Pure Node, zero dependencies. Run:  node build.mjs  (after editing content/*.md)
 // Output (committed to the repo, served as-is by Vercel):
-//   articles.js (data the SPA loads), blog/index.html, blog/<slug>.html,
+//   blog/index.html, blog/<slug>.html,
 //   <page>.html for each pages/<page>.md (feature pages + About),
 //   sitemap.xml, robots.txt
 //
@@ -21,12 +21,13 @@ import { dirname, join } from 'node:path';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://trybramble.app';
 
+// index.html is the homepage, written by hand. Every other page takes its header, footer and
+// styles from blocks/shell.html, and its analytics and consent banner from index.html.
 const src = readFileSync(join(ROOT, 'index.html'), 'utf8');
-
-// ---- pull the shared pieces out of index.html (one source of truth) ----
-const grab = (re, label) => {
-  const m = src.match(re);
-  if (!m) throw new Error('Could not find ' + label + ' in index.html');
+const shell = readFileSync(join(ROOT, 'blocks', 'shell.html'), 'utf8');
+const grab = (from, re, label) => {
+  const m = from.match(re);
+  if (!m) throw new Error('Could not find ' + label);
   return m[0];
 };
 
@@ -42,22 +43,19 @@ const MUST_HAVE = [
 for (const [re, label] of MUST_HAVE) if (!re.test(src)) throw new Error('index.html is missing ' + label + '. Search and social previews depend on it.');
 if (/<meta[^>]+name="robots"[^>]+noindex/i.test(src)) throw new Error('index.html is set to noindex, which would remove the site from search.');
 
-const ICON = grab(/<link rel="icon"[^>]*>/, 'favicon link');
-const STYLE = grab(/<style>[\s\S]*?<\/style>/, '<style> block');
+// The FAQ search engines read must be the FAQ visitors read.
+const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const shownFaq = [...src.slice(src.indexOf('id="faq"')).matchAll(/<details[^>]*><summary>(.*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => plain(m[1]) + ' ' + plain(m[2]));
+const schemaFaq = JSON.parse(grab(src, /\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?(?=<\/script>)/, 'the FAQPage schema in index.html')).mainEntity.map((q) => q.name + ' ' + q.acceptedAnswer.text);
+if (shownFaq.join('\n') !== schemaFaq.join('\n')) throw new Error('index.html: the FAQPage schema and the questions on the page have drifted apart. Change both.');
+for (const m of src.matchAll(/(?:src|href|data-loop)="(\/[^"#?]+\.\w+)"/g)) if (!existsSync(join(ROOT, m[1]))) throw new Error('index.html uses ' + m[1] + ', which doesn\'t exist');
 
-// Convert the SPA's onclick-based nav into plain links that work without JS.
-// Allow other attributes (e.g. data-evt/data-loc on the nav CTA) to sit between
-// href and onclick; $1 preserves them, and the SPA-only onclick is stripped.
-const staticNav = (html) => html
-  .replace(/href="[^"]*"([^>]*?)\s+onclick="goSection\('([^']+)'\);return false"/g, 'href="/#$2"$1')
-  .replace(/href="[^"]*"([^>]*?)\s+onclick="go\('blog'\);return false"/g, 'href="/blog"$1')
-  .replace(/href="[^"]*"([^>]*?)\s+onclick="go\('home'\);return false"/g, 'href="/"$1')
-  .replace(/href="[^"]*"([^>]*?)\s+onclick="openArticle\('([^']+)'\);return false"/g, 'href="/blog/$2"$1');
-
-const HEADER = staticNav(grab(/<header>[\s\S]*?<\/header>/, '<header>'));
-const FOOTER = staticNav(grab(/<footer>[\s\S]*?<\/footer>/, '<footer>'));
-const ANALYTICS = grab(/<!-- consent\+analytics:start -->[\s\S]*?<!-- consent\+analytics:end -->/, 'analytics block');
-const BANNER = grab(/<!-- consent-banner:start -->[\s\S]*?<!-- consent-banner:end -->/, 'consent banner');
+const ICON = grab(shell, /<link rel="icon"[^>]*>/, 'the favicon link in blocks/shell.html');
+const STYLE = grab(shell, /<style>[\s\S]*?<\/style>/, 'the <style> block in blocks/shell.html');
+const HEADER = grab(shell, /<header>[\s\S]*?<\/header>/, 'the <header> in blocks/shell.html');
+const FOOTER = grab(shell, /<footer>[\s\S]*?<\/footer>/, 'the <footer> in blocks/shell.html');
+const ANALYTICS = grab(src, /<!-- consent\+analytics:start -->[\s\S]*?<!-- consent\+analytics:end -->/, 'the analytics block in index.html');
+const BANNER = grab(src, /<!-- consent-banner:start -->[\s\S]*?<!-- consent-banner:end -->/, 'the consent banner in index.html');
 
 // ---- article content: one Markdown file per article in content/ ----
 const parseArticle = (file) => {
@@ -90,18 +88,12 @@ const ARTICLES = readdirSync(join(ROOT, 'content'))
   .map(parseArticle)
   .sort((a, b) => a.order - b.order);
 
-// ---- articles.js: the data the SPA (index.html) loads at runtime ----
-// Feature posts only exist as real pages, so the SPA gets a card that links there instead of the body.
-const spaData = ARTICLES.map(({ slug, title, tag, excerpt, body, cta, byline, feature }) => (feature ? { slug, title, tag, excerpt, page: 1 } : { slug, title, tag, excerpt, body, cta, byline }));
-writeFileSync(join(ROOT, 'articles.js'), 'window.ARTICLES = ' + JSON.stringify(spaData) + ';\n');
-
 // ---- helpers ----
 const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ld = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-// Markdown renderer — ported verbatim from index.html's mdToHtml so static
-// output matches the in-app rendering exactly.
+// Markdown renderer for posts and pages.
 function mdToHtml(md){
   const lines=md.split('\n'); let html=''; let inList=false; let para=[]; let tbl=[]; let quote=[];
   const inline=s=>s.replace(/\[([^\[\]]+)\]\((\/[^\s)"]*|https:\/\/[^\s)"]+|mailto:[^\s)"]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
@@ -338,7 +330,7 @@ for (const p of PAGES) {
 const KNOWN = new Set(['/', '/blog', '/privacy', ...PAGES.map((p) => '/' + p.slug), ...withBody.map((a) => '/blog/' + a.slug)]);
 for (const x of [...withBody, ...PAGES]) for (const m of x.body.matchAll(/[^!]\[[^\]]+\]\((\/[^\s)#]*)/g)) if (!KNOWN.has(m[1]) && !(/\.\w+$/.test(m[1]) && existsSync(join(ROOT, m[1])))) throw new Error(`${x.slug}: links to ${m[1]}, which doesn't exist`);
 
-// ---- privacy policy (generated from the shared shell so it never drifts from index.html) ----
+// ---- privacy policy (generated, so edit it here and not in privacy.html) ----
 const privacyBody = `
 <main id="main">
   <div class="article">
@@ -360,6 +352,7 @@ const privacyBody = `
     <p>This marketing website uses Google Analytics to understand how visitors find and move through the pages, so we can improve them. This is separate from the Bramble app; the app itself still runs no analytics or advertising trackers, as described above.</p>
     <p>We may also use this data with Google&rsquo;s advertising features &mdash; including remarketing to people who have visited the site &mdash; to measure and improve our advertising. Advertising cookies are set only with your consent, and are denied by default for visitors in the European Economic Area and the United Kingdom.</p>
     <p>We use Google Consent Mode. If you visit from the European Economic Area or the United Kingdom, analytics and advertising storage are <strong>denied by default</strong> and no analytics cookies are set unless you choose <strong>Accept</strong> on the cookie banner. You can change your mind any time with the <strong>Cookie choices</strong> link in the footer. Elsewhere, analytics runs by default and you can decline with the same control. Your choice is remembered on your device.</p>
+    <p>The homepage can remember where you stopped, so it can offer to take you back there next time. It keeps the section you were reading, and the title if you typed one into the sample book. That note stays in your browser and is never sent to us. We don't keep it for visitors from the European Economic Area or the United Kingdom, or for anyone who has declined cookies. If you press Pause motion, your browser remembers that too. Clearing your browser's data for trybramble.app removes both.</p>
     <h2>What we don't do</h2>
     <p>We don't sell your data. We don't use your writing to train AI. We don't run advertising trackers inside the app. There is no generative AI in your manuscript, by design.</p>
     <h2>Your choices</h2>

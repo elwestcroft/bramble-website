@@ -20,7 +20,7 @@ const EEA = new Set([
 
 export const config = {
   // HTML page routes only — skip /img, /fonts, and anything with a file extension
-  // (articles.js, sitemap.xml, favicon.png, *.webp, *.woff2, …).
+  // (home.js, sitemap.xml, favicon.png, *.webp, *.woff2, …).
   matcher: ['/((?!img/|fonts/|.*\\.[a-zA-Z0-9]+$).*)'],
 };
 

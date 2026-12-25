@@ -1,8 +1,10 @@
 # Bramble Marketing Site
 
-Static site. Two real HTML files, no build step, no dependencies.
+Static site with no framework. `node build.mjs` generates every page except the homepage; its output is committed and served as-is.
 
-- `index.html` — the homepage (single-page: features, who-it's-for, desks, pricing, blog, FAQ). Logos and blog article text are embedded, so there are no loose assets.
+- `index.html` — the homepage, with `css/home.css`, `js/home.js`, `js/thicket.js`, `media/` and `img/home/`.
+- `blocks/shell.html` — the header, footer and styles shared by every other page.
+- `content/*.md` — blog posts. `pages/*.md` — feature pages and About.
 - `privacy.html` — the standalone privacy policy. Loads directly, JS off. The homepage footer's "Privacy" link points here.
 - `vercel.json` — `cleanUrls` on, so `privacy.html` serves at `/privacy` (no extension), matching the URL the Founder's Edition EULA references.
 
