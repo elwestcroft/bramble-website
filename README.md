@@ -6,7 +6,7 @@ Static site with no framework. `node build.mjs` generates every page except the 
 - `blocks/shell.html` — the header, footer and styles shared by every other page.
 - `content/*.md` — blog posts. `pages/*.md` — feature pages and About.
 - `privacy.html` — the standalone privacy policy. Loads directly, JS off. The homepage footer's "Privacy" link points here.
-- `vercel.json` — `cleanUrls` on, so `privacy.html` serves at `/privacy` (no extension), matching the URL the Founder's Edition EULA references.
+- `vercel.json` — `cleanUrls` on, so `privacy.html` serves at `/privacy` (no extension), matching the URL the Founder's Edition EULA references. It also forwards `/buy` to the checkout. The homepage and the Bramble app both open `/buy`, so to change checkout or payment provider, change the address there. Keep `/buy` working for good: copies of the app people already have depend on it.
 
 ## Deploy (Vercel + GitHub)
 

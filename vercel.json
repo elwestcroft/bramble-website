@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/buy", "destination": "https://trybramble.lemonsqueezy.com/checkout/buy/75706f0f-5d67-4f1c-81dc-846b094ee0be", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/img/(.*)",

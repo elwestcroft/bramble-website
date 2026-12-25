@@ -49,6 +49,8 @@ const shownFaq = [...src.slice(src.indexOf('id="faq"')).matchAll(/<details[^>]*>
 const schemaFaq = JSON.parse(grab(src, /\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?(?=<\/script>)/, 'the FAQPage schema in index.html')).mainEntity.map((q) => q.name + ' ' + q.acceptedAnswer.text);
 if (shownFaq.join('\n') !== schemaFaq.join('\n')) throw new Error('index.html: the FAQPage schema and the questions on the page have drifted apart. Change both.');
 for (const m of src.matchAll(/(?:src|href|data-loop)="(\/[^"#?]+\.\w+)"/g)) if (!existsSync(join(ROOT, m[1]))) throw new Error('index.html uses ' + m[1] + ', which doesn\'t exist');
+// The homepage and the Bramble app's own Buy button both open /buy, which vercel.json forwards to the checkout.
+if (!JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')).redirects?.some((r) => r.source === '/buy' && r.destination.startsWith('https://') && !r.permanent)) throw new Error('vercel.json no longer forwards /buy to the checkout. The homepage and the app both need it.');
 
 const ICON = grab(shell, /<link rel="icon"[^>]*>/, 'the favicon link in blocks/shell.html');
 const STYLE = grab(shell, /<style>[\s\S]*?<\/style>/, 'the <style> block in blocks/shell.html');
