@@ -52,7 +52,7 @@ for (const m of src.matchAll(/(?:src|href|data-loop)="(\/[^"#?]+\.\w+)"/g)) if (
 
 const ICON = grab(shell, /<link rel="icon"[^>]*>/, 'the favicon link in blocks/shell.html');
 const STYLE = grab(shell, /<style>[\s\S]*?<\/style>/, 'the <style> block in blocks/shell.html');
-const HEADER = grab(shell, /<header>[\s\S]*?<\/header>/, 'the <header> in blocks/shell.html');
+const HEADER = grab(shell, /<header[\s\S]*?<\/header>/, 'the <header> in blocks/shell.html');
 const FOOTER = grab(shell, /<footer>[\s\S]*?<\/footer>/, 'the <footer> in blocks/shell.html');
 const ANALYTICS = grab(src, /<!-- consent\+analytics:start -->[\s\S]*?<!-- consent\+analytics:end -->/, 'the analytics block in index.html');
 const BANNER = grab(src, /<!-- consent-banner:start -->[\s\S]*?<!-- consent-banner:end -->/, 'the consent banner in index.html');

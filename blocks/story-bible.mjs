@@ -33,7 +33,7 @@ export const end = `<section class="sb-end">
   </section>`;
 
 export const css = `
-.sb-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-content:center;gap:32px clamp(32px,4vw,56px);min-height:min(calc(100svh - 75px),800px);padding:48px 0 48px max(32px,calc((100% - 1056px)/2));overflow:clip}
+.sb-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-content:center;gap:32px clamp(32px,4vw,56px);min-height:min(calc(100svh - 72px),800px);padding:48px 0 48px max(32px,calc((100% - 1056px)/2));overflow:clip}
 .sb-words{align-self:end}.sb-top h1{font-size:clamp(2.35rem,3.9vw,3.8rem);line-height:1.06;text-wrap:balance}.sb-top .lede{max-width:42ch;margin:18px 0 26px}.sb-top .microtrust{margin-top:16px}
 .sb-app{grid-area:1/2/span 2;align-self:center;justify-self:end;position:relative;width:min(100%,86.6svh,775px);aspect-ratio:1.14;border-radius:14px 0 0 14px;overflow:hidden;background:#141714;box-shadow:0 0 0 1px var(--hairline),0 34px 80px rgba(8,18,13,.55)}
 .sb-shot{position:absolute;right:0;top:0;height:100%;aspect-ratio:2016/1265}.sb-shot img{display:block;width:100%;height:100%}.marks{position:absolute;inset:0;width:100%;height:100%}

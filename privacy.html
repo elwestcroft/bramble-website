@@ -118,21 +118,14 @@ button{font-family:var(--body)}
 
 /* ---------- nav ---------- */
 /* Perf: solid-ish bar instead of backdrop-filter:blur() — a sticky blurred backdrop re-rasterizes every scroll frame (jank). On the dark canvas .94 opacity looks all but identical. */
-header{position:sticky;top:0;z-index:50;background:rgba(22,24,23,.94);border-bottom:1px solid var(--hairline)}
-.nav{max-width:var(--max);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:28px}
-.logo{display:flex;align-items:center;text-decoration:none}
-.logo img{height:24px;width:auto;display:block}
-.nav-links{display:flex;gap:24px;align-items:center;margin-left:auto}
-.nav-links a{color:var(--text-soft);text-decoration:none;font-size:15px;font-weight:500}
-.nav-links a:hover{color:var(--green)}
-.dropdown{position:relative}
-.dropdown>a{padding:6px 0}
-.dropdown>a::after{content:" ▾";font-size:10px}
-.dropdown-menu{position:absolute;top:100%;left:-12px;margin-top:10px;background:var(--card);border:1px solid var(--hairline);border-radius:10px;padding:8px;min-width:200px;display:none;box-shadow:0 14px 34px rgba(0,0,0,.4)}
-.dropdown-menu::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px;background:transparent}
-.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block}
-.dropdown-menu a{display:block;padding:8px 12px;border-radius:6px}
-.dropdown-menu a:hover{background:var(--card-2);color:var(--text)}
+/* The menu and the footer look the same as the homepage's (css/home.css). Change them in both places. */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 max(24px,calc((100% - 1240px)/2));background:rgba(22,24,23,.94);box-shadow:0 1px 0 var(--hairline);font-size:1rem;line-height:1.2;white-space:nowrap}
+.logo{display:flex;flex:none;align-items:center;min-height:44px;text-decoration:none}.logo img{display:block;width:118px;height:auto;transform:translateY(-14%)}
+.nav nav{display:flex;align-items:center;gap:12px}
+.nav nav a:not(.btn){display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--text);text-decoration:none}.nav nav a:not(.btn):hover{color:var(--sage-hover)}
+.nav .btn{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;font-size:inherit;line-height:inherit}.nav nav .btn{margin-left:12px}
+.nav .trial,.there,.away .here{display:none}.away .there{display:inline}
+.burger{display:none;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--text);font:600 1em/1.2 var(--body);text-align:right;cursor:pointer}
 .btn{display:inline-block;background:var(--green);color:var(--ink);text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:600;font-size:15px;border:none;cursor:pointer;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
 .btn:hover{background:var(--sage-hover);transform:translateY(-1px);box-shadow:0 6px 20px rgba(131,178,153,.25)}
 a.btn{color:var(--ink)}
@@ -140,15 +133,13 @@ a.btn{color:var(--ink)}
 a.btn-ghost{color:var(--text)}
 .btn-ghost:hover{background:var(--card);color:var(--text);box-shadow:none}
 .btn-big{padding:15px 30px;font-size:16px}
-.burger{display:none;margin-left:auto;background:none;border:1px solid var(--hairline);border-radius:8px;padding:9px 10px;cursor:pointer;line-height:0}
-.burger svg{width:20px;height:16px;stroke:var(--text);stroke-width:2;stroke-linecap:round}
-@media(max-width:900px){
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:18px 32px 24px;border-bottom:1px solid var(--hairline);gap:16px}
-  .nav-links.open{display:flex}
-  .burger{display:block}
-  .dropdown-menu{display:none}
-  .dropdown>a::after{content:""}
+@media(max-width:51.25em){
+  .nav{font-size:.9rem}.logo img{width:104px}.nav .trial{display:inline-flex;margin-left:auto}.nav nav .btn{display:none}
+  .burger{display:block;flex:none;min-width:66px;margin-right:-12px;padding:0 12px}
+  .nav nav{position:absolute;top:72px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 24px;background:var(--bg);box-shadow:0 1px 0 var(--hairline);font-size:1.0625rem}
+  .nav.menu{background:var(--bg)}.nav.menu nav{display:flex}.nav nav a:not(.btn){min-height:52px;padding:0;border-bottom:1px solid var(--hairline)}
 }
+@media(max-width:359px){.logo img{width:84px}.nav{font-size:.84rem}.nav .trial{padding:8px 10px}.burger{min-width:56px;padding:0 8px;margin-right:-8px}}
 
 /* ---------- layout ---------- */
 main{position:relative;z-index:1}
@@ -275,12 +266,11 @@ h2{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .final h2{max-width:20ch;margin:0 auto 14px}
 .final .lede{margin:0 auto 30px}
 .final .icon{height:72px;width:auto;margin-bottom:24px;opacity:.9}
-footer{border-top:1px solid var(--hairline);padding:44px 0;font-size:14px;color:var(--text-soft)}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-footer a{display:inline-block;color:var(--text-soft);text-decoration:none;margin-right:18px;padding:6px 0}
-footer a:hover{color:var(--green)}
-footer .fmark{height:18px;width:auto;opacity:.7;vertical-align:middle;margin-right:10px}
-footer .ig svg{width:18px;height:18px;vertical-align:-4px}
+footer{background:#101312;border-top:1px solid var(--hairline);padding:44px 0 52px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;width:min(1240px,100% - 48px);max-width:none;padding:0}
+footer img{display:block;width:104px;height:auto}footer p{color:var(--text-soft)}footer .note{font-size:.9rem;line-height:1.5}
+footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{display:flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none}footer nav a:hover{color:var(--sage-hover)}
+@media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
 .blog-hero{padding:72px 0 30px}
@@ -585,31 +575,27 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <nav class="nav" aria-label="Primary">
-    <a class="logo" href="/" aria-label="Bramble home">
-      <img src="/img/logo.webp" alt="bramble." width="400" height="89">
-    </a>
-    <button class="burger" onclick="const n=document.querySelector('.nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-      <svg viewBox="0 0 20 16" fill="none"><path d="M1 2h18M1 8h18M1 14h18"/></svg>
-    </button>
-    <div class="nav-links" id="site-nav">
-      <a href="/#moves">Features</a>
-      <div class="dropdown">
-        <a href="/#who" aria-haspopup="true">Who It's For</a>
-        <div class="dropdown-menu">
-          <a href="/blog/organize-fantasy-worldbuilding-notes">Fantasy Writers</a>
-          <a href="/blog/track-litrpg-stats-systems-progression">LitRPG Authors</a>
-          <a href="/blog/what-is-a-series-bible">Series Writers</a>
-          <a href="/blog/writing-with-adhd">Writers With ADHD</a>
-        </div>
-      </div>
-      <a href="/#pricing">Pricing</a>
-      <a href="/blog">Blog</a>
-      <a href="/#faq">Support</a>
-      <a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="nav">Try Bramble</a>
-    </div>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Primary">
+    <a href="/#bible">Features</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/blog">Blog</a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
   </nav>
+  <script>
+  (function(d,n){
+    var b=n.querySelector('.burger');
+    // Away from a Mac the download can't open, so the button goes to the homepage's "send it to my Mac" box (js/home.js).
+    if(!/Mac/.test(navigator.platform)||navigator.maxTouchPoints>1){d.classList.add('away');n.querySelectorAll('[data-get]').forEach(function(a){a.href='/#send'})}
+    function menu(v){n.classList.toggle('menu',v);b.setAttribute('aria-expanded',v);b.textContent=v?'Close':'Menu'}
+    b.addEventListener('click',function(){menu(!n.classList.contains('menu'))});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('menu')){menu(false);b.focus()}});
+    addEventListener('pageshow',function(){menu(false)}); // Back brings a page back as it was left: shut the menu
+  })(document.documentElement,document.querySelector('.nav'));
+  </script>
 </header>
 <main id="main">
   <div class="article">
@@ -643,20 +629,10 @@ footer .ig svg{width:18px;height:18px;vertical-align:-4px}
 </main>
 <footer>
   <div class="wrap">
-    <div><img class="fmark" src="/favicon.png" alt="Bramble" width="160" height="160">© 2026 Bramble · Get lost in the weeds. On purpose.</div>
-    <div>
-      <a href="/#moves">Features</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/blog">Blog</a>
-      <a href="/#faq">Support</a>
-      <a href="/series-bible-software">Series bible</a>
-      <a href="/litrpg-writing-software">LitRPG</a>
-      <a href="/book-formatting-software">Formatting</a>
-      <a href="/about">About</a>
-      <a href="/privacy" onclick="if(window.brambleOpenConsent){brambleOpenConsent();return false}">Cookie choices</a>
-      <a href="/privacy">Privacy</a>
-      <a class="ig" href="https://instagram.com/trybramble" target="_blank" rel="noopener" aria-label="Bramble on Instagram (@trybramble)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg></a>
-    </div>
+    <img src="/img/logo.webp" alt="bramble." width="400" height="89" loading="lazy">
+    <p>Get lost in the weeds. On purpose.</p>
+    <nav aria-label="Footer"><a href="/#bible">Features</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a><a href="/#faq">Support</a><a href="/series-bible-software">Series bible</a><a href="/litrpg-writing-software">LitRPG</a><a href="/book-formatting-software">Formatting</a><a href="/about">About</a><a href="https://instagram.com/trybramble">Instagram</a><a href="/privacy" onclick="if(window.brambleOpenConsent){brambleOpenConsent();return false}">Cookie choices</a><a href="/privacy">Privacy</a></nav>
+    <p class="note">© 2026 Bramble</p>
   </div>
 </footer>
 <!-- consent-banner:start -->

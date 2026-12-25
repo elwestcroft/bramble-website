@@ -76,6 +76,7 @@ if (root.classList.contains("away")) {
   $("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); sent.textContent = "Copied. Paste it somewhere your Mac will find it."; } catch { sent.textContent = "Copying is blocked here. The address is trybramble.app."; } });
   $("#unsend").addEventListener("click", () => send.close()); send.addEventListener("click", (e) => { if (e.target === send) send.close(); });
   send.addEventListener("close", () => from?.focus({ preventScroll: true }));
+  if (location.hash === "#send") { history.replaceState(null, "", location.pathname + location.search); send.showModal(); } // the same button on every other page points here
 }
 
 /* ---------- nav ---------- */
