@@ -40,7 +40,7 @@ The "Why" column does most of the work. When a reader asks about Chapter 95, you
 
 ## How do you keep stat blocks and notes in sync?
 
-Every stat block you paste into a chapter is a second copy of your numbers, and second copies drift. You've got two decent options.
+Every [stat block](/blog/litrpg-stat-block-examples) you paste into a chapter is a second copy of your numbers, and second copies drift. You've got two decent options.
 
 If you use a spreadsheet, update the log first and copy from it into the chapter. Never do it the other way around.
 

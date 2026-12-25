@@ -47,7 +47,7 @@ It depends on the book.
 
 ## What goes in it?
 
-Characters, places, rules, a timeline, and the storylines you haven’t finished yet. Beside each fact, write down the chapter it came from. There’s a six-part template you can copy in [what is a series bible](/blog/what-is-a-series-bible).
+Characters, places, rules, a timeline, and the storylines you haven’t finished yet. Beside each fact, write down the chapter it came from. There’s a six-part template you can copy in [what is a series bible](/blog/what-is-a-series-bible), and [a longer one to download](/blog/series-bible-template).
 
 The part people skip is change. Characters grow up, switch sides, and lose fingers. When a fact changes, add the new version and keep the old one, because sooner or later you’ll write a flashback.
 

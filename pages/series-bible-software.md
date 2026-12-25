@@ -58,4 +58,4 @@ No. The import suggestions come from ordinary rules that run on your Mac, and yo
 **What does it cost?**
 CA$39.99, one time. There's a 14-day trial first, with no credit card.
 
-If you'd rather start on paper, here's [what goes in a series bible](/blog/what-is-a-series-bible), with a template you can copy.
+If you'd rather start on paper, here's [what goes in a series bible](/blog/what-is-a-series-bible), and [a free template](/blog/series-bible-template) to copy or download.

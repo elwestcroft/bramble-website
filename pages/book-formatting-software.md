@@ -46,7 +46,7 @@ It makes one standard EPUB, without separate versions tuned for each store. It d
 ## Common questions
 
 **Do I still need Vellum or Atticus?**
-For most novels, no. If you want box sets, store-specific ebook files, or a big library of decorative styles, a dedicated formatter is the better tool.
+For most novels, no. If you want box sets, store-specific ebook files, or a big library of decorative styles, a dedicated formatter is the better tool. I compared them in [do you still need Vellum?](/blog/do-you-still-need-vellum)
 
 **Can I format a book I wrote somewhere else?**
 Yes. Import it from Word, EPUB, HTML, Markdown, or plain text, check the chapters, and go straight to the design screen.

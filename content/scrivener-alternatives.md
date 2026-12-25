@@ -72,7 +72,7 @@ Prices are from each company's site in December 2026.
 
 ## How do you move your project?
 
-Compile your manuscript to a Word document, then import it into the new app. Notes, research, and metadata usually need to be copied by hand. Keep the old project somewhere safe until the new book is finished.
+Compile your manuscript to a Word document, then import it into the new app. Notes, research, and metadata usually need to be copied by hand. Keep the old project somewhere safe until the new book is finished. If you're coming to Bramble, here's [the whole move, step by step](/blog/move-from-scrivener-to-bramble).
 
 ## FAQ
 

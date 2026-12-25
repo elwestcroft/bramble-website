@@ -18,7 +18,7 @@ It happens to very successful novelists too. In [a 2014 Salon interview](https:/
 
 ## What goes in a series bible?
 
-Here's a template. Copy these six headings into whatever you use.
+Here's a template. Copy these six headings into whatever you use, or [download the longer version](/blog/series-bible-template) as a Word file.
 
 1. **Characters.** Looks, voice, relationships, what they want, and their current status. My guide to [tracking characters across a series](/blog/how-to-track-characters-long-series) goes deeper on this one.
 2. **Places.** Every named location, what you've said about it, and how long it takes to get to the next one.

@@ -63,7 +63,7 @@ Bramble saves books as plain files in a folder on your Mac. You can keep that fo
 3. Check the chapters and scenes it found, and fix any that split in the wrong place.
 4. Go through the list of names it found and tick the ones that belong in your bible.
 
-Your character sheets and research don't come across by themselves. You'll need to copy over the parts you still use. Keep the Scrivener project too, since there's no reason to delete it.
+Your character sheets and research don't come across by themselves. You'll need to copy over the parts you still use. Keep the Scrivener project too, since there's no reason to delete it. There's [a longer walkthrough](/blog/move-from-scrivener-to-bramble) if you'd like each step spelled out.
 
 ## FAQ
 

@@ -47,7 +47,7 @@ It runs on a Mac with macOS 15 or later. There's no Windows version and no direc
 ## Common questions
 
 **Is it any good for progression fantasy or cultivation?**
-Yes. Nothing assumes D&D stats. Name the details whatever your world calls them.
+Yes. Nothing assumes D&D stats. Name the details whatever your world calls them. There's a cultivation one in these [stat block examples](/blog/litrpg-stat-block-examples).
 
 **How do I keep the numbers consistent over a long series?**
 Keep a change log with a reason for every change. I wrote up the method, with a layout you can copy, in [how to track LitRPG stats](/blog/track-litrpg-stats-systems-progression).

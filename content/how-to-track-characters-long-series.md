@@ -72,7 +72,7 @@ A wall works. So does a free whiteboard tool like Excalidraw.
 
 The test I'd use is simple. In the middle of a scene, look up a minor character's eye colour and where you first mentioned it. If you gave up and guessed, the system needs to be closer to your draft.
 
-In Bramble you type @ and a name while you write, and that links the mention to the character's record. The record lists the scenes they're in, their relationships, and dated "as of" history for any detail that changes. Rename someone and the linked mentions update across every book in the series.
+In Bramble you type @ and a name while you write, and that links the mention to the character's record. The record lists the scenes they're in, their relationships, and dated "as of" history for any detail that changes. [Rename someone](/blog/change-character-name-whole-novel) and the linked mentions update across every book in the series.
 
 ## FAQ
 
