@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Best Apps for Fantasy Writers, Sorted by Job","description":"Which apps help with drafting, maps, worldbuilding, and formatting a fantasy novel, what each one costs, and which combinations make sense together.","articleSection":"Comparisons","datePublished":"2026-07-12","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/best-apps-fantasy-writers"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"Best Apps for Fantasy Writers, Sorted by Job","item":"https://trybramble.app/blog/best-apps-fantasy-writers"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-dark" style="--sky:#2e4f3d">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/best-apps-fantasy-writers-s.webp" width="1125" height="900"><img src="/img/blog/best-apps-fantasy-writers.webp" width="3800" height="900" alt="The knight stands at a workbench, choosing between a quill, a treasure map, a globe of an invented world and a book press." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>Comparisons</span></nav>
+      <h1>Best Apps for Fantasy Writers, Sorted by Job</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-07-12">July 12, 2026</time> · Updated December 24, 2026</p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Best Apps for Fantasy Writers, Sorted by Job</span></nav>
-    <div class="tag">Comparisons</div>
-    <h1>Best Apps for Fantasy Writers, Sorted by Job</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-07-12">July 12, 2026</time> · Updated December 24, 2026</p>
+    
     <blockquote><strong>Short answer:</strong> For drafting a fantasy novel with its world beside it, try Bramble on a Mac or Campfire on anything. For a large world wiki, use World Anvil. For drafting across devices, use Dabble, and for research-heavy books, Scrivener. For formatting the finished book, use Atticus. Most writers need one or two of these.</blockquote><p>A fantasy novel comes with extra jobs. You're writing the book, and you're also running a small country with its own weather. I make one of the apps below (Bramble), so I've sorted this by job, and you can skip straight to the one that's giving you trouble.</p><h2>Quick picks</h2><div class="tblwrap"><table><thead><tr><th>Job</th><th>App</th><th>Cost</th></tr></thead><tbody><tr><td>Drafting with the world beside the page, on a Mac</td><td>Bramble</td><td>CA$39.99 once</td></tr><tr><td>Drafting and worldbuilding on any device</td><td>Campfire</td><td>Free with limits, paid plans for more</td></tr><tr><td>A big world wiki, or a tabletop campaign</td><td>World Anvil</td><td>Free with limits, paid plans for more</td></tr><tr><td>Drafting on several devices</td><td>Dabble</td><td>From US$19 a month</td></tr><tr><td>Research-heavy projects</td><td>Scrivener</td><td>US$59.99 per desktop platform</td></tr><tr><td>Formatting for ebook and print</td><td>Atticus</td><td>US$147 once</td></tr><tr><td>Maps</td><td>Inkarnate or Wonderdraft</td><td>See their sites</td></tr></tbody></table></div><p>Prices are from December 2026.</p><h2>For drafting the book</h2><p><strong>Bramble</strong> keeps your characters, places, items, and world rules in panels beside the draft. Items keep a record of who has held them, so you can check who had the cursed ring in Chapter 9. Everything is shared across a series. It has six desk themes too, including a Romantasy one and a Gothic one, for people who like their software to match the mood. It's Mac only.</p><p><strong>Dabble</strong> is a good choice if you write in different places. The Plot Grid helps with several points of view, and one project can hold a whole series with shared characters and notes.</p><p><strong>Scrivener</strong> will hold everything you've ever collected about medieval bridges. It has templates for character and location sheets, and you keep them up to date yourself. I compare it more closely in <a href="/blog/scrivener-vs-bramble">Scrivener vs Bramble</a>.</p><h2>For building the world</h2><p><strong>World Anvil</strong> is made for depth: linked articles, layered maps, timelines, and family trees. It's popular for tabletop games as well as fiction. It has a manuscript tool, so you can draft in it. Free accounts have limits, and private worlds need a paid plan.</p><p><strong>Campfire</strong> splits everything into modules, like Characters, Maps, Magic, and Languages. You can pay for all of them or only the ones you want. It includes a word processor, and it runs in a browser, on the desktop, and on phones.</p><p>If you're deciding between these two and a writing app with a bible, I go into that in the <a href="/blog/worldbuilding-software-guide">worldbuilding software guide</a>.</p><h2>For maps</h2><p>Inkarnate and Wonderdraft are both popular map makers. A quick sketch on paper is often enough for the writer. Whatever you use, check the distances against your travel times, or someone will ride 600 miles by Thursday.</p><h2>For formatting</h2><p><strong>Atticus</strong> turns a finished manuscript into an ebook and a print PDF, and it runs on most computers. If you drafted in Bramble you can do this step there. If you drafted in Dabble, you'll need a separate tool, because it doesn't make EPUBs.</p><h2>Which combinations make sense?</h2><ol><li>On a Mac, writing a series: Bramble on its own, plus a map maker if you want one.</li><li>On Windows, writing a series: Campfire on its own, or Dabble with Atticus at the end.</li><li>Running a tabletop game in the same world: World Anvil for the world, and whatever you like for the novel.</li><li>Spending nothing: Google Docs, a spreadsheet, and Reedsy Studio to format it.</li></ol><p>Two apps is a comfortable number. Past that, you'll be copying the same facts from place to place.</p><h2>FAQ</h2><p><strong>What's the best free app for fantasy writers?</strong> Reedsy Studio for writing and formatting. World Anvil and Campfire both have free plans if you want worldbuilding tools, with limits on how much you can add.</p><p><strong>What's the best app for LitRPG?</strong> Bramble has stat boxes that link to a character's record. If you'd prefer to use what you already have, a spreadsheet works, and there's a layout to copy in <a href="/blog/track-litrpg-stats-systems-progression">how to track LitRPG stats</a>.</p><p><strong>Do I need a separate worldbuilding app?</strong> Only if the world is a project of its own. If you're building it for one series, notes beside the draft are usually enough. Here's <a href="/blog/organize-fantasy-worldbuilding-notes">a way to organize them</a>.</p><p><strong>What do professional fantasy authors use?</strong> All sorts of things, including plain Word. I don't have solid numbers on it, and I'd be suspicious of anyone who says they do.</p><p>If your problem is keeping the world and the book in step, <a href="/">try Bramble</a> for 14 days. There's no credit card, and there is a Gothic theme.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/ulysses-vs-bramble">Ulysses vs Bramble for Writing a Novel</a></li><li><a href="/blog/best-writing-software-series-authors">Best Writing Software for a Book Series</a></li><li><a href="/blog/novelpad-vs-bramble">NovelPad vs Bramble: Two Story Bibles Compared</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

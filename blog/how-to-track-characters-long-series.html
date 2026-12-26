@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Keep Track of Characters in a Book Series","description":"What to write down for each character, when to write it down, and how to handle facts that change between books, so Book 4 still agrees with Book 1.","articleSection":"Craft","datePublished":"2026-07-01","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/how-to-track-characters-long-series"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"How to Keep Track of Characters in a Book Series","item":"https://trybramble.app/blog/how-to-track-characters-long-series"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-dark" style="--sky:#22343a">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/how-to-track-characters-long-series-s.webp" width="1164" height="900"><img src="/img/blog/how-to-track-characters-long-series.webp" width="3800" height="900" alt="The knight checks a very long list at a castle door. A slime in a party hat, a goblin, a skeleton and a wizard wait in line." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>Craft</span></nav>
+      <h1>How to Keep Track of Characters in a Book Series</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-07-01">July 1, 2026</time> · Updated December 24, 2026</p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">How to Keep Track of Characters in a Book Series</span></nav>
-    <div class="tag">Craft</div>
-    <h1>How to Keep Track of Characters in a Book Series</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-07-01">July 1, 2026</time> · Updated December 24, 2026</p>
+    
     <blockquote><strong>Short answer:</strong> Give every named character one searchable record that covers looks, relationships, motivation, and current status. Update it in the same session you invent something. When a fact changes in a later book, add the new version with the chapter where it changed and keep the old one underneath.</blockquote><p>That's the whole system. The hard part is keeping it up for four books, so most of this guide is about making it small enough that you'll bother.</p><p>Full disclosure: I make Bramble, a novel-writing app for the Mac that does a lot of this. Everything here also works in a notebook or a spreadsheet, and I'll say where those start to creak.</p><h2>Why does it fall apart around Book 2?</h2><p>Book 1 mostly fits in your head. With Book 2 you're writing new scenes while checking old ones, often a year after you wrote them. Some of the details are in a Word doc, some are in manuscript comments, and a few only ever existed in your memory.</p><p>When checking a detail means opening three files, you'll skip it on a busy day and guess. That's usually how the eye colour changes.</p><p>So the goal is a fast check. If looking something up takes a few seconds, you'll do it.</p><h2>What should you record for each character?</h2><p>Less than most templates ask for. For every named character I'd keep:</p><ol><li>Physical facts you've stated on the page: age, birth order, eyes, hair, scars, the way they talk.</li><li>Relationships: family, exes, enemies, bosses, debts.</li><li>What they want, in one line. This is the one that keeps their choices consistent over several books.</li><li>Status: alive or dead, where they are, injuries, titles, anything important they're carrying.</li><li>Where they appear, so you can find the scenes again.</li></ol><p>You can leave out the favourite breakfast unless somebody eats it in a scene. Backstory is fun to write, and it's also a very comfortable way to avoid Chapter 12.</p><h2>When should you write it down?</h2><p>In the same session you made it up. If Chapter 9 gives the innkeeper a limp, add the limp before you close the file. It takes a few seconds while you still remember which leg.</p><p>Saving it all for a big tidy-up later rarely works. By then you're rereading whole chapters to recover a detail you once knew.</p><p>If stopping mid-scene breaks your flow, leave yourself a bracketed note like [ADD: limp, left leg] and sweep them up at the end of the session.</p><h2>How do you track facts that change?</h2><p>Don't overwrite them. Say Mara is a sergeant in Book 1 and a captain by the end of Book 2. If you replace "sergeant" with "captain," you've lost the answer to "what was her rank in the flashback?"</p><p>Write the change as a new line with a location:</p><ol><li>Sergeant (as of Book 1, Chapter 1)</li><li>Captain (as of Book 2, Chapter 31)</li></ol><p>Do the same for injuries, addresses, marriages, and deaths. Deaths especially.</p><h2>Do you need a relationship map?</h2><p>If your cast is bigger than about ten people, it helps to see it drawn out. Put names on sticky notes, draw lines between them, and look for the odd ones. You might find someone who never speaks to anyone else, or two rivals who haven't shared a scene since Book 1.</p><p>A wall works. So does a free whiteboard tool like Excalidraw.</p><h2>Notebook, spreadsheet, or app?</h2><div class="tblwrap"><table><thead><tr><th></th><th>Good at</th><th>Gets awkward when</th></tr></thead><tbody><tr><td>Notebook</td><td>Thinking on paper</td><td>You need to search it</td></tr><tr><td>Spreadsheet</td><td>Fixed facts, sorting, being free</td><td>Facts change over time, or you need relationships</td></tr><tr><td>Notes app or wiki</td><td>Long entries and links</td><td>It's one more window to keep open while drafting</td></tr><tr><td>Writing app with a built-in bible</td><td>Checking a fact beside the scene</td><td>You don't want to change writing apps</td></tr></tbody></table></div><p>The test I'd use is simple. In the middle of a scene, look up a minor character's eye colour and where you first mentioned it. If you gave up and guessed, the system needs to be closer to your draft.</p><p>In Bramble you type @ and a name while you write, and that links the mention to the character's record. The record lists the scenes they're in, their relationships, and dated "as of" history for any detail that changes. <a href="/blog/change-character-name-whole-novel">Rename someone</a> and the linked mentions update across every book in the series.</p><h2>FAQ</h2><p><strong>How many characters can you track from memory?</strong> It depends on you and on how long you take between books. I'd start a record for anyone who appears in more than one scene, because those are the people you'll need to describe twice.</p><p><strong>Is a spreadsheet good enough for tracking characters?</strong> Yes, for a lot of books. Use one row per character and one column per fact, and add a "changed in" column. It gets clumsy when you need history or relationships.</p><p><strong>What's the difference between character tracking and a series bible?</strong> Character records are one part of a bible. A bible also covers places, world rules, timeline, and open plot threads. Here's <a href="/blog/what-is-a-series-bible">what goes in a series bible</a>.</p><p><strong>What if I've already published three books and have no notes?</strong> Start with the characters in the book you're writing now and work backwards only when you need something. You don't have to catalogue everyone at once. If you're choosing a tool for the job, see <a href="/blog/series-bible-software-buyers-guide">what to look for in series bible software</a>.</p><p>If you'd like the records and the draft in one window, <a href="/">Bramble</a> has a 14-day trial with no credit card. Import a book you've already written and it will suggest the names it finds, and you pick which ones to keep.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/writing-with-adhd">Writing With ADHD: A Survival Guide</a></li><li><a href="/blog/change-character-name-whole-novel">How to Change a Character's Name in a Whole Novel</a></li><li><a href="/blog/what-is-a-series-bible">What Is a Series Bible? (And What Goes in One)</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

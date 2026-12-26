@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Scrivener vs Bramble: Which One Fits Your Novel?","description":"Scrivener gives you more control and runs on Windows and iPad. Bramble tracks your characters and series for you on a Mac. A fair side-by-side.","articleSection":"Comparisons","datePublished":"2026-07-08","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/scrivener-vs-bramble"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"Scrivener vs Bramble: Which One Fits Your Novel?","item":"https://trybramble.app/blog/scrivener-vs-bramble"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-light on-mid" style="--sky:#c77e52">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/scrivener-vs-bramble-s.webp" width="1041" height="900"><img src="/img/blog/scrivener-vs-bramble.webp" width="3800" height="900" alt="The knight stands between two fine suits of armor, one gold and hung with pouches and tools, one plain green with a book on its belt." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>Comparisons</span></nav>
+      <h1>Scrivener vs Bramble: Which One Fits Your Novel?</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-07-08">July 8, 2026</time> · Updated December 24, 2026</p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Scrivener vs Bramble: Which One Fits Your Novel?</span></nav>
-    <div class="tag">Comparisons</div>
-    <h1>Scrivener vs Bramble: Which One Fits Your Novel?</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-07-08">July 8, 2026</time> · Updated December 24, 2026</p>
+    
     <blockquote><strong>Short answer:</strong> Choose Scrivener if you want deep control over your documents, store a lot of research, or need Windows, iPhone, or iPad. Choose Bramble if you're on a Mac writing a series or a big cast, and you'd like characters, places, and storylines tracked without building the system yourself.</blockquote><p>I make Bramble, so I'm not neutral. I also think Scrivener is a very good piece of software, and for some books it's the one I'd tell you to buy.</p><h2>Side by side</h2><div class="tblwrap"><table><thead><tr><th></th><th>Scrivener</th><th>Bramble</th></tr></thead><tbody><tr><td>Price</td><td>US$59.99 per desktop platform, US$23.99 for iOS</td><td>CA$39.99, one time</td></tr><tr><td>Platforms</td><td>Mac, Windows, iPhone, iPad</td><td>Mac only (macOS 15 or later)</td></tr><tr><td>Free trial</td><td>30 days</td><td>14 days, no card</td></tr><tr><td>Characters and places</td><td>Template sheets you fill in and maintain</td><td>Linked records that list the scenes they're in</td></tr><tr><td>Series</td><td>One big project, or one per book</td><td>Every book in the series shares one bible</td></tr><tr><td>Research files</td><td>Stores PDFs, images, web pages</td><td>Notes, plus art on character and place profiles</td></tr><tr><td>Moving scenes around</td><td>Binder, corkboard, outliner</td><td>Binder, plus storyline tracks on a Story Map</td></tr><tr><td>Export</td><td>Compile: very flexible, with more to learn</td><td>Ready-made formats plus <a href="/book-formatting-software">a design studio</a> for EPUB and print</td></tr><tr><td>Screenwriting</td><td>Yes</td><td>No</td></tr></tbody></table></div><p>Prices checked in December 2026.</p><h2>Where is Scrivener better?</h2><p><strong>Research.</strong> You can drop PDFs, photos, and web pages into a project and read them next to your draft. If you're writing historical fiction with two hundred sources, that matters a lot.</p><p><strong>Control.</strong> Compile can turn one project into many different documents, and you decide how each part looks. Custom metadata, collections, and labels let you organize things however you like.</p><p><strong>Range.</strong> It handles scripts and academic papers as well as novels, and it isn't limited to the Mac.</p><p>It has also been around since 2007. Bramble is new and I'm one person, so if a long track record makes you comfortable, that's a perfectly good reason to go with Scrivener.</p><h2>Where is Bramble better?</h2><p><strong>Tracking the story.</strong> In Scrivener, a character sheet is a document. It stays as accurate as you keep it, and it doesn't know which scenes the character is in. In Bramble, you type @ and a name in your draft, and the mention is linked to that character's record. Rename them and the linked mentions change across every book.</p><p><strong>Facts that change.</strong> You can give a detail a history, such as "Captain, as of Book 2," and the older value stays underneath.</p><p><strong>Series.</strong> Book 4 opens with the same cast, places, and rules as Book 1.</p><p><strong>Getting started.</strong> There's less to set up, because the parts a novelist needs are already there. The other side of that is less to customize.</p><h2>What about syncing between computers?</h2><p>Neither app has its own cloud. Scrivener works through services like Dropbox, and its makers publish <a href="https://scrivener.tenderapp.com/help/kb/cloud-syncing/using-scrivener-with-cloud-sync-services">a list of precautions</a>, starting with never opening a project on two computers at once. For the iPhone and iPad version, syncing needs a Dropbox account.</p><p>Bramble saves books as plain files in a folder on your Mac. You can keep that folder in iCloud Drive, OneDrive, or Google Drive. The same common sense applies there: let it finish syncing before you open the book on another Mac.</p><h2>How do you move from Scrivener to Bramble?</h2><ol><li>In Scrivener, compile your manuscript to a Word document (.docx).</li><li>In Bramble, choose Import and pick that file.</li><li>Check the chapters and scenes it found, and fix any that split in the wrong place.</li><li>Go through the list of names it found and tick the ones that belong in your bible.</li></ol><p>Your character sheets and research don't come across by themselves. You'll need to copy over the parts you still use. Keep the Scrivener project too, since there's no reason to delete it. There's <a href="/blog/move-from-scrivener-to-bramble">a longer walkthrough</a> if you'd like each step spelled out.</p><h2>FAQ</h2><p><strong>Is Scrivener still worth buying?</strong> Yes, if you want what it does well: research storage, flexible exports, and support for Windows and iPad.</p><p><strong>Is Bramble easier to learn?</strong> I think so, because it does less. It's made for novels and leaves out scripts, papers, and most of the customizing.</p><p><strong>Can I use both?</strong> You could keep research in Scrivener and draft in Bramble. I wouldn't keep the manuscript in both, because you'll lose track of which copy is current.</p><p><strong>What if neither one fits?</strong> Have a look at the other <a href="/blog/scrivener-alternatives">Scrivener alternatives</a>, sorted by the reason people go looking.</p><p>The quickest way to decide is to compile one book to Word and <a href="/">open it in Bramble</a>. The trial runs 14 days with no credit card, and your Scrivener project stays exactly where it was.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/best-novel-writing-software">Best Novel Writing Software: 6 Apps Compared</a></li><li><a href="/blog/dabble-vs-bramble">Dabble vs Bramble: Cloud Drafting or Mac App?</a></li><li><a href="/blog/novelpad-vs-bramble">NovelPad vs Bramble: Two Story Bibles Compared</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

@@ -1,0 +1,48 @@
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}

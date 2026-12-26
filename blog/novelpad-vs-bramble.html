@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"NovelPad vs Bramble: Two Story Bibles Compared","description":"NovelPad finds your characters automatically and runs on Windows, Mac, and Linux. Bramble shares one bible across a series. Prices and trade-offs.","articleSection":"Comparisons","datePublished":"2026-07-10","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/novelpad-vs-bramble"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"NovelPad vs Bramble: Two Story Bibles Compared","item":"https://trybramble.app/blog/novelpad-vs-bramble"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-dark" style="--sky:#20343b">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/novelpad-vs-bramble-s.webp" width="1166" height="900"><img src="/img/blog/novelpad-vs-bramble.webp" width="3800" height="900" alt="Two thick books, one green and one red, hang level on a tall gold scale. The knight studies one through a magnifying glass." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>Comparisons</span></nav>
+      <h1>NovelPad vs Bramble: Two Story Bibles Compared</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-07-10">July 10, 2026</time> · Updated December 24, 2026</p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">NovelPad vs Bramble: Two Story Bibles Compared</span></nav>
-    <div class="tag">Comparisons</div>
-    <h1>NovelPad vs Bramble: Two Story Bibles Compared</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-07-10">July 10, 2026</time> · Updated December 24, 2026</p>
+    
     <blockquote><strong>Short answer:</strong> NovelPad is the better pick if you use Windows or Linux, want sync, or like having characters tracked automatically from your prose. Bramble is the better pick if you're on a Mac writing several connected books that need one shared bible, dated facts, LitRPG stat boxes, or print-ready files.</blockquote><p>I make Bramble, so do check my work. The NovelPad details here come from its own site.</p><h2>How they compare</h2><div class="tblwrap"><table><thead><tr><th></th><th>NovelPad</th><th>Bramble</th></tr></thead><tbody><tr><td>Price</td><td>US$89 once for desktop, US$349 lifetime, or US$15 a month</td><td>CA$39.99, one time</td></tr><tr><td>Platforms</td><td>Mac, Windows, Linux, browser</td><td>Mac only (macOS 15 or later)</td></tr><tr><td>Works offline</td><td>Yes, in the desktop app</td><td>Yes</td></tr><tr><td>Sync</td><td>Optional paid cloud</td><td>Your own cloud folder, if you want one</td></tr><tr><td>Finding characters</td><td>Automatic, by name and nickname</td><td>You link names as you write, or link old ones in bulk</td></tr><tr><td>Character records</td><td>Profile, aliases, mentions per chapter</td><td>Profile, relationships, dated history, scenes, stat boxes</td></tr><tr><td>Several books, one bible</td><td>Its own site gives this one to Dabble</td><td>Yes</td></tr><tr><td>Boards</td><td>The same scene can sit on chapter, plot, and timeline boards</td><td>Storyline tracks, a grid, and a sticky-note board</td></tr><tr><td>Beta readers</td><td>Shared online, with roles</td><td>Export a PDF or Word file</td></tr><tr><td>Export</td><td>Word and EPUB</td><td>Word, EPUB, print PDF, agent submission format, and more</td></tr></tbody></table></div><p>NovelPad prices are its regular ones as of December 2026. It had a holiday sale running when I looked.</p><h2>What does NovelPad do better?</h2><p>The automatic tracking is clever. You pick a character, and every scene that mentions them shows up on their board, including scenes that use a nickname. A chart shows mentions per chapter, so you can see when someone has dropped out of the story. There's nothing to tag.</p><p>Its boards are strong as well. One scene can appear in a chapter view, a subplot view, and a timeline without being copied.</p><p>It also runs on Windows and Linux, and you can add sync and online sharing if you want them.</p><h2>What does Bramble do better?</h2><p><strong>Series.</strong> Every book in a Bramble series uses the same characters, places, items, and rules. NovelPad's own <a href="https://novelpad.co/compare/dabble">comparison with Dabble</a> lists several manuscripts in one project as a point in Dabble's favour, so if you're writing five connected books, look closely at how it handles that.</p><p><strong>History.</strong> You can record that something became true at a certain point, and the earlier version stays underneath. Items keep track of who has had them.</p><p><strong>Deliberate links.</strong> Bramble asks you to link names, with @ for people, # for places, and * for items. It's a small extra step. In return, you can rename a character and have the linked mentions change in every book. It can also sweep up older, unlinked mentions for you.</p><p><strong>Printing.</strong> Bramble has a design studio for ebook and print interiors, with a preview of the actual pages.</p><p><strong>Price.</strong> It costs less than NovelPad's desktop licence, though of course it only runs on one kind of computer.</p><h2>Which should you try first?</h2><p>If you're not on a Mac, it's NovelPad, easily. If you are, think about how many books share this world. For a single novel, NovelPad's automatic boards may be all you need. For a series, start with Bramble and see if the shared bible earns its keep.</p><h2>FAQ</h2><p><strong>Is NovelPad a subscription?</strong> It can be. There's a US$15 monthly plan, a US$89 desktop licence, and a US$349 lifetime licence that includes two years of its cloud service.</p><p><strong>Can I move a book from NovelPad to Bramble?</strong> Yes. Export it as a Word file and import that. Bramble finds the chapters and suggests names for the bible, and you choose which to keep. Your NovelPad notes would need to be copied over.</p><p><strong>Does NovelPad have AI?</strong> Its site says no AI reads your words or writes for you. Bramble doesn't have AI writing features either.</p><p><strong>Which one works offline?</strong> Both do on the desktop.</p><p><strong>What about Dabble?</strong> Dabble is stronger on phones and co-writing. I cover it in <a href="/blog/dabble-vs-bramble">Dabble vs Bramble</a>.</p><p>You can try both without a credit card. If you're writing a series on a Mac, <a href="/">start the Bramble trial</a> with Book 1 and see what it picks up.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/dabble-vs-bramble">Dabble vs Bramble: Cloud Drafting or Mac App?</a></li><li><a href="/blog/ulysses-vs-bramble">Ulysses vs Bramble for Writing a Novel</a></li><li><a href="/blog/scrivener-vs-bramble">Scrivener vs Bramble: Which One Fits Your Novel?</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

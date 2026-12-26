@@ -1,0 +1,195 @@
+{
+ "best-apps-fantasy-writers": {
+  "sky": "#2e4f3d",
+  "light": false,
+  "mid": false,
+  "cw": 1125,
+  "sh": 900,
+  "alt": "The knight stands at a workbench, choosing between a quill, a treasure map, a globe of an invented world and a book press."
+ },
+ "best-novel-writing-software": {
+  "sky": "#d5a754",
+  "light": true,
+  "mid": false,
+  "cw": 1412,
+  "sh": 900,
+  "alt": "The knight, holding a clipboard, judges six writing tools on six pedestals: a quill, a typewriter, a fountain pen, a manuscript, an open book and a pencil."
+ },
+ "best-writing-software-series-authors": {
+  "sky": "#ece4d0",
+  "light": true,
+  "mid": false,
+  "cw": 1231,
+  "sh": 900,
+  "alt": "Three giant books stand like houses with open doors. A skeleton, a wizard, a goblin and the knight walk out of the first toward the third."
+ },
+ "change-character-name-whole-novel": {
+  "sky": "#5e1c26",
+  "light": false,
+  "mid": false,
+  "cw": 1287,
+  "sh": 900,
+  "alt": "Five heroes in a row wear name tags: Bea, Beckett, Ben, Bram and Ben. On the knight’s tag, Art has been crossed out."
+ },
+ "dabble-vs-bramble": {
+  "sky": "#8eb19b",
+  "light": true,
+  "mid": true,
+  "cw": 1246,
+  "sh": 900,
+  "alt": "The dragon and a goblin write on one long page together, up on a cloud. Down on the grass, the knight writes at a sturdy wooden desk."
+ },
+ "do-you-still-need-vellum": {
+  "sky": "#95b59f",
+  "light": true,
+  "mid": false,
+  "cw": 1441,
+  "sh": 900,
+  "alt": "The knight swings from the handle of a big wooden book press. Loose pages are piled on one side and a finished red book stands on the other."
+ },
+ "how-to-plan-a-book-series": {
+  "sky": "#d7a955",
+  "light": true,
+  "mid": false,
+  "cw": 1347,
+  "sh": 900,
+  "alt": "The knight, on a step stool, pins one long thread through five different books on a planning board."
+ },
+ "how-to-track-characters-long-series": {
+  "sky": "#22343a",
+  "light": false,
+  "mid": false,
+  "cw": 1164,
+  "sh": 900,
+  "alt": "The knight checks a very long list at a castle door. A slime in a party hat, a goblin, a skeleton and a wizard wait in line."
+ },
+ "index": {
+  "sky": "#c87b4f",
+  "light": true,
+  "mid": true,
+  "front": true,
+  "cw": 1457,
+  "sh": 900,
+  "alt": "A cheering crowd carries a goblin in a daisy crown. The knight hurries through the front with a stack of notes."
+ },
+ "litrpg-stat-block-examples": {
+  "sky": "#5d2329",
+  "light": false,
+  "mid": false,
+  "cw": 1098,
+  "sh": 900,
+  "alt": "The knight, sweating, meets a huge smiling troll. Its stat block reads: Evil Troll Lvl 98. Special Move: Hug of Doom."
+ },
+ "move-from-scrivener-to-bramble": {
+  "sky": "#ddab55",
+  "light": true,
+  "mid": false,
+  "cw": 1343,
+  "sh": 900,
+  "alt": "Moving day: a horse pulls a cart piled with manuscript pages, an armchair and a lamp. The knight leads it from a far castle to a cottage with vines on the wall."
+ },
+ "novelpad-vs-bramble": {
+  "sky": "#20343b",
+  "light": false,
+  "mid": false,
+  "cw": 1166,
+  "sh": 900,
+  "alt": "Two thick books, one green and one red, hang level on a tall gold scale. The knight studies one through a magnifying glass."
+ },
+ "organize-fantasy-worldbuilding-notes": {
+  "sky": "#97b7a0",
+  "light": true,
+  "mid": false,
+  "cw": 1238,
+  "sh": 900,
+  "alt": "The knight, knee-deep in loose notes, sorts them into a cabinet with four shelves, marked by a castle, a crystal ball, two flags and an open book."
+ },
+ "scrivener-alternatives": {
+  "sky": "#d5a859",
+  "light": true,
+  "mid": false,
+  "cw": 1110,
+  "sh": 900,
+  "alt": "The knight and the horse sit under a signpost. Its boards read Learning curve, Syncing, Story tracking, Compile and Price."
+ },
+ "scrivener-vs-bramble": {
+  "sky": "#c77e52",
+  "light": true,
+  "mid": true,
+  "cw": 1041,
+  "sh": 900,
+  "alt": "The knight stands between two fine suits of armor, one gold and hung with pouches and tools, one plain green with a book on its belt."
+ },
+ "series-bible-software-buyers-guide": {
+  "sky": "#8fb29b",
+  "light": true,
+  "mid": false,
+  "cw": 1195,
+  "sh": 900,
+  "alt": "At a market stall, the knight inspects a thick red book through a magnifying glass. A goblin shopkeeper waits behind four books with price tags."
+ },
+ "series-bible-template": {
+  "sky": "#ca7f53",
+  "light": true,
+  "mid": true,
+  "cw": 1290,
+  "sh": 900,
+  "alt": "The knight writes with a giant quill in a huge blank book of tables. Its seven tabs read Characters, Places, Items, Rules, Timeline, Open threads and Style."
+ },
+ "track-litrpg-stats-systems-progression": {
+  "sky": "#e6e0ce",
+  "light": true,
+  "mid": false,
+  "cw": 1098,
+  "sh": 900,
+  "alt": "A small pixel hero climbs green steps toward a treasure chest, with a plus sign above each step."
+ },
+ "ulysses-vs-bramble": {
+  "sky": "#d6a856",
+  "light": true,
+  "mid": false,
+  "cw": 1184,
+  "sh": 900,
+  "alt": "A wooden ship sails past a low sun with handwritten pages for sails and a giant red quill for a mast. The knight writes at a desk on deck."
+ },
+ "what-is-a-series-bible": {
+  "sky": "#1e3138",
+  "light": false,
+  "mid": false,
+  "cw": 1307,
+  "sh": 900,
+  "alt": "The knight lifts the page of an enormous pop-up book. A castle, a moon, a forest, a mountain, a goblin and a wizard rise out of it."
+ },
+ "why-your-novel-needs-a-story-bible": {
+  "sky": "#344437",
+  "light": false,
+  "mid": false,
+  "cw": 1332,
+  "sh": 900,
+  "alt": "A queen stands between two portraits of the same soldier. The scar is on a different cheek in each."
+ },
+ "worldbuilding-software-guide": {
+  "sky": "#eee7d3",
+  "light": true,
+  "mid": false,
+  "cw": 1155,
+  "sh": 900,
+  "alt": "The knight, on a ladder, adds a small castle to a half-built planet with its own islands, mountains and village."
+ },
+ "writing-sprints-guide": {
+  "sky": "#c68156",
+  "light": true,
+  "mid": true,
+  "cw": 1105,
+  "sh": 900,
+  "alt": "The knight runs flat out in front of a giant stopwatch with ten minutes marked in red."
+ },
+ "writing-with-adhd": {
+  "sky": "#22363b",
+  "light": false,
+  "mid": false,
+  "cw": 1170,
+  "sh": 900,
+  "alt": "The knight leaps with a butterfly net after a flock of winged paper notes. Five are already safe in a big glass jar."
+ }
+}

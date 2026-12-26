@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -578,13 +575,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){

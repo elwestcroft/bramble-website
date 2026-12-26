@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Series Bible Software: What to Look For","description":"Spreadsheet, wiki, Notion, or a dedicated app? What matters when choosing series bible software, and a ten-minute test to try before you pay for one.","articleSection":"Series","datePublished":"2026-07-15","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/series-bible-software-buyers-guide"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"Series Bible Software: What to Look For","item":"https://trybramble.app/blog/series-bible-software-buyers-guide"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-light" style="--sky:#8fb29b">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/series-bible-software-buyers-guide-s.webp" width="1195" height="900"><img src="/img/blog/series-bible-software-buyers-guide.webp" width="3800" height="900" alt="At a market stall, the knight inspects a thick red book through a magnifying glass. A goblin shopkeeper waits behind four books with price tags." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>Series</span></nav>
+      <h1>Series Bible Software: What to Look For</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-07-15">July 15, 2026</time> · Updated December 24, 2026</p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Series Bible Software: What to Look For</span></nav>
-    <div class="tag">Series</div>
-    <h1>Series Bible Software: What to Look For</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-07-15">July 15, 2026</time> · Updated December 24, 2026</p>
+    
     <blockquote><strong>Short answer:</strong> Good series bible software lets you look up a fact without leaving your draft, share one bible across every book, and keep a record of details that change. Spreadsheets and Notion are fine for small series. Dabble and Bramble keep the bible in the writing app, and Bramble adds dated history for each fact.</blockquote><p>If you're not sure what a bible is or what goes in one, start with <a href="/blog/what-is-a-series-bible">what is a series bible</a>. This post is about where to keep it.</p><p>I make Bramble, and a series bible is a big part of it. So I'll begin with the option that costs nothing.</p><h2>Could you just use a spreadsheet?</h2><p>Yes, and lots of people should. Make a tab each for characters, places, rules, timeline, and open threads. Add two columns to every tab: "where stated" and "changed in." That's a working bible.</p><p>You'll outgrow it when you spend more time scrolling than reading, or when you want to know who's connected to whom.</p><h2>What about Notion or Obsidian?</h2><p>Both are flexible and both can link entries together. You'll design the setup yourself, or start from somebody's template and then adjust it. If you enjoy that sort of thing, it's a pleasant afternoon. If you enjoy it a lot, it's a pleasant three weeks, and you should probably use the spreadsheet.</p><p>They also sit in a separate window from your manuscript.</p><h2>What about World Anvil or Campfire?</h2><p>They're good at detailed worlds, and both include a writing tool. They make the most sense if you also want maps, public pages, or a game setting. I cover them in the <a href="/blog/worldbuilding-software-guide">worldbuilding software guide</a>.</p><h2>What does a dedicated writing app add?</h2><p>The bible is next to the page, so checking a fact doesn't mean leaving your scene.</p><p><strong>Dabble</strong> keeps several books in one project, and its characters, notebook, and plots are shared between them. It's a subscription, starting at US$19 a month as of December 2026.</p><p><strong>Bramble</strong> gives a series <a href="/series-bible-software">one bible</a> with characters, places, items, and rules. Names in your draft link to their records, each record lists its scenes, and details can carry dates such as "as of Book 2, Chapter 31." You can read your prose and see the record at the same time. It's CA$39.99, one time, for Mac.</p><p><strong>NovelPad</strong> builds character pages from your text automatically. Its strength is a single novel, and its own site gives Dabble the edge for series.</p><h2>How do they compare?</h2><div class="tblwrap"><table><thead><tr><th></th><th>Beside your draft</th><th>One bible for all books</th><th>Keeps old versions of a fact</th><th>Cost</th></tr></thead><tbody><tr><td>Spreadsheet</td><td>No</td><td>Yes</td><td>If you add a column</td><td>Free</td></tr><tr><td>Notion or Obsidian</td><td>No</td><td>Yes</td><td>If you build it</td><td>Free to start</td></tr><tr><td>World Anvil, Campfire</td><td>If you draft there</td><td>Yes</td><td>Add your own notes</td><td>Free with limits, then paid</td></tr><tr><td>Dabble</td><td>Yes</td><td>Yes</td><td>Add your own notes</td><td>From US$19 a month</td></tr><tr><td>Bramble</td><td>Yes</td><td>Yes</td><td>Yes, dated</td><td>CA$39.99 once</td></tr></tbody></table></div><h2>The ten-minute test</h2><p>Try this with whatever you're considering.</p><ol><li>Add five characters from a book you've already written.</li><li>Open a chapter and pretend to write.</li><li>Look up one character's eye colour, one place, and one date.</li><li>Change a fact, then find out what it used to be.</li><li>Add a brand new character without leaving the chapter.</li></ol><p>If any of those annoyed you, they'll annoy you more in the middle of Book 3.</p><h2>FAQ</h2><p><strong>How do I move my spreadsheet into a new app?</strong> Start with the characters in your current book and copy them over as you need them. Check each fact against the published page on the way, since old spreadsheets collect old mistakes.</p><p><strong>Can software build the bible for me?</strong> Partly. NovelPad gathers mentions of a character on its own. When you import a manuscript, Bramble suggests the characters, places, and items it found, along with details like ages, and you decide what goes in. Read through the suggestions either way.</p><p><strong>What does series bible software cost?</strong> Anything from free to a monthly subscription. If you're choosing a full writing app at the same time, I worked out some five-year costs in <a href="/blog/best-writing-software-series-authors">writing software for a book series</a>.</p><p><strong>Can I export a bible if I leave?</strong> Check before you commit. Bramble exports one as a document, and it works after the trial ends too.</p><p><a href="/">Bramble's trial</a> is 14 days and doesn't ask for a credit card. The ten-minute test takes ten minutes, so there's some slack in the schedule.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/why-your-novel-needs-a-story-bible">Why Your Novel Needs a Story Bible</a></li><li><a href="/blog/series-bible-template">Free Series Bible Template (Copy or Download)</a></li><li><a href="/blog/how-to-plan-a-book-series">How to Plan a Book Series Before Book 1 Ships</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

@@ -3,6 +3,9 @@
 //
 // Source of truth for article content: content/<slug>.md (frontmatter + body).
 // The shared header, footer and styles come from blocks/shell.html. The homepage (index.html) is written by hand.
+// The painted top of each post is img/blog/<slug>.webp (and -s for phones), described in blocks/blog-art.json and
+// styled by blocks/blog-top.css. "front" there means one figure is its own picture (<slug>-front.webp) and drifts as the
+// page scrolls. A post with no picture yet gets a plain heading.
 // Emits real, crawlable static HTML so search engines and non-JS crawlers get
 // full article content, meta tags, and JSON-LD.
 //
@@ -187,6 +190,25 @@ const crumbLd = (items) => ({
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
 });
 
+// ---- the painted top of each post ----
+const ART = JSON.parse(readFileSync(join(ROOT, 'blocks', 'blog-art.json'), 'utf8'));
+const TOP_CSS = '\n' + readFileSync(join(ROOT, 'blocks', 'blog-top.css'), 'utf8');
+for (const [slug, k] of Object.entries(ART)) {
+  if (!k.alt) throw new Error('blocks/blog-art.json: ' + slug + ' has no alt text');
+  for (const f of [slug, slug + '-s', ...(k.front ? [slug + '-front'] : [])]) if (!existsSync(join(ROOT, 'img', 'blog', f + '.webp'))) throw new Error('img/blog/' + f + '.webp is missing');
+}
+const topHtml = (slug, words, cls = '') => {
+  const k = ART[slug], names = ['top', cls, k.light ? 'on-light' : 'on-dark', k.mid && 'on-mid', k.text && 'wide-' + k.text, k.high && 'top-high'].filter(Boolean).join(' ');
+  return `<header class="${names}" style="--sky:${k.sky}">
+    ${k.front ? '<div class="top-art">' : ''}<picture><source media="(max-width:560px)" srcset="/img/blog/${slug}-s.webp" width="${k.cw}" height="${k.sh}"><img src="/img/blog/${slug}.webp" width="3800" height="900" alt="${escAttr(k.alt)}" fetchpriority="high"></picture>${k.front ? `<img class="top-front" src="/img/blog/${slug}-front.webp" width="${k.cw}" height="${k.sh}" alt=""></div>` : ''}
+    <div class="top-in"><div class="top-words">
+      ${words}
+    </div></div>
+  </header>`;
+};
+const SEP = ' <span class="sep" aria-hidden="true">/</span> ';
+const topCrumbs = (tag) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${SEP}${tag ? `<a href="/blog">Blog</a>${SEP}<span>${escHtml(tag)}</span>` : '<span aria-current="page">Blog</span>'}</nav>`;
+
 // ---- article pages ----
 const withBody = ARTICLES.filter((a) => a.body);
 mkdirSync(join(ROOT, 'blog'), { recursive: true });
@@ -216,12 +238,16 @@ for (const a of withBody) {
   const url = `${SITE}/blog/${a.slug}`;
   const cta = a.cta;
   const related = relatedTo(a);
+  const painted = Boolean(ART[a.slug]);
+  if (blocks && !painted) throw new Error(a.slug + ': a post with its own blocks file needs a picture in blocks/blog-art.json');
+  const dates = a.date ? `<time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated && a.updated !== a.date ? ' · Updated ' + fmtDate(a.updated) : ''}` : '';
+  const pubdate = (join) => a.date ? `<p class="pubdate">${a.byline ? 'By ' + bylineHtml(a.byline) + join : ''}${dates}</p>` : '';
   const page = head({
     title: `${a.title} | Bramble`,
     desc: a.excerpt,
     url,
     ogType: 'article',
-    css: blocks?.css,
+    css: (blocks?.css || '') + (painted ? TOP_CSS : ''),
     jsonld: [
       {
         '@context': 'https://schema.org',
@@ -243,13 +269,17 @@ for (const a of withBody) {
     ],
   }) + `
 <main id="main">${blocks ? `
-  ${blocks.header({ h1: escHtml(a.h1), lede: escHtml(a.lede) })}
-  <div class="sb-read" id="read">` : ''}
-  <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">${escHtml(a.title)}</span></nav>${blocks ? '' : `
+  ${topHtml(a.slug, topCrumbs(a.tag) + blocks.words({ h1: escHtml(a.h1), lede: escHtml(a.lede) }), 'top-tall')}
+  ${blocks.under}
+  <div class="sb-read" id="read">` : painted ? `
+  ${topHtml(a.slug, `${topCrumbs(a.tag)}
+      <h1>${escHtml(a.title)}</h1>
+      ${pubdate('<br>')}`)}` : ''}
+  <div class="article">${painted ? '' : `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${SEP}<a href="/blog">Blog</a>${SEP}<span aria-current="page">${escHtml(a.title)}</span></nav>
     <div class="tag">${escHtml(a.tag)}</div>
     <h1>${escHtml(a.title)}</h1>`}
-    ${a.date ? `<p class="pubdate">${a.byline ? 'By ' + bylineHtml(a.byline) + ' · ' : ''}<time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated && a.updated !== a.date ? ' · Updated ' + fmtDate(a.updated) : ''}</p>` : ''}
+    ${painted && !blocks ? '' : pubdate(' · ')}
     ${blocks ? featureBody(a, blocks) : mdToHtml(a.body)}
     <div class="related"><h2>Related reading</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}">${escHtml(r.title)}</a></li>`).join('')}</ul></div>${blocks ? `
   </div>
@@ -264,7 +294,7 @@ for (const a of withBody) {
 
 // ---- blog index ----
 const card = (a) => a.body
-  ? `<a class="post-card" href="/blog/${a.slug}"><div class="tag">${escHtml(a.tag)}</div><h2>${escHtml(a.title)}</h2><p>${escHtml(a.excerpt)}</p><div class="more">Read the article →</div></a>`
+  ? `<a class="post-card" href="/blog/${a.slug}">${ART[a.slug] ? `<img class="card-art" src="/img/blog/${a.slug}-s.webp" width="${ART[a.slug].cw}" height="${ART[a.slug].sh}" alt="" loading="lazy">` : ''}<div class="tag">${escHtml(a.tag)}</div><h2>${escHtml(a.title)}</h2><p>${escHtml(a.excerpt)}</p><div class="more">Read the article →</div></a>`
   : `<div class="post-card stub"><div class="tag">${escHtml(a.tag)}</div><h2>${escHtml(a.title)}</h2><p>${escHtml(a.excerpt)}</p><div class="more">Coming soon</div></div>`;
 
 const blogIndex = head({
@@ -272,15 +302,13 @@ const blogIndex = head({
   desc: 'Craft guides, honest comparisons, and systems for stories with moving parts.',
   url: `${SITE}/blog`,
   ogType: 'website',
+  css: TOP_CSS,
   jsonld: [crumbLd([{ name: 'Home', url: `${SITE}/` }, { name: 'Blog', url: `${SITE}/blog` }])],
 }) + `
 <main id="main">
-  <div class="wrap blog-hero">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Blog</span></nav>
-    <div class="eyebrow">The Bramble Blog</div>
-    <h1>Field notes for writers with too many characters.</h1>
-    <p class="lede">Craft guides, honest comparisons, and systems for stories with moving parts.</p>
-  </div>
+  ${topHtml('index', `${topCrumbs()}
+      <h1>Field notes for writers with too many characters.</h1>
+      <p class="lede">Craft guides, honest comparisons, and systems for stories with moving parts.</p>`, 'top-index')}
   <div class="wrap"><div class="blog-grid">
     ${ARTICLES.map(card).join('\n    ')}
   </div></div>
@@ -428,4 +456,6 @@ writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${S
 
 console.log(`Generated ${withBody.length} article page(s), blog index, sitemap (${entries.length} urls), robots.txt`);
 console.log('Articles:', withBody.map((a) => a.slug).join(', '));
+const bare = withBody.filter((a) => !ART[a.slug]).map((a) => a.slug);
+if (bare.length) console.log('No header picture yet (plain heading used):', bare.join(', '));
 console.log('Skipped (no body yet):', ARTICLES.filter((a) => !a.body).map((a) => a.slug).join(', ') || 'none');

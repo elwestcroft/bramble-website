@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Free Series Bible Template (Copy or Download)","description":"A free series bible template you can copy or download as a Word file. Seven short tables for characters, places, items, rules, timeline, threads, and style.","articleSection":"Series","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/series-bible-template"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"Free Series Bible Template (Copy or Download)","item":"https://trybramble.app/blog/series-bible-template"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-light on-mid" style="--sky:#ca7f53">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/series-bible-template-s.webp" width="1290" height="900"><img src="/img/blog/series-bible-template.webp" width="3800" height="900" alt="The knight writes with a giant quill in a huge blank book of tables. Its seven tabs read Characters, Places, Items, Rules, Timeline, Open threads and Style." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>Series</span></nav>
+      <h1>Free Series Bible Template (Copy or Download)</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-12-24">December 24, 2026</time></p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Free Series Bible Template (Copy or Download)</span></nav>
-    <div class="tag">Series</div>
-    <h1>Free Series Bible Template (Copy or Download)</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-12-24">December 24, 2026</time></p>
+    
     <blockquote><strong>Short answer:</strong> A series bible template needs seven parts: characters, places, items, rules, timeline, open threads, and style. Give every fact a "where stated" column so you can check it later. Copy the tables below, or <a href="/files/series-bible-template.docx">download the Word version</a> and open it in Word, Google Docs, or Pages.</blockquote><p>Each table has one example row so you can see what goes where. Delete it once you've got the idea. If you'd like the thinking behind all this first, read <a href="/blog/what-is-a-series-bible">what a series bible is</a>.</p><h2>Characters</h2><div class="tblwrap"><table><thead><tr><th>Name</th><th>Also called</th><th>Looks</th><th>Role</th><th>Where stated</th><th>Changed in</th></tr></thead><tbody><tr><td>Orla Finch</td><td>Finch, "the Captain"</td><td>Grey eyes, scar on left hand</td><td>Ship's captain</td><td>Book 1, Ch. 2</td><td>Loses the ship, Book 2, Ch. 19</td></tr></tbody></table></div><p>"Also called" earns its spot the first time you need to search for somebody. Put in nicknames, titles, and whatever their mother calls them.</p><h2>Places</h2><div class="tblwrap"><table><thead><tr><th>Place</th><th>What it's like</th><th>Who's there</th><th>Where stated</th><th>Changed in</th></tr></thead><tbody><tr><td>Saltmarrow</td><td>Harbour town, bells at dusk</td><td>Orla's sister, Bettan</td><td>Book 1, Ch. 1</td><td>Half burned, Book 2, Ch. 30</td></tr></tbody></table></div><h2>Items</h2><div class="tblwrap"><table><thead><tr><th>Item</th><th>Why it matters</th><th>Who has it now</th><th>Who had it before</th><th>Where stated</th></tr></thead><tbody><tr><td>Brass compass</td><td>Points at the last person who lied to you</td><td>Bettan</td><td>Orla, until Book 2, Ch. 21</td><td>Book 1, Ch. 6</td></tr></tbody></table></div><h2>Rules</h2><div class="tblwrap"><table><thead><tr><th>Rule</th><th>Limit or cost</th><th>Exceptions so far</th><th>Where stated</th></tr></thead><tbody><tr><td>The dead can be called back once</td><td>The caller forgets a year of their life</td><td>None yet</td><td>Book 1, Ch. 14</td></tr></tbody></table></div><p>Magic, technology, law, religion, and game systems all go here. If a character could cheat with it, write it down.</p><h2>Timeline</h2><div class="tblwrap"><table><thead><tr><th>When</th><th>What happened</th><th>Who knows about it</th><th>Where stated</th></tr></thead><tbody><tr><td>Nine years before Book 1</td><td>The harbour fire</td><td>Everyone, though they have the cause wrong</td><td>Book 1, Ch. 3</td></tr></tbody></table></div><h2>Open threads</h2><div class="tblwrap"><table><thead><tr><th>Promise or question</th><th>Raised in</th><th>Who's waiting on it</th><th>Paid off in</th></tr></thead><tbody><tr><td>Who wrote the second letter?</td><td>Book 1, Ch. 22</td><td>Orla, and every reader you've got</td><td></td></tr></tbody></table></div><p>An empty "Paid off in" box is fine in Book 1. In the last book, it's a to-do list.</p><h2>Style</h2><div class="tblwrap"><table><thead><tr><th>Decision</th><th>What you chose</th><th>Example</th></tr></thead><tbody><tr><td>Spelling</td><td>Canadian</td><td>colour, grey</td></tr><tr><td>Ship names</td><td>Italics, no "the"</td><td><em>Wren's Folly</em></td></tr></tbody></table></div><p>Your copyeditor will want to hug you for this one.</p><h2>How do you fill it in without losing a month?</h2><ol><li>Start with the book you're writing now. Leave the older ones alone for the moment.</li><li>Add your five busiest characters, with names and looks only.</li><li>Each time you stop to look something up, write the answer down before you go back to the scene.</li><li>When you finish a book, read it once with the template open and fill in the gaps.</li></ol><p>Step 3 does most of the work. If you never looked it up, you may not need it in the bible.</p><h2>What should you leave out?</h2><p>Anything you haven't put on the page yet. A bible records what your readers already know to be true. Plans change, so keep those in a separate file and move them over once they're published.</p><p>Also skip any box you don't care about. Nobody's checking.</p><h2>When does a template stop being enough?</h2><p>Usually when you spend more time scrolling than reading, or when a character has changed so often that one "Changed in" box can't hold it. A spreadsheet will buy you more room. After that, you may want something that sits beside your draft. I compared the options in <a href="/blog/series-bible-software-buyers-guide">series bible software</a>.</p><h2>FAQ</h2><p><strong>Is the template really free?</strong> Yes, with no email address required. Use it, change it, and share it with your writing group.</p><p><strong>Can I use it for a single novel?</strong> You can. You'll probably only need characters, places, and open threads.</p><p><strong>Does it work in Google Docs?</strong> Yes. Upload the Word file to Google Drive and open it with Docs.</p><p><strong>How long should a series bible be?</strong> As long as it takes to answer your own questions. Two honest pages beat forty that nobody opens.</p><p>I make <a href="/">Bramble</a>, a Mac writing app with <a href="/series-bible-software">a bible built into it</a>. If your template gets too big for its boots, the trial is 14 days and doesn't ask for a credit card.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/why-your-novel-needs-a-story-bible">Why Your Novel Needs a Story Bible</a></li><li><a href="/blog/series-bible-software-buyers-guide">Series Bible Software: What to Look For</a></li><li><a href="/blog/how-to-plan-a-book-series">How to Plan a Book Series Before Book 1 Ships</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

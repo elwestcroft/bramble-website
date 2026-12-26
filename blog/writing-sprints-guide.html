@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Writing Sprints: What They Are and How to Run One","description":"A writing sprint is a short timed session with no editing allowed. How long to go, how to run one, and what to do when you keep fixing typos anyway.","articleSection":"Productivity","datePublished":"2026-07-05","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/writing-sprints-guide"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"Writing Sprints: What They Are and How to Run One","item":"https://trybramble.app/blog/writing-sprints-guide"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-light on-mid" style="--sky:#c68156">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/writing-sprints-guide-s.webp" width="1105" height="900"><img src="/img/blog/writing-sprints-guide.webp" width="3800" height="900" alt="The knight runs flat out in front of a giant stopwatch with ten minutes marked in red." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>Productivity</span></nav>
+      <h1>Writing Sprints: What They Are and How to Run One</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-07-05">July 5, 2026</time> · Updated December 24, 2026</p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Writing Sprints: What They Are and How to Run One</span></nav>
-    <div class="tag">Productivity</div>
-    <h1>Writing Sprints: What They Are and How to Run One</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-07-05">July 5, 2026</time> · Updated December 24, 2026</p>
+    
     <blockquote><strong>Short answer:</strong> A writing sprint is a short timed session, usually 10 to 30 minutes, where you write without stopping to edit. Pick a scene, set a timer, keep going until it rings, and note how many words you wrote. Take a proper break before starting another. It's a good way to get past the blank page.</blockquote><p>Sprints work for a pretty ordinary reason. "Write the novel" is a terrible item on a to-do list, and "write for fifteen minutes" is a manageable one. Once you've started, carrying on is easier.</p><p>You don't need an app for this. A phone timer is fine, and so is the oven.</p><h2>How do you run a writing sprint?</h2><ol><li><strong>Pick a length.</strong> Try 15 minutes the first time. If that feels long, do 10.</li><li><strong>Pick one thing to write.</strong> A scene, a conversation, the bit where the door opens. Decide before the timer starts, or you'll spend the first five minutes deciding.</li><li><strong>Go, and leave the mistakes in.</strong> When you don't know something, use a bracket and keep moving: [HER NAME], [WHAT ARE BOATS MADE OF].</li><li><strong>Stop when it rings.</strong> Write down your word count and one line about what comes next.</li><li><strong>Take a break.</strong> Get up, get some water, look at a tree. Then decide if you want another one.</li></ol><p>Those brackets are the part I'd push hardest. They let you skip a question without losing track of it, and you can search for "[" when you edit. Bramble has a lens that highlights every bracket you've left behind, and it reminds you about them before you export.</p><h2>How long should a sprint be?</h2><p>The longest you can go without editing. For some people that's 10 minutes and for others it's 45. If you keep going back to fix sentences, make the sprint shorter and see if that helps.</p><div class="tblwrap"><table><thead><tr><th>Length</th><th>Good for</th></tr></thead><tbody><tr><td>10 minutes</td><td>Bad days, first sprint in a while, lunch breaks</td></tr><tr><td>15 to 20 minutes</td><td>Most drafting</td></tr><tr><td>25 minutes</td><td>Matching a standard Pomodoro timer</td></tr><tr><td>45 minutes</td><td>Long scenes, when you already know what happens</td></tr></tbody></table></div><h2>What if it isn't working?</h2><p><strong>You keep editing.</strong> Turn your screen brightness down, or write with the text scrolled out of view. It's strange, and it's hard to fix a typo you can't see.</p><p><strong>The numbers make you feel bad.</strong> Then stop counting for a while. If you do count, compare today with your own last few sessions and leave everyone else's word counts on the internet where you found them.</p><p><strong>You did it for a week and then stopped for a month.</strong> That's fine. Do one 10-minute sprint today. You don't owe anybody the ones you missed.</p><p><strong>You have ADHD and timers stress you out.</strong> Some people love the race and others freeze. There are other ways in, and I wrote about the ones that help me in <a href="/blog/writing-with-adhd">writing with ADHD</a>.</p><h2>How do sprints fit into a bigger goal?</h2><p>Use the word count from a normal week to work out what a deadline would take. If you write about 400 words in a sprint and you want a 90,000-word draft, that's 225 sprints. At five a week, it's most of a year.</p><p>Some people find that number motivating. If you'd prefer never to think about it again, just do the next sprint.</p><h2>FAQ</h2><p><strong>How many words should you write in a sprint?</strong> Whatever you wrote. Speeds vary a lot from one writer to the next, and even from scene to scene. Track your own average over ten sprints if you want a number to plan with.</p><p><strong>Are group sprints better than solo sprints?</strong> They're better if company gets you to show up. WordSprints.org, from the people behind Dabble, runs sprints you can do with friends. Solo sprints are easier to fit around your day.</p><p><strong>Can you use sprints for editing?</strong> Yes. Swap the word count for a page count or a scene, and keep the timer.</p><p><strong>What's the best timer for writing sprints?</strong> The one you've already got. Pomofocus is a free one that runs in a browser. In Bramble you can start a 10, 20, or 25 minute sprint from the top of the page, and it shows your words and your best so far when it ends.</p><p>If you want the timer, your word goal, and the draft in one place, you can <a href="/">try Bramble</a> free for 14 days with no credit card. The oven timer remains a strong competitor.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/writing-with-adhd">Writing With ADHD: A Survival Guide</a></li><li><a href="/blog/how-to-plan-a-book-series">How to Plan a Book Series Before Book 1 Ships</a></li><li><a href="/blog/organize-fantasy-worldbuilding-notes">How to Organize Fantasy Worldbuilding Notes</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

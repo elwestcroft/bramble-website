@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Track LitRPG Stats, Skills, and Systems","description":"How to keep LitRPG stats, XP, skills, loot, and System rules consistent over a long series, with a change-log layout you can copy into a spreadsheet.","articleSection":"LitRPG","datePublished":"2026-07-03","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/track-litrpg-stats-systems-progression"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"How to Track LitRPG Stats, Skills, and Systems","item":"https://trybramble.app/blog/track-litrpg-stats-systems-progression"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-light" style="--sky:#e6e0ce">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/track-litrpg-stats-systems-progression-s.webp" width="1098" height="900"><img src="/img/blog/track-litrpg-stats-systems-progression.webp" width="3800" height="900" alt="A small pixel hero climbs green steps toward a treasure chest, with a plus sign above each step." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>LitRPG</span></nav>
+      <h1>How to Track LitRPG Stats, Skills, and Systems</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-07-03">July 3, 2026</time> · Updated December 24, 2026</p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">How to Track LitRPG Stats, Skills, and Systems</span></nav>
-    <div class="tag">LitRPG</div>
-    <h1>How to Track LitRPG Stats, Skills, and Systems</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-07-03">July 3, 2026</time> · Updated December 24, 2026</p>
+    
     <blockquote><strong>Short answer:</strong> Keep a change log as well as a character sheet. Each time a number moves, record the chapter, the old value, the new value, and the reason. Track stats, skills, levels and XP, inventory, currency, and System rules this way, and save a full snapshot of every sheet when a book ends.</blockquote><p>Most novelists track facts that change once in a while. In LitRPG the numbers change on purpose, sometimes several times a chapter, and they're printed on the page where anyone can check them. A single "current stats" sheet can't tell you whether Strength 31 in Chapter 95 is a debuff you wrote or a typo.</p><h2>What does a good stat log look like?</h2><p>One row per change. This works in any spreadsheet:</p><div class="tblwrap"><table><thead><tr><th>Chapter</th><th>Character</th><th>Stat</th><th>From</th><th>To</th><th>Why</th></tr></thead><tbody><tr><td>80</td><td>Kesh</td><td>Strength</td><td>31</td><td>34</td><td>Level 12, 3 points</td></tr><tr><td>88</td><td>Kesh</td><td>Strength</td><td>34</td><td>31</td><td>Marrow Curse, lasts until cleansed</td></tr><tr><td>97</td><td>Kesh</td><td>Strength</td><td>31</td><td>34</td><td>Curse cleansed</td></tr></tbody></table></div><p>The "Why" column does most of the work. When a reader asks about Chapter 95, you'll have an answer.</p><h2>What else needs tracking?</h2><p><strong>Skills and abilities.</strong> Name, rank, effect, cost, cooldown, and the chapter where it was learned. Cooldowns are easy to forget in the middle of a fight scene, so keep them somewhere you can see while you write one.</p><p><strong>Levels and XP.</strong> Decide the curve once, meaning how much XP each level takes, and put it in a table. If you show XP totals on the page, check each one against the table before you publish.</p><p><strong>Inventory.</strong> Only what matters to the plot, with where it was gained and lost. You can skip the rat pelts. You can't skip the artifact sword your hero sold two arcs ago.</p><p><strong>Currency.</strong> Rough income and prices. If a healing potion costs 5 gold in the first town and 500 in the third, that's fine as long as you meant it.</p><p><strong>System rules.</strong> Every ruling the System has made on the page, with its chapter. Reread the list before you write an exploit, since your readers will know if it was already forbidden.</p><h2>How do you keep stat blocks and notes in sync?</h2><p>Every <a href="/blog/litrpg-stat-block-examples">stat block</a> you paste into a chapter is a second copy of your numbers, and second copies drift. You've got two decent options.</p><p>If you use a spreadsheet, update the log first and copy from it into the chapter. Never do it the other way around.</p><p>If you use Bramble, a stat box is its own kind of block on the page. You insert it, tell it whose it is, and it links to that character. Any level, class, or HP you type as you create it is saved to their record, and the character's profile lists every stat box they've had, with book and chapter. It won't do the XP math for you, so keep your curve handy.</p><h2>How do you manage progression over ten books?</h2><p>Take a snapshot of every sheet at the end of each book. When you start the next one, that's your starting point, and you don't have to replay the log.</p><p>Pick a power ceiling early, too. Write down who sits at the top of the world and roughly what they can do. It's much easier to pace levels when you know how much room is left.</p><p>For everything that isn't a number, like who betrayed whom and where the guild hall is, you'll want a regular <a href="/blog/what-is-a-series-bible">series bible</a> alongside the log.</p><h2>FAQ</h2><p><strong>What software is best for writing LitRPG?</strong> A word processor plus a spreadsheet will do it. If you'd like stat boxes, character records, and the manuscript in one place, that's one of the things <a href="/litrpg-writing-software">I built Bramble for</a>. It runs on macOS only.</p><p><strong>Should I track stats for side characters?</strong> Track anyone whose numbers appear on the page. If you've only described someone as "strong," you're off the hook.</p><p><strong>How do I fix a stat mistake I've already published?</strong> On a serial site, correct the chapter and mention it in the author's note. In a finished book, either fix the file and upload it again, or add an in-world reason to your rules list and make it official.</p><p><strong>How crunchy should the numbers be?</strong> As crunchy as you're willing to maintain. Every stat you show is one you have to keep right for the rest of the series, so it's fine to start with fewer.</p><p><a href="/">Bramble</a> is free to try for 14 days, no credit card. If you already have chapters written, import them and see how the stat boxes feel in your own story.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/litrpg-stat-block-examples">LitRPG Stat Block Examples You Can Copy</a></li><li><a href="/blog/what-is-a-series-bible">What Is a Series Bible? (And What Goes in One)</a></li><li><a href="/blog/organize-fantasy-worldbuilding-notes">How to Organize Fantasy Worldbuilding Notes</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

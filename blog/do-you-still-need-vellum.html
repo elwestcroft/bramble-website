@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Do You Still Need Vellum to Format a Novel?","description":"When Vellum is worth buying, when a free tool or your writing app will do, and what a print book needs before KDP will take it.","articleSection":"Comparisons","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/do-you-still-need-vellum"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"Do You Still Need Vellum to Format a Novel?","item":"https://trybramble.app/blog/do-you-still-need-vellum"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-light" style="--sky:#95b59f">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/do-you-still-need-vellum-s.webp" width="1441" height="900"><img src="/img/blog/do-you-still-need-vellum.webp" width="3800" height="900" alt="The knight swings from the handle of a big wooden book press. Loose pages are piled on one side and a finished red book stands on the other." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>Comparisons</span></nav>
+      <h1>Do You Still Need Vellum to Format a Novel?</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-12-24">December 24, 2026</time></p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Do You Still Need Vellum to Format a Novel?</span></nav>
-    <div class="tag">Comparisons</div>
-    <h1>Do You Still Need Vellum to Format a Novel?</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-12-24">December 24, 2026</time></p>
+    
     <blockquote><strong>Short answer:</strong> For one ordinary novel, probably not. Several tools can now make a clean EPUB and a print-ready PDF, and a couple are free. Vellum is worth paying for if you publish often, make box sets, or want large print editions and a wider choice of trim sizes and decorative styles.</blockquote><p>I make Bramble, which formats books, so I've got a horse in this race. Vellum is also very good, and I'll say where it's the better buy.</p><h2>What does formatting a novel involve?</h2><p>Two files. An EPUB for ebooks, where the reader picks the text size. And a PDF for print, where you pick everything.</p><p>The PDF is the fussy one. It has to match your trim size, and the inside margin has to be wide enough that words don't vanish into the spine. <a href="https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6">KDP's minimums</a> depend on the page count:</p><div class="tblwrap"><table><thead><tr><th>Pages</th><th>Smallest inside margin</th></tr></thead><tbody><tr><td>24 to 150</td><td>0.375 in</td></tr><tr><td>151 to 300</td><td>0.5 in</td></tr><tr><td>301 to 500</td><td>0.625 in</td></tr><tr><td>501 to 700</td><td>0.75 in</td></tr><tr><td>701 to 828</td><td>0.875 in</td></tr></tbody></table></div><p>Any tool that gets this right and gives you a readable page has done the job. The rest is taste.</p><h2>When is Vellum worth it?</h2><p><a href="https://vellum.pub/">Vellum</a> runs on a Mac. You can build and preview a book for free, and you buy it when you're ready to publish. It's a good choice when:</p><ol><li>You publish several books a year and formatting is a regular part of your week.</li><li>You sell box sets.</li><li>You want a large print edition, or a trim size most tools don't offer.</li><li>You want separate files for Kindle, Kobo, and Apple Books.</li><li>You care a lot about ornaments and chapter openings, and you want plenty to pick from.</li></ol><h2>What are the other options?</h2><div class="tblwrap"><table><thead><tr><th>Tool</th><th>Runs on</th><th>Cost</th><th>Good for</th></tr></thead><tbody><tr><td>Vellum</td><td>Mac</td><td>Paid, with a free preview</td><td>Frequent publishers and box sets</td></tr><tr><td>Atticus</td><td>Web, Mac, Windows, Linux</td><td>Paid once</td><td>The same kind of job, away from a Mac</td></tr><tr><td>Reedsy Studio</td><td>Web</td><td>Free for the basics</td><td>A first book on a small budget</td></tr><tr><td>Draft2Digital</td><td>Web</td><td>Free layout tools</td><td>A plain, clean ebook</td></tr><tr><td>Bramble</td><td>Mac</td><td>CA$39.99, one time</td><td>Writing and formatting in the same app</td></tr></tbody></table></div><p>Checked in December 2026. <a href="https://reedsy.com/studio">Reedsy Studio</a> exports EPUB and print PDF for free, with paid extras. <a href="https://www.draft2digital.com/faq/">Draft2Digital</a> says you can use its layout tools without publishing through it, and use the EPUB anywhere. If money is tight, start with one of those.</p><h2>Where does Bramble fit?</h2><p>It's a writing app that also makes the finished book. There are three starting styles, twelve typefaces, and seven trim sizes, plus drop caps, scene breaks, and running heads. The inside margin is worked out from your page count and checked against KDP's minimum. Before you export, it looks for empty chapters, leftover placeholders, straight quotes, and a wrong digit in your ISBN.</p><p>It costs under a sixth of what Vellum does, and it's the app you wrote the book in.</p><p>Now the limits. It makes one standard EPUB for every store. There are no box sets. It has fewer styles than Vellum, and it's Mac only. If any of those is a dealbreaker, Vellum or Atticus will make you happier. There's more detail on the <a href="/book-formatting-software">book formatting page</a>.</p><h2>How do you decide?</h2><p>Take one finished chapter and run it through two of these. Look at the result on your phone, then print a few pages at actual size. Look at the chapter opening, a page with a scene break, and a page of dialogue.</p><p>If you can't tell which is which, buy the cheaper one. Then spend the difference on your cover, which is the part people see first.</p><h2>FAQ</h2><p><strong>Is Vellum a subscription?</strong> Its site lists a price for ebooks and a higher one for ebooks plus print, and I found no mention of a subscription. Check <a href="https://vellum.pub/">the current price</a> in your own currency, since it can vary by country.</p><p><strong>Does Vellum work on Windows?</strong> It's made for Mac. Atticus and Reedsy Studio are the easier choices on Windows.</p><p><strong>Does KDP accept EPUB files?</strong> Yes, <a href="https://kdp.amazon.com/en_US/help/topic/G200634390">KDP supports EPUB</a> for ebooks.</p><p><strong>Can I upload a Word file and skip all this?</strong> For an ebook, you can. You'll have less say in how it looks. For print, a proper PDF is safer.</p><p><strong>Do I still need a proof copy?</strong> Yes, whichever tool you use. Some mistakes only show up on paper.</p><p>If your draft is done, <a href="/">import it into Bramble</a> and look at the pages. The trial is 14 days, with no credit card.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/scrivener-alternatives">Scrivener Alternatives: Pick by Why You're Leaving</a></li><li><a href="/blog/best-writing-software-series-authors">Best Writing Software for a Book Series</a></li><li><a href="/blog/best-apps-fantasy-writers">Best Apps for Fantasy Writers, Sorted by Job</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

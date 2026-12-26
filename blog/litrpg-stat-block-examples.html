@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LitRPG Stat Block Examples You Can Copy","description":"Ten LitRPG stat block examples to copy and change, from a full character sheet to a one-line level-up. Plus how often to use them and how to keep them readable.","articleSection":"LitRPG","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/litrpg-stat-block-examples"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"LitRPG Stat Block Examples You Can Copy","item":"https://trybramble.app/blog/litrpg-stat-block-examples"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-dark" style="--sky:#5d2329">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/litrpg-stat-block-examples-s.webp" width="1098" height="900"><img src="/img/blog/litrpg-stat-block-examples.webp" width="3800" height="900" alt="The knight, sweating, meets a huge smiling troll. Its stat block reads: Evil Troll Lvl 98. Special Move: Hug of Doom." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>LitRPG</span></nav>
+      <h1>LitRPG Stat Block Examples You Can Copy</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-12-24">December 24, 2026</time></p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">LitRPG Stat Block Examples You Can Copy</span></nav>
-    <div class="tag">LitRPG</div>
-    <h1>LitRPG Stat Block Examples You Can Copy</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-12-24">December 24, 2026</time></p>
+    
     <blockquote><strong>Short answer:</strong> A good LitRPG stat block shows only what the reader needs right now. Use a full character sheet once or twice near the start, then switch to short updates that show what changed, such as "Strength: 12 → 14." Copy any of the examples below and swap in your own names and numbers.</blockquote><p>There's no official format, and nobody's going to check your work against a rulebook. Pick one style and keep it the same for the whole book.</p><h2>What does a full character sheet look like?</h2><p>Use this when the System first shows up, and again when you want readers to see how far someone has come.</p><blockquote><strong>Kesh Varro</strong><br>Level 4 Tunnel Rat<br>HP 48/60 · Stamina 31/40<br>Strength 9 · Agility 14 · Wits 12<br>Titles: First to Bleed<br>Skills: Squeeze (Rank 2), Bad Idea (Rank 1)</blockquote><p>Six lines is plenty. If a number won't matter in this book, leave it off.</p><h2>How do you show a level-up?</h2><p>Show what changed and skip what didn't.</p><blockquote><strong>Level up! 4 → 5</strong><br>Agility: 14 → 15<br>1 skill point available</blockquote><p>Or do it in a single line, in the middle of a fight:</p><blockquote>[Squeeze has reached Rank 3.]</blockquote><h2>How do you show a new skill?</h2><blockquote><strong>New skill: Squeeze (Rank 1)</strong><br>Fit through any gap wider than your skull.<br>Cost: 5 stamina · Cooldown: 1 minute<br><em>It's going to hurt.</em></blockquote><p>Give it a cost or a limit. A skill with no limit is a plot hole that hasn't happened yet.</p><h2>How do you show an item?</h2><blockquote><strong>Foreman's Lantern (Uncommon)</strong><br>Lights up anything that's lying to you.<br>Charges: 3/3<br>Bound to: Kesh Varro</blockquote><h2>How do you show a quest?</h2><blockquote><strong>Quest: Pay the Toll</strong><br>Bring the Bridgekeeper something that can't be replaced.<br>Reward: Safe passage<br>Failure: You're the toll</blockquote><h2>How do you show damage or a condition?</h2><blockquote>[You've been poisoned. −2 HP per minute for 10 minutes.]</blockquote><p>Short lines like this work well in action, since readers barely slow down.</p><h2>How do you show reputation?</h2><blockquote><strong>Standing: Dockside Guild</strong><br>Suspicious → Tolerated<br><em>They've stopped spitting in your soup.</em></blockquote><h2>What if your story is cultivation, not levels?</h2><blockquote><strong>Core: Iron, late stage</strong><br>Meridians open: 7 of 12<br>Bottleneck: Has not forgiven their teacher</blockquote><p>Progression doesn't have to be a number. A stage and a reason they're stuck can do more than twelve attributes.</p><h2>What about a System with a personality?</h2><blockquote><strong>Achievement: Technically Alive</strong><br>Finish a fight with 1 HP.<br>Reward: The System's grudging respect. No, you can't trade it.</blockquote><p>If your System has a voice, stat blocks are the best place to use it.</p><h2>How often should you use a stat block?</h2><p>Try a full sheet once or twice early on and once near the end, with short updates in between. Before you add one, ask whether the reader will do anything with the numbers. If they won't, say it in a sentence.</p><p>Read a long block out loud before you keep it. Your audiobook narrator will have to.</p><h2>How do you keep them readable in an ebook?</h2><ol><li>Keep lines short. Ebook readers change the text size, and long lines wrap in ugly places.</li><li>Don't line things up with spaces. It'll look right on your screen and nowhere else.</li><li>Use real text, not a picture of text. Pictures don't resize well, and screen readers can't read them.</li><li>Skip wide tables. Two columns can work on a phone. Five won't.</li><li>Check it on an actual phone before you publish.</li></ol><h2>How do you keep the numbers straight?</h2><p>Every block you put on the page is a promise that somebody will check. Log each change with its chapter and the reason. I've written up <a href="/blog/track-litrpg-stats-systems-progression">how to track LitRPG stats</a> with a layout you can copy into a spreadsheet.</p><p>In <a href="/litrpg-writing-software">Bramble</a>, a stat box links to the character it's about, and their record lists every box they've had. Change a detail there, such as Level, and it offers you the "4 → 5" line to drop into the scene. It doesn't do the math, so keep your XP table handy.</p><h2>FAQ</h2><p><strong>Can I use these examples in my book?</strong> Yes. Change the names and numbers, and they're yours.</p><p><strong>Should stat blocks be in a box, bold, or brackets?</strong> Any of them. Boxes suit full sheets, and brackets suit single lines. Use the same one for the same job every time.</p><p><strong>Do I need stats at all?</strong> For LitRPG, readers expect to see some kind of system on the page. Progression fantasy can often get by with ranks or stages.</p><p><strong>What are the standard LitRPG stats?</strong> There aren't any. Strength, Agility, and Intelligence turn up a lot because of tabletop games. Pick three to five that will matter to your plot.</p><p><a href="/">Bramble's trial</a> runs 14 days with no credit card. It's Mac only.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/track-litrpg-stats-systems-progression">How to Track LitRPG Stats, Skills, and Systems</a></li><li><a href="/blog/do-you-still-need-vellum">Do You Still Need Vellum to Format a Novel?</a></li><li><a href="/blog/move-from-scrivener-to-bramble">Moving From Scrivener to Bramble, Step by Step</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>

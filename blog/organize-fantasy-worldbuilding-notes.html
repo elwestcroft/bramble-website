@@ -273,8 +273,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:600px){footer{font-size:1rem}}
 
 /* ---------- blog ---------- */
-.blog-hero{padding:72px 0 30px}
-.blog-hero h1{font-size:clamp(28px,4vw,42px);max-width:22ch;margin-bottom:16px}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:80px}
 .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .post-card:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -299,7 +297,6 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 .crumbs a:hover{text-decoration:underline}
 .crumbs .sep{color:var(--hairline);user-select:none}
 .crumbs [aria-current]{color:var(--text-soft)}
-.blog-hero .crumbs{margin-bottom:18px}
 .article h3{font-family:var(--display);font-weight:500;font-size:20px;margin:28px 0 8px;color:var(--text)}
 .article blockquote{margin:18px 0;padding:14px 20px;border:1px solid var(--hairline);background:var(--card);border-radius:8px;color:var(--text-soft);font-style:italic}
 .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--hairline);border-radius:10px}
@@ -571,6 +568,56 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 @media(max-width:720px){.mn-stat{min-height:0}}
 
 </style>
+<style>
+/* the painted top of every post */
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top.on-mid{--soft:var(--on)}
+.top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}
+.top picture{display:contents}.top img{display:block;position:absolute;z-index:-1;top:0;right:0;width:auto;max-width:none;height:100%}
+.top-in{display:grid;align-items:center;box-sizing:border-box;width:min(1240px,100% - 64px);min-height:clamp(360px,36.1vw,max(520px,28vw));margin:0 auto;padding:28px 0 60px}
+.top-words{max-width:min(540px,42vw)}
+.top h1{margin:0;color:inherit;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.08;text-wrap:balance}
+.top .crumbs{margin:0 0 18px;font-size:14px;color:var(--soft)}.top .crumbs :is(a,[aria-current],span){color:inherit}.top .crumbs .sep{opacity:.7}
+.top .pubdate{margin:20px 0 0;font-size:14.5px;line-height:1.55;color:var(--soft)}.top .pubdate a{color:inherit}.top .pubdate time{white-space:nowrap}
+.top .lede{max-width:40ch;margin:16px 0 0;font-size:18px;line-height:1.5;color:var(--on)}
+.top a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:960px){
+  .top.wide-cream{--on:#F6F0E1;--soft:#F6F0E1}
+  .top-high .top-in{align-items:start;padding-top:clamp(24px,3.2vw,56px)}
+}
+.top+.article{padding-top:52px}
+
+/* the story bible post keeps its own words and buttons up top; the app and the reader's quote follow */
+.top-tall .top-in{min-height:clamp(440px,38vw,max(560px,29vw))}.top-tall .btn-ghost{border-color:#F3ECDB66;color:var(--on)}
+@media(min-width:960px){.top-tall img{top:auto;bottom:0;height:min(100%,36.1vw);-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}}
+.top-tall.top-tall .cta-row{margin-top:24px}.top-tall .microtrust{margin-top:14px;color:var(--soft)}
+.sb-under{min-height:0;padding-top:56px;padding-bottom:40px;align-items:center}
+
+/* the index */
+.top-index{margin-bottom:56px}@media(min-width:960px){.top-index .top-words{max-width:min(460px,31vw)}}
+.post-card{overflow:hidden}.post-card .card-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:4/3;margin:-26px -26px 22px;object-fit:cover}
+.post-card .tag{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* the knight on the index stands a little in front of the crowd, and the two drift apart as the page scrolls.
+   He starts 10px low, so rising never shows where the painting ends. Without scroll timelines, or with reduced motion, he just stands there */
+.top-art{display:contents}.top .top-front{transform:translateY(10px) scale(1.045);transform-origin:73.5% 100%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .top-art img{animation:top-back linear both;animation-timeline:scroll(root);animation-range:0px 600px}
+  .top-art .top-front{animation-name:top-front}
+}}
+@keyframes top-back{to{transform:translateY(20px)}}
+@keyframes top-front{to{transform:translateY(0) scale(1.045)}}
+
+@media(max-width:959px){
+  .top img{position:static;width:100%;height:min(62vw,440px);object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(transparent,#000 10px);mask:linear-gradient(transparent,#000 10px)}
+  .top{display:flex;flex-direction:column-reverse}.top picture{display:block}
+  .top-art{display:block;position:relative}.top .top-front{position:absolute;z-index:0;width:auto;height:100%;-webkit-mask:none;mask:none}
+  .top-in{display:block;min-height:0!important;padding:34px 0 12px}.top-words{max-width:620px}
+}
+@media(max-width:640px){.top-in{width:calc(100% - 44px)}.top+.article{padding:40px 22px 72px}.top-index{margin-bottom:36px}}
+@media(max-width:560px){.top img{height:auto}.top-tall .btn{display:block;width:100%;text-align:center}.top-tall .cta-row{gap:12px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Organize Fantasy Worldbuilding Notes","description":"A simple way to organize fantasy worldbuilding notes: record what your scenes use, stub the rest, and set the whole thing up in one afternoon.","articleSection":"Worldbuilding","datePublished":"2026-07-04","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://trybramble.app/blog/organize-fantasy-worldbuilding-notes"},"image":"https://trybramble.app/img/og.jpg","author":{"@type":"Person","@id":"https://trybramble.app/about#sj","name":"SJ McKay","jobTitle":"Founder of Bramble","url":"https://trybramble.app/about"},"publisher":{"@type":"Organization","name":"Bramble","url":"https://trybramble.app/","logo":{"@type":"ImageObject","url":"https://trybramble.app/img/logo.webp"},"sameAs":["https://www.instagram.com/trybramble","https://trybramble.substack.com"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trybramble.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trybramble.app/blog"},{"@type":"ListItem","position":3,"name":"How to Organize Fantasy Worldbuilding Notes","item":"https://trybramble.app/blog/organize-fantasy-worldbuilding-notes"}]}</script>
 </head>
@@ -578,13 +625,13 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="Bramble home"><img src="/img/logo.webp" alt="bramble." width="400" height="89"></a>
-  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+  <a class="btn small trial" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <nav id="links" aria-label="Primary">
     <a href="/#bible">Features</a>
     <a href="/#pricing">Pricing</a>
     <a href="/blog">Blog</a>
-    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Send to my Mac</span></a>
+    <a class="btn small" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="nav"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
   </nav>
   <script>
   (function(d,n){
@@ -599,11 +646,16 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   </script>
 </header>
 <main id="main">
+  <header class="top on-light" style="--sky:#97b7a0">
+    <picture><source media="(max-width:560px)" srcset="/img/blog/organize-fantasy-worldbuilding-notes-s.webp" width="1238" height="900"><img src="/img/blog/organize-fantasy-worldbuilding-notes.webp" width="3800" height="900" alt="The knight, knee-deep in loose notes, sorts them into a cabinet with four shelves, marked by a castle, a crystal ball, two flags and an open book." fetchpriority="high"></picture>
+    <div class="top-in"><div class="top-words">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span>Worldbuilding</span></nav>
+      <h1>How to Organize Fantasy Worldbuilding Notes</h1>
+      <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble<br><time datetime="2026-07-04">July 4, 2026</time> · Updated December 24, 2026</p>
+    </div></div>
+  </header>
   <div class="article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep" aria-hidden="true">/</span> <a href="/blog">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">How to Organize Fantasy Worldbuilding Notes</span></nav>
-    <div class="tag">Worldbuilding</div>
-    <h1>How to Organize Fantasy Worldbuilding Notes</h1>
-    <p class="pubdate">By <a href="/about">SJ McKay</a>, founder of Bramble · <time datetime="2026-07-04">July 4, 2026</time> · Updated December 24, 2026</p>
+    
     <blockquote><strong>Short answer:</strong> Sort your notes into four groups: places, rules, factions and history, and facts you've already put on the page. Record only what a scene uses, and give everything else a one-line stub. Keep the notes next to your draft so you can look something up without losing your place.</blockquote><p>You sit down to write and need the name of a river. You open your notes, notice that the entry for that region looks thin, and forty minutes later you know a great deal about watersheds. Nothing has happened to your main character.</p><p>Worldbuilding is fun, and I don't want to talk anyone out of it. If the goal is a finished novel, though, the notes should help you write scenes.</p><h2>What should you write down?</h2><p>Ask whether a scene uses it. If a scene mentions the fact, hints at it, or depends on it, write it down properly. If not, leave a stub: "Eastern provinces exist. Details when someone goes there."</p><p>Tolkien built the languages first, and it worked out well for him. You can still build yours. Just don't make Chapter 3 wait for it.</p><h2>The four groups</h2><p><strong>Places.</strong> Each named location gets what you've said about it so far, who's in charge, and travel times to its neighbours. Travel times are worth the extra minute, because a journey that takes three days in Book 1 and three hours in Book 3 is an easy mistake to make.</p><p><strong>Rules.</strong> How magic, religion, law, and money work. Start with the limits: what magic costs, what it can't do, and who isn't allowed to use it.</p><p><strong>Factions and history.</strong> Who hates whom, and why, in a sentence or two. Rough dates are fine ("two centuries before Book 1").</p><p><strong>What's on the page.</strong> The exact facts you've published or drafted, with the chapter. When your notes disagree with the book, go with the book.</p><h2>How do you set this up in an afternoon?</h2><p>You can do this with an existing draft and a pot of coffee.</p><ol><li>Skim the draft and list every named place.</li><li>Give each one an entry with only what the draft says about it.</li><li>Write down your magic system's limits. Three is plenty to begin with.</li><li>List the factions and draw a line between any two that have a grudge.</li><li>Stub everything else and stop.</li></ol><p>Step five is the hard one.</p><h2>Where should the notes live?</h2><p>Wherever you'll open them while drafting. For some people that's a binder on the desk. A folder of documents works too, as long as you name the files so you can find them.</p><p>Wikis are good at linking entries together, and World Anvil and Campfire both have a writing tool built in these days. They also make it very easy to keep adding. If that's your weak spot (no judgement, see the river), something plainer may suit you better. I compare the options in the <a href="/blog/worldbuilding-software-guide">worldbuilding software guide</a>.</p><p>In Bramble, the notes sit in a panel beside the page. Places and items have their own records, and there's a Rules section for the laws of your world. Type # and a name in your draft to link a place, or to create one on the spot, and carry on with the sentence.</p><h2>FAQ</h2><p><strong>How much worldbuilding should I do before I start writing?</strong> Enough for the first scene: where your character is, the one rule the story depends on, and what's gone wrong. You can build the rest as you reach it.</p><p><strong>How do I organize worldbuilding for a series?</strong> Use the same four groups, and add the book and chapter to anything that changes. It becomes part of your <a href="/blog/what-is-a-series-bible">series bible</a>.</p><p><strong>Should I use a wiki?</strong> Use one if you're sharing the world with players, readers, or collaborators. For a solo novelist it's optional.</p><p><strong>What do I do with all the notes I've already made?</strong> Keep them in one folder called "Archive" and move pieces into the four groups when a scene needs them. You don't have to sort years of notes before you're allowed to write.</p><p>If you'd like your notes beside your draft, <a href="/">Bramble</a> has a free 14-day trial and doesn't ask for a credit card. Bring the river.</p>
     <div class="related"><h2>Related reading</h2><ul><li><a href="/blog/worldbuilding-software-guide">Worldbuilding Software: How to Pick the Right Kind</a></li><li><a href="/blog/track-litrpg-stats-systems-progression">How to Track LitRPG Stats, Skills, and Systems</a></li><li><a href="/blog/writing-with-adhd">Writing With ADHD: A Survival Guide</a></li></ul></div>
     <div class="cta-block"><div style="margin-top:0"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="article">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>
