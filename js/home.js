@@ -22,7 +22,7 @@ $$("[data-motion]").forEach((b) => b.addEventListener("click", () => hold(!held,
    bramble-geo comes from middleware.js; the time zone is the fallback, as in the consent banner. ---------- */
 const geo = document.cookie.match(/(?:^|;\s*)bramble-geo=(eea|row)/)?.[1] ?? (/^(Europe\/|Atlantic\/(Reykjavik|Azores|Madeira|Canary)$)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/") ? "eea" : "row");
 let remembers = false; try { remembers = geo === "row" && localStorage.getItem("bramble-consent") !== "denied"; if (!remembers) localStorage.removeItem("bramble-last"); } catch {}
-const LAST = "bramble-last", PLACES = { bible: "you were counting the places your story lives", easier: "you were getting back to the fun part", rename: "you were renaming a boy with no boots", map: "you were looking for the subplot you forgot", revise: "you were hunting adverbs", desks: "you were rearranging the desk instead of writing", make: "you were making the book before finishing the draft", who: "you were working out which kind of writer you are", love: "you were reading other people’s reviews", yours: "you were in a cabin with no wifi", switch: "you were giving your spreadsheets a long look", pricing: "you were doing the math", faq: "you were asking fair questions" };
+const LAST = "bramble-last", PLACES = { bible: "you were counting the places your story lives", easier: "you were getting back to the fun part", rename: "you were renaming a boy with no boots", map: "you were looking for the subplot you forgot", revise: "you were hunting adverbs", desks: "you were rearranging the desk instead of writing", make: "you were making the book before finishing the draft", who: "you were working out which kind of writer you are", love: "you were reading other people’s reviews", yours: "you were keeping dry under a dragon’s wing", switch: "you were giving your spreadsheets a long look", pricing: "you were doing the math", faq: "you were asking fair questions" };
 let left = null;
 if (remembers) try { if (!sessionStorage.getItem(LAST)) left = JSON.parse(localStorage.getItem(LAST)); sessionStorage.setItem(LAST, "1"); } catch {}
 if (left && Object.hasOwn(PLACES, left.at)) {
@@ -41,7 +41,7 @@ addEventListener("visibilitychange", () => {
 const FEW = ["no", "one", "two", "three", "four", "five", "six"], picked = (n, more) => { $("#haul").textContent = more ? `Also, you picked ${FEW[n] || n} ${n === 1 ? "berry" : "berries"}. Your draft doesn’t need to know.` : "Also, you picked every last berry. Your draft doesn’t need to know."; };
 const hero = $("#top"), film = $("#film"), loop = $("#loop"), trailer = $("#trailer"), after = $("#after");
 let bramble = null;
-try { bramble = thicket($("#thicket"), film, { still, picked, words: $$(".hero-text > h1, .hero-text > .lede, .hero-text > .cta, .hero-text > .micro, .hero-text > .prev, #filmbar > .motion, #astext", hero) }); } catch (e) { console.warn("The hero bramble could not start:", e.message); $("#thicket").remove(); }
+try { bramble = thicket($("#thicket"), $(".screen", film), { still, picked, words: $$(".hero-text > h1, .hero-text > .lede, .hero-text > .cta, .hero-text > .micro, .hero-text > .prev, #filmbar > .motion, #astext", hero) }); } catch (e) { console.warn("The hero bramble could not start:", e.message); $("#thicket").remove(); }
 document.fonts.ready.then(() => bramble?.measure());
 
 onHold.push((v) => bramble?.hold(v));
@@ -52,14 +52,17 @@ loop.addEventListener("canplay", () => loop.classList.add("on"), { once: true })
 new IntersectionObserver(([e]) => { filmSeen = e.isIntersecting; runLoop(); }).observe(film); onHold.push(runLoop);
 function play() {
   if (!trailer.src) trailer.src = "/media/trailer.mp4";
-  hero.classList.add("playing"); after.hidden = true; trailer.hidden = false; trailer.controls = true; runLoop();
+  hero.classList.add("playing"); after.hidden = true; trailer.hidden = false; trailer.controls = true; $("#shut").hidden = false; runLoop();
   bramble?.part(true);
   film.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
   trailer.currentTime = 0;
   trailer.play().catch(() => {}); trailer.focus({ preventScroll: true });
 }
-function shut() { trailer.pause(); trailer.hidden = after.hidden = true; hero.classList.remove("playing"); bramble?.part(false); runLoop(); $(".play").focus({ preventScroll: true }); }
+function shut() { trailer.pause(); trailer.hidden = after.hidden = $("#shut").hidden = true; hero.classList.remove("playing"); bramble?.part(false); runLoop(); $(".play").focus({ preventScroll: true }); }
 $$("[data-play]").forEach((b) => b.addEventListener("click", play));
+$("#shut").addEventListener("click", shut);
+// scrolled away: stop, so nobody has to hunt for the sound
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && !document.fullscreenElement && document.pictureInPictureElement !== trailer) trailer.pause(); }, { threshold: 0.15 }).observe($(".screen", film));
 film.addEventListener("keydown", (e) => { if (e.key === "Escape" && hero.classList.contains("playing") && !document.fullscreenElement) shut(); });
 trailer.addEventListener("ended", () => {
   const here = document.activeElement === trailer || document.activeElement === document.body; if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -159,13 +162,16 @@ if (!still) {
 
   // Follow one subplot along the real Story Map, then pull back to the whole plot.
   const map = $("#map"), frame = $("#mapframe"), img = $("#mapimg"), beats = $$("#beats li"), IW = 3024, IH = 1066;
-  const mapStage = $(".stage", map), path = [[0, 0.2, 0.7, 1], [0.52, 0.84, 0.7, 1], [0.6, 0.84, 0.7, 1], [0.88, 0.5, 0.5, 0], [1, 0.5, 0.5, 0]];
-  scenes.push({ el: map, off: "flat-map", size: () => mapStage.scrollHeight <= mapStage.clientHeight + 1, clear() { img.style.transform = frame.style.transform = ""; }, draw(p) {
+  const mapStage = $(".stage", map), wide = [[0, 0.2, 0.7, 1], [0.52, 0.84, 0.7, 1], [0.6, 0.84, 0.7, 1], [0.88, 0.5, 0.5, 0], [1, 0.5, 0.5, 0]],
+    // on a phone the whole map is too small to read: start on the storyline's name, follow it across the gap, then come back past every storyline to their names
+    slim = [[0, 0, 0, 1], [0.2, 0, 0, 1], [0.34, 0.593, 0, 1], [0.42, 0.593, 0, 1], [0.64, 0.857, 0, 1], [0.74, 0.857, 0, 0], [0.97, 0, 0, 0], [1, 0, 0, 0]];
+  scenes.push({ el: map, off: "flat-map", size: () => { map.classList.add("measure"); const fits = mapStage.scrollHeight <= mapStage.clientHeight + 1; map.classList.remove("measure"); return fits; }, clear() { img.style.transform = frame.style.transform = ""; }, draw(p) {
+    const W = frame.clientWidth, Hh = frame.clientHeight, phone = W < 700, path = phone ? slim : wide;
     let i = 0; while (i < path.length - 2 && p > path[i + 1][0]) i++;
     const a = path[i], b = path[i + 1], t = smooth(clamp((p - a[0]) / (b[0] - a[0]))), [cx, cy, z] = [1, 2, 3].map((k) => lerp(a[k], b[k], t));
-    // the last step always shows the whole book, edge to edge, even when a phone's frame is a different shape from the map
-    const W = frame.clientWidth, Hh = frame.clientHeight, whole = Math.min(W / IW, Hh / IH), near = Math.max(Math.max(W / IW, Hh / IH) * 1.25, clamp((2.1 * W) / IW, 0.62, 0.85)), s = lerp(whole, near, z);
-    const x = clamp(W / 2 - cx * IW * s, W - IW * s, 0), y = IH * s < Hh ? (Hh - IH * s) * 0.6 : clamp(Hh / 2 - cy * IH * s, Hh - IH * s, 0);
+    // the last step shows the whole book, edge to edge; on a phone, as many whole storylines (y 176 to 838 in the picture) as fit at a size you can read
+    const whole = phone ? clamp(Hh / 662, 0.5, 0.62) : Math.min(W / IW, Hh / IH), near = phone ? clamp(W / 650, 0.5, 0.75) : Math.max(Math.max(W / IW, Hh / IH) * 1.25, clamp((2.1 * W) / IW, 0.62, 0.85)), s = lerp(whole, near, z);
+    const x = clamp(W / 2 - cx * IW * s, W - IW * s, 0), y = IH * s < Hh ? (Hh - IH * s) * 0.6 : clamp(phone ? Hh - lerp(838, 900, z) * s : Hh / 2 - cy * IH * s, Hh - IH * s, 0);
     img.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
     frame.style.transform = `rotateX(${(z * 13).toFixed(2)}deg) rotateY(${(z * -4).toFixed(2)}deg)`;
     const on = p < 0.27 ? 0 : p < 0.66 ? 1 : 2; beats.forEach((li, k) => li.classList.toggle("on", k === on));
@@ -188,7 +194,8 @@ const bookOf = (n) => +n.closest("article").dataset.book;
 const mine = () => names.filter((n) => n.dataset.who === who).sort((a, b) => bookOf(b) - bookOf(a));
 const across = (list) => new Set(list.map(bookOf)).size;
 const flash = (n) => { if (held) return; n.classList.remove("hit"); void n.offsetWidth; n.classList.add("hit"); };
-const ripple = (list, fn) => { timers.forEach(clearTimeout); timers = list.map((n, i) => setTimeout(() => { fn(n); flash(n); }, still ? 0 : 60 + i * 75)); };
+const later = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { later.unobserve(e.target); flash(e.target); } }), { rootMargin: "-20% 0px -8%" }); // a name that changed off screen shows its change when you reach it
+const ripple = (list, fn) => { timers.forEach(clearTimeout); timers = list.map((n, i) => setTimeout(() => { fn(n); const r = n.getBoundingClientRect(); r.top > nav.offsetHeight && r.bottom < innerHeight ? flash(n) : later.observe(n); }, still ? 0 : 60 + i * 75)); };
 const title = (name) => { cardname.textContent = name; av.textContent = [...name][0].toUpperCase(); };
 const count = () => { meta.textContent = `Cast, in ${times(across(mine().filter((n) => n.classList.contains("on"))), "scene")}`; };
 
@@ -216,7 +223,7 @@ function linkAll(quiet) {
   $("#namelabel").textContent = `${current} is now`; nameIn.placeholder = current;
   ripple(list.filter((n) => n !== slot), (n) => { n.classList.replace("loose", "on"); count(); });
   tell(`${times(list.length, "mention")} across ${times(across(list), "book")}, all on one card. Go on, ${current} could use a new name.`);
-  if (!quiet) { land(nameIn); if (stacked()) show("start"); } // stacked on phones: bring the other books up under the card
+  if (!quiet) { land(nameIn); if (getComputedStyle(bcard).position === "sticky") bring(bcard, $("#series .b1"), true); } // on phones the card stays put and the other books come up beside it
 }
 const remark = (name, other) => {
   const n = name.toLowerCase(), o = other.toLowerCase();
@@ -262,11 +269,19 @@ at.addEventListener("focus", () => setTimeout(inView, 60)); at.addEventListener(
 again.addEventListener("click", () => { restart(); land(at); at.setSelectionRange(1, 1); inView(); });
 restart();
 
+/* ---------- a control and the thing it changes stay on screen together: scroll the change into view, but never the control out of it ---------- */
+function bring(ctl, view, lead) { // lead: put the top of the view first, whatever is already showing
+  const a = ctl.getBoundingClientRect(), v = view.getBoundingClientRect(), stuck = getComputedStyle(ctl).position === "sticky", low = (visualViewport?.height ?? innerHeight) - 12, high = nav.offsetHeight + 12 + (stuck && a.left < v.right && a.right > v.left ? a.height + 12 : 0);
+  let by = lead ? v.top - high : v.bottom > low ? Math.max(0, Math.min(v.bottom - low, v.top - high)) : Math.min(0, v.top - high);
+  if (!stuck) by = by > 0 ? Math.min(by, Math.max(0, a.top - nav.offsetHeight - 12)) : Math.max(by, Math.min(0, a.bottom - low));
+  if (Math.abs(by) > 16) scrollBy({ top: by, behavior: still ? "auto" : "smooth" });
+}
+
 /* ---------- radio groups ---------- */
 function radios(box, items, pick) {
   box.innerHTML = items.map(([id, label], i) => `<button type="button" class="pick" role="radio" id="r-${id}" data-id="${id}" aria-checked="${!i}" tabindex="${i ? -1 : 0}">${label}</button>`).join("");
   const all = $$("button", box);
-  const set = (b, ev) => { all.forEach((x) => { x.setAttribute("aria-checked", x === b); x.tabIndex = x === b ? 0 : -1; }); pick(b.dataset.id, b, ev); };
+  const set = (b, ev) => { all.forEach((x) => { x.setAttribute("aria-checked", x === b); x.tabIndex = x === b ? 0 : -1; }); if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, behavior: still ? "auto" : "smooth" }); pick(b.dataset.id, b, ev); };
   all.forEach((b, i) => {
     b.addEventListener("click", (e) => set(b, e));
     b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const n = all[(i + d + all.length) % all.length]; n.focus(); set(n, e); } });
@@ -294,48 +309,44 @@ function lamp(x, y) { // page-relative to .ms
 function choose(id, go = true) {
   cancelAnimationFrame(sweep); $$(".got", ms).forEach((x) => x.classList.remove("got")); lens = id;
   if (still) { spots().forEach((s) => s.classList.add("got")); tally(); return; }
+  if (held && go) { [...spots(), ...twins()].forEach((s) => s.classList.add("got")); tally(); return; } // motion is paused: no sweep, just the answer
   tally(); if (!go) return;
   const o = ms.getBoundingClientRect(), cs = getComputedStyle(ms), from = [parseFloat(cs.getPropertyValue("--x")) || o.width * 0.3, parseFloat(cs.getPropertyValue("--y")) || o.height * 0.3];
   const stops = [from, ...spots().map((s) => { const r = s.getClientRects()[0]; return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]; })], t0 = performance.now(), leg = 620; let reached = 1;
   const step = (now) => { const f = Math.max(0, now - t0) / leg, i = Math.min(stops.length - 2, Math.floor(f)), t = smooth(clamp(f - i)); while (reached < stops.length && reached <= f) lamp(...stops[reached++]); lamp(lerp(stops[i][0], stops[i + 1][0], t), lerp(stops[i][1], stops[i + 1][1], t)); if (f < stops.length - 1) sweep = requestAnimationFrame(step); };
   if (stops.length > 1) sweep = requestAnimationFrame(step);
 }
-const setLens = radios($("#lenses"), LENSES, (id) => choose(id));
+const lenses = $("#lenses"), setLens = radios(lenses, LENSES, (id, b) => { choose(id); bring(getComputedStyle(lenses).position === "sticky" ? lenses : b, ms); });
 choose("adverbs", false);
 // the first time the page is in view, the lamp shows how it works
 if (!still) new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); if (!held && !$(".got", txt)) choose(lens); } }, { threshold: 0.55 }).observe(ms);
 const point = (e) => { cancelAnimationFrame(sweep); const o = ms.getBoundingClientRect(); lamp(e.clientX - o.left, e.clientY - o.top); };
 if (!still) { ms.addEventListener("pointermove", point); ms.addEventListener("pointerdown", point); }
 
-/* ---------- ambient loops: load near the screen, rest away from it ---------- */
-const near = new Set(), run = (v) => { if (held) return v.pause(); if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); };
-const seen = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) { near.add(v); run(v); } else { near.delete(v); v.pause(); } }), { rootMargin: "25% 0px" });
-onHold.push(() => near.forEach(run));
-function ambient(box, src) {
-  if (still || navigator.connection?.saveData) return;
-  const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "none", tabIndex: -1 }); v.dataset.src = src;
-  v.addEventListener("playing", () => v.classList.add("on"), { once: true }); box.append(v); seen.observe(v);
-}
-$$("[data-loop]").forEach((b) => ambient(b, b.dataset.loop));
-
 /* ---------- desks ---------- */
-const ROOMS = [["dark", "Dark"], ["romantasy", "Romantasy"], ["scifi", "Sci-fi"], ["gothic", "Gothic"], ["gan", "Great American Novel"], ["classic", "Classic"]];
-const room = $("#room"), amb = $("#amb"); let desk = "dark";
-ambient(amb, "/media/room-dark.mp4");
-async function enter(id) { // cross-fade to the new room, then set its loop going
-  const im = new Image(); im.alt = ""; im.src = `/media/room-${id}.webp`; await im.decode().catch(() => {});
+const ROOMS = [["romantasy", "Romantasy"], ["dark", "Dark"], ["scifi", "Sci-fi"], ["gothic", "Gothic"], ["gan", "Great American Novel"], ["classic", "Classic"]];
+const room = $("#room"), amb = $("#amb"), squire = $("#squire"), picker = $("#picker"), scene = $("#scene"), called = $("#called"); let desk = "romantasy"; called.textContent = ROOMS[0][1];
+const load = async (src) => { const im = new Image(); im.alt = ""; im.src = src; await im.decode().catch(() => {}); return im; };
+async function enter(id) { // the country outside changes, and Osric changes to match
+  const [land, him] = await Promise.all([load(`/img/story/moor-${id}.webp`), load(`/img/story/knight-${id}.webp`)]);
   if (desk !== id) return;
-  const old = [...amb.children]; im.className = "in"; amb.append(im); ambient(amb, `/media/room-${id}.mp4`);
-  setTimeout(() => old.forEach((o) => { if (o.pause) { seen.unobserve(o); near.delete(o); o.pause(); } o.remove(); }), still ? 0 : 1150);
+  const old = [...amb.children]; land.className = "in"; amb.append(land); setTimeout(() => old.forEach((o) => o.remove()), still ? 0 : 1150);
+  squire.src = him.src; squire.width = him.naturalWidth;
+  if (!still && !held) squire.animate([{ transform: "scale(1.06,.9)" }, { transform: "translateY(-9%) scale(.97,1.04)", offset: 0.4 }, { transform: "scale(1.04,.95)", offset: 0.78 }, { transform: "none" }], { duration: 520, easing: "ease-out" });
 }
-const setDesk = radios($("#rooms"), ROOMS, (id, b) => {
-  if (id === desk) return; desk = id;
-  enter(id); const [, name] = ROOMS.find((r) => r[0] === id), r = room.getBoundingClientRect(), k = b.getBoundingClientRect(), im = new Image();
-  im.alt = `Bramble's ${name} desk theme, showing a manuscript with notes beside it.`; im.src = `/img/home/desk-${id}.webp`;
-  im.style.setProperty("--cx", `${k.left + k.width / 2 - r.left}px`); im.style.setProperty("--cy", `${k.top - r.top}px`);
+const setDesk = radios($("#rooms"), ROOMS.map(([id, name]) => [id, `<img src="/img/story/face-${id}.webp" alt="" width="144" height="144"><span>${name}</span>`]), (id, b) => {
+  bring(picker, scene); if (id === desk) return; desk = id; $("#desks").dataset.desk = id;
+  enter(id); const [, name] = ROOMS.find((r) => r[0] === id); called.textContent = name; const r = room.getBoundingClientRect(), k = b.getBoundingClientRect(), im = new Image();
+  im.alt = `Bramble's ${name} desk theme, showing a manuscript page.`; im.src = `/img/home/desk-${id}.webp`;
+  const cx = k.left + k.width / 2 - r.left, cy = k.top - r.top; // the circle opens from the button until it covers the corner farthest from it
+  for (const [v, px] of [["--cx", cx], ["--cy", cy], ["--reach", Math.hypot(Math.max(Math.abs(cx), Math.abs(r.width - cx)), Math.max(Math.abs(cy), Math.abs(r.height - cy))) + 8]]) im.style.setProperty(v, `${px}px`);
   im.decode().catch(() => {}).then(() => { if (desk !== id) return; const old = $$("img", room); im.className = "in"; room.append(im); setTimeout(() => old.forEach((o) => o.remove()), still ? 0 : 1150); });
 });
-new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); ROOMS.forEach(([id]) => { new Image().src = `/img/home/desk-${id}.webp`; new Image().src = `/media/room-${id}.webp`; }); } }, { rootMargin: "600px" }).observe(room);
+new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); ROOMS.forEach(([id]) => { new Image().src = `/img/home/desk-${id}.webp`; new Image().src = `/img/story/moor-${id}.webp`; new Image().src = `/img/story/knight-${id}.webp`; }); } }, { rootMargin: "600px" }).observe(room);
+
+// on a touch screen, a swipe across the scene goes to the next desk
+{ let x = 0, y = 0; scene.addEventListener("touchstart", (e) => { [x, y] = e.touches.length > 1 ? [NaN, 0] : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  scene.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y, i = ROOMS.findIndex((r) => r[0] === desk); if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) setDesk(ROOMS[(i + (dx < 0 ? 1 : ROOMS.length - 1)) % ROOMS.length][0]); }, { passive: true }); }
 
 /* ---------- icons draw themselves in ---------- */
 if (!still) {
@@ -351,12 +362,12 @@ const FACE = { "Literata": 0.92, "EB Garamond": 1.06, "Cormorant": 1.12, "Spectr
 const book = $("#book"), stand = $("#stand"), bench = $("#bench"), flip = $("#flip"), F = { title: $("#title"), author: $("#author"), trim: $("#trim"), face: $("#face"), drop: $("#drop"), orn: $("#orn") };
 const last = book.cloneNode(true); last.removeAttribute("id"); last.setAttribute("aria-hidden", "true"); $(".b-page.l", last).remove(); $("#finalbook").append(last);
 
-// Four blank bindings. The button moves to the next one.
-// name, cloth, then the empty panel the title is stamped into: left, right, top, height, author line (percent), and type scale
-const BINDINGS = [["harbour", "#1A2542", 16, 16, 31, 17.5, 50.5, 0.86], ["bramble", "#26381F", 31, 27, 35, 20, 57, 0.63], ["key", "#73100F", 23, 21, 25, 26, 53.5, 0.8], ["path", "#1C2320", 19, 17, 35, 23, 60.5, 0.84]];
+// Six sample covers, each with an empty sky for the title. The first two would suit any kind of book. The button moves to the next one.
+// picture, sky, spine, then the ink the title and the author are set in
+const BINDINGS = [["hills", "#93BCA5", "#7FA892", "#1A1F1C", "#1F4030"], ["flowers", "#C77A4E", "#AD683F", "#1A1F1C", "#1A1F1C"], ["bells", "#20343A", "#16262B", "#EFE8D6", "#DDAE56"], ["bramble", "#DDAE56", "#C39345", "#5E1F27", "#1A1F1C"], ["dragon", "#A23C40", "#7E2B30", "#EFE8D6", "#EFE8D6"], ["road", "#EFE8D6", "#D5CBB2", "#1A1F1C", "#8E3337"]];
 let binding = 0, open = false, touched = false;
 function dress(b, k, trim) {
-  const [w, h] = trim, title = typo(F.title.value.trim()) || "The Bells of Duskhaven", author = typo(F.author.value.trim()) || "Your Name Here";
+  const [w, h] = trim, title = typo(F.title.value.trim()) || "Your Title Here", author = typo(F.author.value.trim()) || "Your Name Here";
   const s = b.style, face = F.face.value, u = k;
   s.setProperty("--pw", `${(w * k).toFixed(1)}px`); s.setProperty("--ph", `${(h * k).toFixed(1)}px`); s.setProperty("--u", `${u.toFixed(2)}px`); s.setProperty("--t", `${(k * 0.72).toFixed(1)}px`);
   s.setProperty("--face", `"${face}"`); s.setProperty("--fs", FACE[face]);
@@ -365,10 +376,10 @@ function dress(b, k, trim) {
   $$("[data-title]", b).forEach((e) => (e.textContent = title)); $$("[data-author]", b).forEach((e) => (e.textContent = author));
   const line = u * 0.215 * FACE[face] * 1.42;
   $$(".b-page", b).forEach((p) => { const top = $(".flow", p).offsetTop; p.style.setProperty("--rows", Math.max(4, Math.floor((h * k - top - u * 0.78) / line))); });
-  const [art, cloth, l, r, t, tall, by, z] = BINDINGS[binding], long = Math.max(...author.split(/\s+/).map((x) => x.length));
-  s.setProperty("--as", clamp(((100 - l - r) / 100) * w / (long * 0.6), 0.13, 0.27).toFixed(3)); // a long surname shrinks to fit the panel instead of breaking
-  const im = $(".b-cover img", b), src = `/img/home/cover-${art}.webp`;
-  s.setProperty("--cloth", cloth); s.setProperty("--ts", (size * z).toFixed(3)); [["--cl", l], ["--cr", r], ["--ct", t], ["--ch", tall], ["--ca", by]].forEach(([p, v]) => s.setProperty(p, `${v}%`)); if (im.getAttribute("src") !== src) im.src = src;
+  const [art, sky, spine, ink, by] = BINDINGS[binding], long = Math.max(...author.split(/\s+/).map((x) => x.length));
+  s.setProperty("--as", clamp(0.84 * w / (long * 0.6), 0.13, 0.27).toFixed(3)); // a long surname shrinks to fit the cover instead of breaking
+  const im = $(".b-cover img", b), src = `/img/story/cover-${art}.webp`;
+  s.setProperty("--ts", (size * 1.1).toFixed(3)); [["--sky", sky], ["--spine", spine], ["--title", ink], ["--by", by]].forEach(([p, v]) => s.setProperty(p, v)); if (im.getAttribute("src") !== src) im.src = src;
 }
 function typeset() {
   const trim = TRIMS[F.trim.value] || [6, 9], W = stand.clientWidth;
@@ -381,14 +392,14 @@ function typeset() {
   const t = typo(F.title.value.trim()); $("#finalt").textContent = t || "Your story";
 }
 const turn = (v) => { open = v; if (stand.classList.contains("solo")) typeset(); book.classList.toggle("open", v); flip.textContent = v ? "Close the book" : "Open the book"; flip.setAttribute("aria-pressed", v); };
-flip.addEventListener("click", () => { touched = true; turn(!open); keep(); });
-$("#rebind").addEventListener("click", () => { touched = true; binding = (binding + 1) % BINDINGS.length; typeset(); if (open) turn(false); keep(); });
-new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); BINDINGS.forEach(([a]) => { new Image().src = `/img/home/cover-${a}.webp`; }); } }, { rootMargin: "800px" }).observe(stand);
+flip.addEventListener("click", () => { touched = true; turn(!open); keep(); bring(flip, stand); });
+$("#rebind").addEventListener("click", () => { touched = true; binding = (binding + 1) % BINDINGS.length; typeset(); if (open) turn(false); keep(); bring(flip, stand); });
+new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); BINDINGS.forEach(([a]) => { new Image().src = `/img/story/cover-${a}.webp`; }); } }, { rootMargin: "800px" }).observe(stand);
 $("#controls").addEventListener("submit", (e) => e.preventDefault());
 for (const [k, el] of Object.entries(F)) {
   el.addEventListener(el.type === "text" ? "input" : "change", () => { touched = true; if (el.maxLength > 0) $(`#${k}cap`).textContent = el.value.length >= el.maxLength ? `${el.maxLength} letters max` : k !== "title" ? "" : /^(untitled|tbd|tba|tk|title|working title|my (first )?(book|novel)|book)( \d+)?$/i.test(el.value.trim()) ? "Strong start" : /^final$|\bfinal[\s_-]*(v?\d|draft|final)|_final/i.test(el.value.trim()) ? "It never is" : ""; typeset(); });
-  el.addEventListener("focus", () => { if (k === "title" || k === "author") { touched = true; turn(false); } });
-  if (k !== "title" && k !== "author") el.addEventListener("change", () => { turn(true); keep(); });
+  el.addEventListener("focus", () => { if (k === "title" || k === "author") { touched = true; turn(false); setTimeout(() => bring(el, stand), 350); } }); // after a phone's keyboard has come up
+  if (k !== "title" && k !== "author") el.addEventListener("change", () => { turn(true); keep(); bring(el, stand); });
 }
 // Change a setting while part of the bench is off screen, and the page moves just enough to show the result.
 function keep() {

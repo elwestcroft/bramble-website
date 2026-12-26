@@ -15,6 +15,10 @@ function curve(pts, n) {
   for (let j = 0; j <= n; j++) { const f = Math.min(j / n, 0.99999) * m, i = Math.floor(f), u = f - i, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; out.push([0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u ** 3))); }
   return out;
 }
+function even(pts, n) {
+  const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  let k = 0; return Array.from({ length: n + 1 }, (_, j) => { const at = (j / n) * d[d.length - 1]; while (k < d.length - 2 && d[k + 1] < at) k++; const f = (at - d[k]) / (d[k + 1] - d[k] || 1); return [lerp(pts[k][0], pts[k + 1][0], f), lerp(pts[k][1], pts[k + 1][1], f)]; });
+}
 const rough = (g, pts, amp, seed, close = true) => { const a = noise(seed), b = noise(seed + 9); let L = 0; g.beginPath(); pts.forEach(([x, y], i) => { if (i) L += Math.hypot(x - pts[i - 1][0], y - pts[i - 1][1]); const X = x + a(L / 3.2) * amp + a(L / 14 + 50) * amp * 1.4, Y = y + b(L / 3.2) * amp + b(L / 14 + 50) * amp * 1.4; i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); close && g.closePath(); };
 
 export function thicket(canvas, filmEl, { still, words = [], picked }) {
@@ -53,34 +57,36 @@ export function thicket(canvas, filmEl, { still, words = [], picked }) {
     const inWords = (cx, cy, d) => keep.some((k) => near(k, cx, cy, d)), glass = [x + lip, y + lip, x + w - lip, y + h - lip]; // leaves may lap the edge of the film, never the picture
     const clearOf = (layer, p, ang, z, leafy) => { const d = z * px, cx = p[0] + (leafy ? Math.sin(ang) * d * 0.56 : 0), cy = p[1] - (leafy ? Math.cos(ang) * d * 0.56 : 0), rad = d * (leafy ? 0.6 : 0.48); return !inWords(cx, cy, rad) && (layer !== "front" || !near(glass, cx, cy, rad)); };
     const cane = (layer, side, pts, o) => {
-      const { r = 7, at = 0, span = 0.55, leaf = 9, size = 1, fill = C.clay, mix = ["sage", "moss"], extra = [], out = [1, 0] } = o, N = 90; let P = curve(pts, N); const a = noise(canes.length * 13 + 5), b = noise(canes.length * 17 + 8), e1 = noise(canes.length + 60), e2 = noise(canes.length + 90);
+      const { r = 7, at = 0, span = 0.55, leaf = 0.6, size = 1, fill = C.clay, mix = ["sage", "moss"], extra = [], out = [1, 0] } = o, N = 120; let P = even(curve(pts, 300), N); const a = noise(canes.length * 13 + 5), b = noise(canes.length * 17 + 8), e1 = noise(canes.length + 60), e2 = noise(canes.length + 90);
       P.forEach((p, i) => { p[0] += a(i / 9) * u * 0.09; p[1] += b(i / 9) * u * 0.09; });
       const stop = P.findIndex((p, i) => i > 4 && inWords(p[0], p[1], (r * u) / 100 + 14)), part = stop < 0 ? 1 : stop / N; if (stop >= 0 && stop < 12) return;
       if (stop > 0) { const Q = P.slice(0, stop); P = Array.from({ length: N + 1 }, (_, i) => { const f = (i / N) * (Q.length - 1), k = Math.min(Q.length - 2, Math.floor(f)); return [lerp(Q[k][0], Q[k + 1][0], f - k), lerp(Q[k][1], Q[k + 1][1], f - k)]; }); }
-      const leaves = Math.max(2, Math.round(leaf * part));
+      let len = 0; P.forEach((p, i) => { if (i) len += Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]); }); const leaves = Math.max(2, Math.round(len / (leaf * u)));
       const dir = (i) => { const p = P[Math.max(0, i - 1)], q = P[Math.min(N, i + 1)]; return Math.atan2(q[1] - p[1], q[0] - p[0]); };
       const edge = P.map((p, i) => { const t = dir(i) + Math.PI / 2, k = (r * u / 100) * (1 - (i / N) * 0.72) * (1 + a(i / 5 + 40) * 0.22); return [[p[0] + Math.cos(t) * (k + e1(i * 0.9) * 0.9), p[1] + Math.sin(t) * (k + e1(i * 0.9) * 0.9)], [p[0] - Math.cos(t) * (k + e2(i * 0.9) * 0.9), p[1] - Math.sin(t) * (k + e2(i * 0.9) * 0.9)]]; });
       const thorns = [], bits = [];
       for (let i = 4; i < N - 4; i += 5 + Math.floor(R() * 3)) { const s = R() > 0.5 ? 1 : -1, t = dir(i), k = (r * u / 100) * (1 - (i / N) * 0.72); thorns.push({ i, p: P[i], t, s, k, l: (0.13 + R() * 0.05) * u * (1 - (i / N) * 0.4) }); }
       for (let j = 0; j < leaves; j++) {
         const t = 0.07 + (0.93 * (j + R() * 0.5)) / leaves, i = Math.min(N, Math.round(t * N)), s = j % 2 ? 1 : -1, last = j === leaves - 1, up = dir(i) + Math.PI / 2, lean = last ? 0 : s * (0.95 + R() * 0.45), z = (0.84 + R() * 0.34) * size * (1.08 - t * 0.3), k = mix[Math.floor(R() * mix.length)], v = Math.floor(R() * 4), ph = Math.floor(R() * 3);
-        const fit = [[lean, 1], [-lean, 1], [lean, 0.74], [-lean, 0.74], [lean * 1.9, 0.74], [-lean * 1.9, 0.74], [lean, 0.55], [-lean, 0.55]].find(([a, q]) => clearOf(layer, P[i], up + a, z * q, true));
+        const fit = [[lean, 1], [lean * 0.55, 0.86], [lean * 0.4, 0.68], [-lean, 1], [lean, 0.74], [-lean, 0.74], [lean * 1.9, 0.74], [-lean * 1.9, 0.74], [lean, 0.55], [-lean, 0.55]].find(([a, q]) => clearOf(layer, P[i], up + a, z * q, true));
         if (fit) bits.push({ i, p: P[i], a: up + fit[0], k, v, z: z * fit[1], bend: 0, ph });
       }
-      for (const [t, k, z = 1] of extra) { const i = Math.round(t * N), p = [P[i][0], P[i][1] + (k === "flower" ? -u * 0.08 : u * 0.4 * z)]; const id = k === "flower" ? 0 : ++berries; if (!gone.has(id) && clearOf(layer, p, 0, z, false)) bits.push({ id, i, p, a: k === "flower" ? R() * 6 : (R() - 0.5) * 0.3, k, v: 0, z, bend: 0, ph: Math.floor(R() * 3), top: 1 }); }
+      for (const [[ex, ey], k, z = 1] of extra) { const i = P.reduce((m, q, j) => (Math.hypot(q[0] - ex, q[1] - ey) < Math.hypot(P[m][0] - ex, P[m][1] - ey) ? j : m), 0), p = [P[i][0], P[i][1] + (k === "flower" ? -u * 0.08 : u * 0.4 * z)]; const id = k === "flower" ? 0 : ++berries; if (!gone.has(id) && clearOf(layer, p, 0, z, false)) bits.push({ id, i, p, a: k === "flower" ? R() * 6 : (R() - 0.5) * 0.3, k, v: 0, z, bend: 0, ph: Math.floor(R() * 3), top: 1 }); }
       bits.sort((m, n) => (m.top || 0) - (n.top || 0)); canes.push({ layer, side, P, edge, thorns, bits, at, span, fill, out, N });
     };
+    // Every cane grows up from the ground. Two climb the sides and turn along the top, two run along the foot, and all of them keep
+    // the same small gap from the player, so the brambles fit it like a frame at any size.
     for (const s of [-1, 1]) {
-      const X = (v) => (s < 0 ? x - v * u : x + w + v * u), edgeX = s < 0 ? -u * 1.2 : W + u * 1.2, L = s < 0, room = s < 0 ? x : W - x - w;
-      // far off, behind the headline: dark paint on dark paper
-      cane("far", s, [[edgeX, y + h * 0.3], [s < 0 ? u * 0.5 : W - u * 0.5, y - u * 1.2], [s < 0 ? W * 0.07 : W * 0.93, y - u * 3.3], [s < 0 ? W * 0.17 : W * 0.83, y - u * (small ? 4.6 : 4.9)]], { r: 6, at: 0, leaf: small ? 6 : 9, size: 1.16, fill: C.deep, mix: ["deep"], out: [0.3, 0] });
-      // behind the frame
-      cane("back", s, [[edgeX, y - u * 1.9], [X(0.9), y - u * 0.35], [X(0.1), y + u * 0.1], [X(-1.5), y - u * 0.42], [X(small ? -1.7 : -3.1), y - u * 0.12]], { r: 5, at: 0.16, leaf: small ? 5 : 8, fill: C.bark, mix: ["forest", "line", "moss"], out: [0.7, -0.5] });
-      cane("back", s, [[edgeX, bot + u * 1.3], [X(0.5), bot + u * 0.35], [X(-1.3), bot + u * 0.62], [X(small ? -1.6 : -3.4), bot + u * 0.3]], { r: 5, at: 0.2, leaf: small ? 5 : 8, fill: C.bark, mix: ["forest", "line", "moss"], out: [0.7, 0.5] });
-      // over the top corner
-      cane("front", s, [[edgeX, bot + u * 0.5], [X(Math.min(0.95, room / u * 0.55)), y + h * 0.66], [X(0.36), y + h * 0.2], [X(0.02), y - u * 0.24], [X(-1.3), y - u * 0.3], [X(small ? -2.1 : -2.9), y - u * 0.16]], { r: 8.5, at: L ? 0.02 : 0.08, leaf: small ? 6 : 9, mix: ["sage", "sage", "moss", L ? "gold" : "sage", "line"], extra: L ? [[0.82, "red", 1], [0.56, "flower", 0.9]] : [[0.66, "red", 1.05], [0.9, "flower", 0.85]], out: [1, -0.55] });
-      // down the side and along the foot
-      cane("front", s, [[edgeX, y - u * 0.9], [X(0.72), y + h * 0.16], [X(0.3), y + h * 0.62], [X(-0.1), bot + u * 0.16], [X(-1.6), bot + u * 0.3], [X(small ? -2.2 : -3.5), bot + u * 0.2]], { r: 7.2, at: L ? 0.14 : 0.1, leaf: small ? 6 : 9, mix: ["moss", "sage", L ? "sage" : "gold"], extra: L ? [[0.62, "unripe", 0.9], [0.94, "flower", 0.9]] : [[0.6, "flower", 1], [0.84, "red", 1], [0.92, "unripe", 0.8]], out: [1, 0.6] });
+      const L = s < 0, room = (L ? x : W - x - w) / u, X = (v) => { const o = Math.min(v, Math.max(room * 0.72, 0.1)); return L ? x - o * u : x + w + o * u; }, far = (v) => (L ? x - v * u : x + w + v * u), In = (f) => (L ? x + w * f : x + w * (1 - f)), soil = HT + u * 0.5;
+      // behind: a thinner cane twined around each side, and a dark one along the foot
+      cane("back", s, [[far(0.75), soil], [far(0.42), bot + u * 0.3], [X(0.14), y + h * 0.84], [X(0.52), y + h * 0.56], [X(0.16), y + h * 0.27], [X(0.5), y + u * 0.02], [X(0.1), y - u * 0.4], [In(0.1), y - u * 0.36], [In(L ? 0.24 : 0.2), y - u * 0.2]], { r: 5, at: 0.16, span: 0.7, leaf: 0.84, fill: C.bark, mix: ["forest", "moss", "forest"], out: [1, -0.3] });
+      cane("back", s, [[far(1.5), soil], [far(0.6), bot + u * 0.62], [In(0.03), bot + u * 0.42], [In(0.16), bot + u * 0.34], [In(L ? 0.25 : 0.29), bot + u * 0.16]], { r: 5, at: 0.2, span: 0.55, leaf: 0.78, fill: C.bark, mix: ["forest", "moss"], out: [1.35, 0.2] });
+      // in front: up the side, round the corner and along the top
+      cane("front", s, [[far(1.35), soil], [far(0.85), bot + u * 0.3], [X(0.34), y + h * 0.76], [X(0.13), y + h * 0.46], [X(0.25), y + h * 0.18], [X(0.05), y - u * 0.13], [In(0.1), y - u * 0.19], [In(0.22), y - u * 0.1], [In(L ? 0.4 : 0.35), y - u * 0.2]], { r: 8.5, at: L ? 0.02 : 0.08, span: 0.8, leaf: 0.64, mix: ["sage", "moss", "sage", "sage", "moss", "sage", L ? "gold" : "sage"], extra: L ? [[[In(0.012), y - u * 0.12], "flower", 0.95], [[X(0.34), y + h * 0.7], "red", 1]] : [[[In(0.13), y - u * 0.18], "flower", 0.85], [[X(0.2), y + h * 0.3], "red", 0.95]], out: [1, -0.55] });
+      // up to the corner, then along the foot
+      cane("front", s, [[far(0.5), soil], [far(0.36), bot + u * 0.62], [In(-0.002), bot + u * 0.16], [In(0.1), bot + u * 0.2], [In(0.22), bot + u * 0.12], [In(L ? 0.34 : 0.38), bot + u * 0.2]], { r: 7.2, at: L ? 0.14 : 0.1, span: 0.6, leaf: 0.6, mix: ["moss", "sage", "sage", "moss", L ? "sage" : "gold"], extra: L ? [[[In(0.07), bot + u * 0.2], "unripe", 0.9], [[In(0.23), bot + u * 0.12], "flower", 0.9]] : [[[In(0.015), bot + u * 0.16], "flower", 1], [[In(0.12), bot + u * 0.2], "red", 1], [[In(0.19), bot + u * 0.15], "unripe", 0.8]], out: [1.35, 0.2] });
+      // wide screens have ground to spare beside the player: a few low canes arch over it, away from the frame
+      for (let v = 2, k = 0; v < room - 0.2 && k < 5; v += 1.5, k++) { const lift = 0.6 - k * 0.1 + (L ? 0 : 0.07); cane("back", s, [[far(v), soil], [far(v + 0.12), bot - h * lift * 0.5], [far(v + 0.75), bot - h * lift], [far(v + 1.5), bot - h * lift * 0.74]], { r: 5, at: 0.1 + k * 0.07, span: 0.6, leaf: 0.95, fill: C.bark, mix: ["forest", "deep", "moss"], out: [0.6, 0.3] }); }
     }
     ripen();
   }
@@ -118,7 +124,6 @@ export function thicket(canvas, filmEl, { still, words = [], picked }) {
   }
   function draw() {
     drawn++; frame++; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    for (const c of canes) if (c.layer === "far") paintCane(c);
     for (const c of canes) if (c.layer === "back") paintCane(c);
     g.save(); g.globalCompositeOperation = "destination-out"; g.beginPath(); g.roundRect ? g.roundRect(film.x, film.y, film.w, film.h, 14) : g.rect(film.x, film.y, film.w, film.h); g.fill(); g.restore();
     for (const c of canes) if (c.layer === "front") paintCane(c);
@@ -127,7 +132,7 @@ export function thicket(canvas, filmEl, { still, words = [], picked }) {
   }
   function rustle(dt) { // leaves lean away from the pointer, then settle
     let busy = false; const reach = 120, live = performance.now() - ptr.at < 500;
-    for (const c of canes) if (c.layer !== "far") for (const b of c.bits) {
+    for (const c of canes) for (const b of c.bits) {
       let to = 0; if (live) { const dx = b.p[0] - ptr.x, dy = b.p[1] - ptr.y, d = Math.hypot(dx, dy); if (d < reach) { const lx = Math.sin(b.a), ly = -Math.cos(b.a); to = Math.sign(lx * dy - ly * dx || 1) * (1 - d / reach) * 0.62; } }
       b.bend += (to - b.bend) * (1 - Math.exp(-dt * 9)); if (Math.abs(b.bend) > 0.01) busy = true;
     }
