@@ -1,4 +1,5 @@
 import { thicket } from "./thicket.js";
+import { storymap } from "./storymap.js";
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -109,6 +110,15 @@ const thought = $("#chips .head > span").lastChild, forget = () => { thought.dat
 // Anyone reading this after midnight gets their own time on the 2 am note.
 { const d = new Date(), h = d.getHours(); if (h < 5) $$("#chips b").find((b) => b.textContent.startsWith("Phone")).textContent = `Phone, ${h || 12}:${String(d.getMinutes()).padStart(2, "0")} am`; }
 
+// The Story Map: js/storymap.js draws it. Someone who asked for no motion gets the finished map, sharp and at the size of their screen.
+const map = $("#map"), mapframe = $("#mapframe"), beats = $$("#beats li"); let pinned = true, ridden = still, ride = null;
+try { ride = storymap(mapframe, { step: (p) => { const on = p < 0.15 ? 0 : p < 0.64 ? 1 : 2; beats.forEach((li, k) => li.classList.toggle("on", k === on)); } }); } catch (e) { console.warn("The Story Map could not start:", e.message); mapframe.classList.remove("live"); $$("canvas,.mapbar", mapframe).forEach((n) => n.remove()); }
+if (ride) {
+  ride.hold(held); if (still) ride.set(1);
+  onHold.push((v) => { ride.hold(v); if (v && !pinned) { ridden = true; ride.set(1); } });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !pinned && !ridden && !held) { ridden = true; ride.play(); } }, { threshold: 0.7 }).observe(mapframe);
+}
+
 // Seventeen notes fly into the card they belong on.
 if (!still) {
   const el = $("#bible"), stage = $(".stage", el), card = $("#card"), gaps = $$("i", card), rest = $("#chips .rest");
@@ -160,22 +170,9 @@ if (!still) {
   scenes.push({ el, draw, size, clear, off: "flat-notes" });
   $("img", card).addEventListener("load", () => { if (!scenes[0].flat) { size(); onScroll(); } });
 
-  // Follow one subplot along the real Story Map, then pull back to the whole plot.
-  const map = $("#map"), frame = $("#mapframe"), img = $("#mapimg"), beats = $$("#beats li"), IW = 3024, IH = 1066;
-  const mapStage = $(".stage", map), wide = [[0, 0.2, 0.7, 1], [0.52, 0.84, 0.7, 1], [0.6, 0.84, 0.7, 1], [0.88, 0.5, 0.5, 0], [1, 0.5, 0.5, 0]],
-    // on a phone the whole map is too small to read: start on the storyline's name, follow it across the gap, then come back past every storyline to their names
-    slim = [[0, 0, 0, 1], [0.2, 0, 0, 1], [0.34, 0.593, 0, 1], [0.42, 0.593, 0, 1], [0.64, 0.857, 0, 1], [0.74, 0.857, 0, 0], [0.97, 0, 0, 0], [1, 0, 0, 0]];
-  scenes.push({ el: map, off: "flat-map", size: () => { map.classList.add("measure"); const fits = mapStage.scrollHeight <= mapStage.clientHeight + 1; map.classList.remove("measure"); return fits; }, clear() { img.style.transform = frame.style.transform = ""; }, draw(p) {
-    const W = frame.clientWidth, Hh = frame.clientHeight, phone = W < 700, path = phone ? slim : wide;
-    let i = 0; while (i < path.length - 2 && p > path[i + 1][0]) i++;
-    const a = path[i], b = path[i + 1], t = smooth(clamp((p - a[0]) / (b[0] - a[0]))), [cx, cy, z] = [1, 2, 3].map((k) => lerp(a[k], b[k], t));
-    // the last step shows the whole book, edge to edge; on a phone, as many whole storylines (y 176 to 838 in the picture) as fit at a size you can read
-    const whole = phone ? clamp(Hh / 662, 0.5, 0.62) : Math.min(W / IW, Hh / IH), near = phone ? clamp(W / 650, 0.5, 0.75) : Math.max(Math.max(W / IW, Hh / IH) * 1.25, clamp((2.1 * W) / IW, 0.62, 0.85)), s = lerp(whole, near, z);
-    const x = clamp(W / 2 - cx * IW * s, W - IW * s, 0), y = IH * s < Hh ? (Hh - IH * s) * 0.6 : clamp(phone ? Hh - lerp(838, 900, z) * s : Hh / 2 - cy * IH * s, Hh - IH * s, 0);
-    img.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
-    frame.style.transform = `rotateX(${(z * 13).toFixed(2)}deg) rotateY(${(z * -4).toFixed(2)}deg)`;
-    const on = p < 0.27 ? 0 : p < 0.66 ? 1 : 2; beats.forEach((li, k) => li.classList.toggle("on", k === on));
-  } });
+  // One subplot, ridden from one event to the next, then the whole plot. Pinned, the scroll drives it; when it doesn't fit, it plays once by itself.
+  const mapStage = $(".stage", map);
+  scenes.push({ el: map, off: "flat-map", size: () => { map.classList.add("measure"); const fits = mapStage.scrollHeight <= mapStage.clientHeight + 1; map.classList.remove("measure"); if (fits) pinned = true; return fits; }, clear() { if (pinned) { pinned = false; if (!ridden) ride?.set(held ? 1 : 0); } }, draw(p) { ride?.go(p); } });
   fitScenes(); document.fonts.ready.then(fitScenes);
 }
 
