@@ -88,7 +88,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
 <div id="home">
 
   <section class="hero" id="top">
-    <div class="tale">
+    <div class="tale on-gold">
       <div class="land" role="img" aria-label="A small knight in green armor takes notes on a hillside while an enormous black dragon leans in to read them.">
         <i class="sun"></i>
         <img class="far" src="/img/story/hills-far.webp" alt="" width="2600" height="620">
@@ -140,7 +140,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     </div>
   </section>
 
-  <section class="easier day torn" id="easier">
+  <section class="easier on-cream torn" id="easier">
     <div class="wrap">
       <h2>Let’s get you back to the fun part: the&nbsp;writing.</h2>
       <p class="lede">Bramble keeps track of the details, so you can get lost in the story&nbsp;again.</p>
@@ -155,7 +155,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     </div>
   </section>
 
-  <section class="scatter torn" id="bible"><span id="moves"></span>
+  <section class="scatter on-night torn" id="bible"><span id="moves"></span>
     <div class="stage">
       <div class="scatter-text">
         <h2>Your story lives in seventeen places. And they don’t talk to each&nbsp;other.</h2>
@@ -197,7 +197,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     </div>
   </section>
 
-  <section class="rename torn" id="rename">
+  <section class="rename on-forest torn" id="rename">
     <div class="wrap series" id="series">
       <div class="intro">
         <h2>Tag a name once. Change it in every&nbsp;book.</h2>
@@ -221,7 +221,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     </div>
   </section>
 
-  <section class="map day torn" id="map">
+  <section class="map on-sage torn" id="map">
     <div class="stage">
       <img class="range" src="/img/story/hills-far.webp" alt="" width="2600" height="620" loading="lazy">
       <div class="wrap">
@@ -236,12 +236,12 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
         <div class="behind" aria-hidden="true"><i></i><img src="/img/story/drakor-stares.webp" alt="" width="674" height="1100" loading="lazy"></div>
         <div class="frame" id="mapframe"><img id="mapimg" src="/img/home/story-map.webp" alt="Bramble's Story Map: four story lanes, from the main plot to the War of the North, plotted from hook to climax." width="3024" height="1066" loading="lazy"></div>
         <div class="rise" aria-hidden="true"><i></i><img src="/img/story/knight-look.webp" alt="" width="375" height="560" loading="lazy"></div>
-        <blockquote class="aside"><p>“The story arc board showed me a subplot I forgot about!”</p><cite>Beta tester, romantasy</cite></blockquote>
+        <blockquote class="aside on-forest"><p>“The story arc board showed me a subplot I forgot about!”</p><cite>Beta tester, romantasy</cite></blockquote>
       </div>
     </div>
   </section>
 
-  <section class="lens torn" id="revise">
+  <section class="lens on-night torn" id="revise">
     <div class="wrap">
       <div class="split">
         <div class="prowl near" aria-hidden="true"><i></i><img src="/img/story/osric-hunts.webp" alt="" width="262" height="460" loading="lazy"></div>
@@ -277,13 +277,15 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     </div>
     <div class="scene" id="scene">
       <div class="amb" id="amb" aria-hidden="true"><img src="/img/story/moor-romantasy.webp" alt="" width="2110" height="1660" loading="lazy"></div>
-      <div class="picker" id="picker"><div class="rooms" id="rooms" role="radiogroup" aria-label="Desk theme"></div><p class="called" id="called" aria-hidden="true"></p></div>
-      <div class="room" id="room"><img src="/img/home/desk-romantasy.webp" alt="Bramble's Romantasy desk theme, showing a manuscript page." width="1800" height="1131" loading="lazy"></div>
+      <div class="bay">
+        <div class="room" id="room"><img src="/img/home/desk-romantasy.webp" alt="Bramble's Romantasy desk theme, showing a manuscript page." width="1800" height="1131" loading="lazy"></div>
+        <div class="picker" id="picker"><div class="rooms" id="rooms" role="radiogroup" aria-label="Desk theme"></div><p class="called" id="called" aria-hidden="true"></p></div>
+      </div>
       <img class="squire" id="squire" src="/img/story/knight-romantasy.webp" alt="" width="586" height="760" loading="lazy">
     </div>
   </section>
 
-  <section class="make day torn" id="make">
+  <section class="make on-gold torn" id="make">
     <div class="wrap">
       <div class="split">
         <h2>Then make the book. The formatting app is already in&nbsp;here.</h2>
@@ -294,40 +296,48 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
         <div class="stand" id="stand">
           <div class="book" id="book">
             <div class="b-in">
-              <div class="b-back"></div><div class="b-block"></div><div class="b-spine"><span data-title></span></div>
+              <div class="b-back"></div><div class="b-block"></div><div class="b-spine"><span data-title>Your Title Here</span></div>
               <div class="b-page r"><div class="ch">Chapter Two</div><p class="ct">The Bells</p><span class="orn" aria-hidden="true"></span><div class="flow"><p>The bells began at dawn, and Mara Voss knew before her feet touched the cold floor that someone important was dead. Duskhaven had a hundred bells and a hundred meanings for them, but only one rhythm made the harbor go quiet like this: three strikes, silence, three strikes.</p><p>She had heard it once before, eleven years ago, from the deck of her mother’s ship. She had been too young then to understand why the sailors took off their caps. She understood now.</p><p>“Get up,” she said to no one, because no one was the whole point of the room above the chandler’s shop. She got up.</p></div><span class="folio">13</span></div>
               <div class="b-front">
-                <div class="b-cover"><img src="/img/story/cover-hills.webp" loading="lazy" alt="" width="900" height="1350"><strong data-title></strong><em data-author></em></div>
-                <div class="b-page l"><span class="run" data-author></span><div class="flow"><p>the harbor steps, where the boats were already putting out without their lamps. Nobody called to her. That was new. On any other morning the fishwives would have had something to say about her boots, or her mother, or the hour.</p><p>She went down as far as the water and stood there with the charts under her coat. The tide was wrong. It was a small thing to notice, on a day like that one, and she noticed it the way you notice a missing stair.</p><p>Behind her a door opened, and someone who had been running stopped running.</p><p>“It’s true, then,” she said, and didn’t turn around.</p><p>“They’ve shut the north gate.” It was Edrik, out of breath, with ink on his cuffs. “The Regent’s men are asking for anyone who came in by water this month.”</p><p>“I came in by water.”</p><p>“Yes,” he said. “I’d noticed that.”</p><p>She counted the masts instead of answering. There had been forty at supper. She made it thirty-one, then thirty, and the thirtieth had no lamp, no flag, and nobody on deck.</p><p>“Edrik,” she said, “whose ship is that?”</p><p>He looked for a long time. Somewhere above them a shutter closed, and then another, all the way up the hill.</p></div><span class="folio">12</span></div>
+                <div class="b-cover"><img src="/img/story/cover-hills.webp" loading="lazy" alt="" width="900" height="1350"><strong data-title>Your Title Here</strong><em data-author>Your Name Here</em></div>
+                <div class="b-page l"><span class="run" data-author>Your Name Here</span><div class="flow"><p>the harbor steps, where the boats were already putting out without their lamps. Nobody called to her. That was new. On any other morning the fishwives would have had something to say about her boots, or her mother, or the hour.</p><p>She went down as far as the water and stood there with the charts under her coat. The tide was wrong. It was a small thing to notice, on a day like that one, and she noticed it the way you notice a missing stair.</p><p>Behind her a door opened, and someone who had been running stopped running.</p><p>“It’s true, then,” she said, and didn’t turn around.</p><p>“They’ve shut the north gate.” It was Edrik, out of breath, with ink on his cuffs. “The Regent’s men are asking for anyone who came in by water this month.”</p><p>“I came in by water.”</p><p>“Yes,” he said. “I’d noticed that.”</p><p>She counted the masts instead of answering. There had been forty at supper. She made it thirty-one, then thirty, and the thirtieth had no lamp, no flag, and nobody on deck.</p><p>“Edrik,” she said, “whose ship is that?”</p><p>He looked for a long time. Somewhere above them a shutter closed, and then another, all the way up the hill.</p></div><span class="folio">12</span></div>
               </div>
             </div>
           </div>
         </div>
         <form class="controls" id="controls">
-          <div class="field wide"><label for="title">Your title <small id="titlecap" role="status"></small></label><input id="title" type="text" maxlength="60" autocomplete="off" placeholder="Your Title Here"></div>
-          <div class="field wide"><label for="author">Your name <small id="authorcap" role="status"></small></label><input id="author" type="text" maxlength="40" autocomplete="off" placeholder="As it goes on the cover"></div>
-          <div class="field"><label for="trim">Trim size, in inches</label><select id="trim"><option>5 × 8</option><option>5.06 × 7.81</option><option>5.25 × 8</option><option>5.5 × 8.5</option><option selected>6 × 9</option><option>6.14 × 9.21</option><option>7 × 10</option></select></div>
-          <div class="field"><label for="face">Typeface</label><select id="face"><option>Literata</option><option selected>EB Garamond</option><option>Cormorant</option><option>Spectral</option><option>Vollkorn</option><option>Courier Prime</option><option>Atkinson Hyperlegible</option></select></div>
-          <div class="checks"><label for="drop"><input id="drop" type="checkbox" checked> Drop cap</label><label for="orn"><input id="orn" type="checkbox" checked> Ornament</label></div>
+          <div class="tabs" id="tabs"></div>
+          <div class="tray" id="tray-title" data-tab="Title">
+            <div class="field"><label for="title">Your title <small id="titlecap" role="status"></small></label><input id="title" type="text" maxlength="60" autocomplete="off" placeholder="Your Title Here"></div>
+            <div class="field"><label for="author">Your name <small id="authorcap" role="status"></small></label><input id="author" type="text" maxlength="40" autocomplete="off" placeholder="As it goes on the cover"></div>
+          </div>
+          <div class="tray" id="tray-cover" data-tab="Cover"><span class="lab" id="coverlab">Sample cover</span><div class="covers" id="covers" role="radiogroup" aria-labelledby="coverlab"></div></div>
+          <div class="inside">
+            <div class="tray up" id="tray-face" data-tab="Typeface"><div class="field"><label for="face">Typeface</label><select id="face"><option>Literata</option><option selected>EB Garamond</option><option>Cormorant</option><option>Spectral</option><option>Vollkorn</option><option>Courier Prime</option><option>Atkinson Hyperlegible</option></select></div></div>
+            <div class="tray" id="tray-trim" data-tab="Size"><div class="field"><label for="trim">Trim size, in inches</label><select id="trim"><option>5 × 8</option><option>5.06 × 7.81</option><option>5.25 × 8</option><option>5.5 × 8.5</option><option selected>6 × 9</option><option>6.14 × 9.21</option><option>7 × 10</option></select></div></div>
+            <div class="tray" id="tray-page" data-tab="Details"><div class="checks"><label for="drop"><input id="drop" type="checkbox" checked> Drop cap</label><label for="orn"><input id="orn" type="checkbox" checked> Ornament</label></div></div>
+          </div>
         </form>
-        <div class="cta turn"><button class="btn ghost" id="flip" type="button" aria-pressed="false">Open the book</button><button class="btn ghost" id="rebind" type="button">Next sample cover</button></div>
         <p class="note">A sketch of what Design &amp; Export does, with 7 of its 12 typefaces. The covers are this page showing off: you bring the cover, Bramble makes the inside.</p>
       </div>
-      <dl class="facts four">
+      <dl class="facts four on-forest">
         <div><dt><img class="ic paint" src="/img/story/ic-type.webp" alt="" width="224" height="224" loading="lazy">7 trim sizes, 12 typefaces</dt><dd>With drop caps, scene-break ornaments, and three house styles to start from, or save your own.</dd></div>
         <div><dt><img class="ic paint" src="/img/story/ic-gutter.webp" alt="" width="224" height="224" loading="lazy">The binding margin, worked out</dt><dd>From your real page count, against KDP’s rules, so nothing disappears into the spine.</dd></div>
         <div><dt><img class="ic paint" src="/img/story/ic-matter.webp" alt="" width="224" height="224" loading="lazy">17 kinds of front and back matter</dt><dd>Title page, copyright, dedication, contents, acknowledgments, and the “also by” page you keep forgetting.</dd></div>
         <div><dt><img class="ic paint" src="/img/story/ic-check.webp" alt="" width="224" height="224" loading="lazy">A Ready Check before you export</dt><dd>It tells you about the placeholder still sitting in chapter nine, then lets you export anyway if you want to.</dd></div>
       </dl>
-      <p class="limits">What it doesn’t do: box sets, or a different EPUB for each store. If you need those, you still need a dedicated formatter.</p>
+      <div class="outro on-forest">
+        <p class="limits">What it doesn’t do: box sets, or a different EPUB for each store. If you need those, you still need a dedicated formatter.</p>
+        <a class="btn" data-get href="/thank-you" data-evt="trial_cta_click" data-loc="make"><span class="here">Try Bramble free</span><span class="there">Get the trial link</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="who day torn" id="who">
+  <section class="who on-sage torn" id="who">
     <div class="wrap">
       <h2>Built for the writers other apps&nbsp;forgot.</h2>
       <div class="rows">
-        <article class="founder">
+        <article class="founder on-forest">
           <img class="art" src="/img/home/post-writing-with-adhd.webp" alt="" width="640" height="800" loading="lazy">
           <div><h3>Writers with ADHD</h3><blockquote><p>“I’m one, which is why I built this tool. Bramble keeps track, so I can focus on the creativity!”</p><cite>SJ McKay, founder</cite></blockquote></div>
           <div><p>The Previously On card tells you what you were in the middle of. Sprints and challenges get you moving. The bible remembers the rest.</p><a href="/blog/writing-with-adhd">Read SJ on writing with ADHD</a></div>
@@ -348,7 +358,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     </div>
   </section>
 
-  <section class="quotes day" id="love">
+  <section class="quotes on-cream torn" id="love">
     <div class="wrap">
       <h2>What beta testers told&nbsp;us.</h2>
       <blockquote class="lead"><p>“While I was working on my fourth book, I opened Book 1 to fact-check something and, for the first time in my life, did not lose the afternoon.”</p><cite>Epic fantasy, 4-book series</cite></blockquote>
@@ -362,7 +372,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     <img class="fan" src="/img/story/superfan.webp" alt="The knight writes at a desk while the dragon, in reading glasses, holds up a well-thumbed copy of the book." width="1500" height="1320" loading="lazy">
   </section>
 
-  <section class="own torn" id="yours">
+  <section class="own on-night torn" id="yours">
     <img class="shelter" src="/img/story/wing.webp" alt="The dragon holds a wing over the knight, who writes by candlelight in the rain." width="1500" height="1400" loading="lazy">
     <div class="wrap split">
       <h2>Your words never leave your Mac, unless you choose&nbsp;to.</h2>
@@ -373,7 +383,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     </div>
   </section>
 
-  <section class="switch day torn" id="switch">
+  <section class="switch on-forest torn" id="switch">
     <div class="wrap">
       <div class="split">
         <h2>Coming from Scrivener, Dabble, or a pile <span class="keep">of spreadsheets?</span></h2>
@@ -391,12 +401,12 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     <img class="pile" src="/img/story/pile.webp" alt="The knight, waist-deep in loose pages, holds one up. A horse is eating another." width="2560" height="1160" loading="lazy">
   </section>
 
-  <section class="pricing day torn" id="pricing">
+  <section class="pricing on-gold torn" id="pricing">
     <div class="wrap">
       <h2>Try it free for 14 days, or make it yours for&nbsp;life.</h2>
       <div class="plans">
         <img class="nap" src="/img/story/drakor-naps.webp" alt="The dragon, asleep across the top of the price list." width="1413" height="540" loading="lazy">
-        <div class="plan main">
+        <div class="plan main on-forest">
           <h3>Free trial</h3>
           <p class="price">14 days</p>
           <p>Every feature, no card, nothing to cancel. After that you can still open, read, and export everything. Editing waits until you buy.</p>
@@ -413,7 +423,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     </div>
   </section>
 
-  <section class="faq day torn" id="faq">
+  <section class="faq on-cream torn" id="faq">
     <div class="wrap split">
       <h2>Fair questions, <span class="keep">straight answers.</span></h2>
       <div>
@@ -429,7 +439,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
     </div>
   </section>
 
-  <section class="final torn" id="final">
+  <section class="final on-night torn" id="final">
     <div class="land" role="img" aria-label="At night, the dragon looks over the top of a book and the knight sits beside it, chin in hand, waiting.">
       <i class="moon"></i>
       <img class="drakor" src="/img/story/drakor-stares.webp" alt="" width="674" height="1100" loading="lazy">

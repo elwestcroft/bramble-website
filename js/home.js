@@ -335,7 +335,7 @@ async function enter(id) { // the country outside changes, and Osric changes to 
   if (!still && !held) squire.animate([{ transform: "scale(1.06,.9)" }, { transform: "translateY(-9%) scale(.97,1.04)", offset: 0.4 }, { transform: "scale(1.04,.95)", offset: 0.78 }, { transform: "none" }], { duration: 520, easing: "ease-out" });
 }
 const setDesk = radios($("#rooms"), ROOMS.map(([id, name]) => [id, `<img src="/img/story/face-${id}.webp" alt="" width="144" height="144"><span>${name}</span>`]), (id, b) => {
-  bring(picker, scene); if (id === desk) return; desk = id; $("#desks").dataset.desk = id;
+  bring(picker, room); if (id === desk) return; desk = id; $("#desks").dataset.desk = id;
   enter(id); const [, name] = ROOMS.find((r) => r[0] === id); called.textContent = name; const r = room.getBoundingClientRect(), k = b.getBoundingClientRect(), im = new Image();
   im.alt = `Bramble's ${name} desk theme, showing a manuscript page.`; im.src = `/img/home/desk-${id}.webp`;
   const cx = k.left + k.width / 2 - r.left, cy = k.top - r.top; // the circle opens from the button until it covers the corner farthest from it
@@ -359,12 +359,15 @@ if (!still) {
 /* ---------- the book ---------- */
 const TRIMS = { "5 × 8": [5, 8], "5.06 × 7.81": [5.06, 7.81], "5.25 × 8": [5.25, 8], "5.5 × 8.5": [5.5, 8.5], "6 × 9": [6, 9], "6.14 × 9.21": [6.14, 9.21], "7 × 10": [7, 10] };
 const FACE = { "Literata": 0.92, "EB Garamond": 1.06, "Cormorant": 1.12, "Spectral": 0.96, "Vollkorn": 0.96, "Courier Prime": 0.86, "Atkinson Hyperlegible": 0.92 };
-const book = $("#book"), stand = $("#stand"), bench = $("#bench"), flip = $("#flip"), F = { title: $("#title"), author: $("#author"), trim: $("#trim"), face: $("#face"), drop: $("#drop"), orn: $("#orn") };
-const last = book.cloneNode(true); last.removeAttribute("id"); last.setAttribute("aria-hidden", "true"); $(".b-page.l", last).remove(); $("#finalbook").append(last);
+const book = $("#book"), stand = $("#stand"), bench = $("#bench"), controls = $("#controls"), F = { title: $("#title"), author: $("#author"), trim: $("#trim"), face: $("#face"), drop: $("#drop"), orn: $("#orn") };
+const copy = () => { const b = book.cloneNode(true); b.removeAttribute("id"); b.setAttribute("aria-hidden", "true"); return b; };
+const last = copy(); $(".b-page.l", last).remove(); $("#finalbook").append(last);
+// On a wide screen the cover and the open pages stand side by side, so nothing you change is ever on the far side of the book. Anywhere smaller there is one book, and it turns.
+const pair = matchMedia("(min-width:1100px) and (min-height:600px)"), twin = copy(); twin.classList.add("open", "twin");
 
-// Six sample covers, each with an empty sky for the title. The first two would suit any kind of book. The button moves to the next one.
-// picture, sky, spine, then the ink the title and the author are set in
-const BINDINGS = [["hills", "#93BCA5", "#7FA892", "#1A1F1C", "#1F4030"], ["flowers", "#C77A4E", "#AD683F", "#1A1F1C", "#1A1F1C"], ["bells", "#20343A", "#16262B", "#EFE8D6", "#DDAE56"], ["bramble", "#DDAE56", "#C39345", "#5E1F27", "#1A1F1C"], ["dragon", "#A23C40", "#7E2B30", "#EFE8D6", "#EFE8D6"], ["road", "#EFE8D6", "#D5CBB2", "#1A1F1C", "#8E3337"]];
+// Six sample covers, each with an empty sky for the title. The first two would suit any kind of book.
+// picture, sky, spine, the ink the title and the author are set in, then its name
+const BINDINGS = [["hills", "#93BCA5", "#7FA892", "#1A1F1C", "#1F4030", "Hills"], ["flowers", "#C77A4E", "#AD683F", "#1A1F1C", "#1A1F1C", "Flowers"], ["bells", "#20343A", "#16262B", "#EFE8D6", "#DDAE56", "Bells"], ["bramble", "#DDAE56", "#C39345", "#5E1F27", "#1A1F1C", "Bramble"], ["dragon", "#A23C40", "#7E2B30", "#EFE8D6", "#EFE8D6", "Dragon"], ["road", "#EFE8D6", "#D5CBB2", "#1A1F1C", "#8E3337", "Road"]];
 let binding = 0, open = false, touched = false;
 function dress(b, k, trim) {
   const [w, h] = trim, title = typo(F.title.value.trim()) || "Your Title Here", author = typo(F.author.value.trim()) || "Your Name Here";
@@ -382,35 +385,72 @@ function dress(b, k, trim) {
   s.setProperty("--ts", (size * 1.1).toFixed(3)); [["--sky", sky], ["--spine", spine], ["--title", ink], ["--by", by]].forEach(([p, v]) => s.setProperty(p, v)); if (im.getAttribute("src") !== src) im.src = src;
 }
 function typeset() {
-  const trim = TRIMS[F.trim.value] || [6, 9], W = stand.clientWidth;
-  // The tallest trim is 10 inches. Size the book to share the screen with whatever sits above or below it.
-  const rows = getComputedStyle(bench).gridTemplateColumns.split(" ").length < 2, taken = $(".turn").offsetHeight + (rows ? $("#controls").offsetHeight + 48 : 24);
-  const solo = W < 560, shut = clamp((innerHeight - 112 - taken) / 10, 19, Math.max(19, Math.min(W / (solo ? 9.4 : 14.3), 62)));
-  stand.classList.toggle("solo", solo); book.style.setProperty("--sh", `${(trim[1] * shut).toFixed(1)}px`);
-  dress(book, solo && open ? W / Math.max(trim[0], 6.14) : shut, trim); // on a phone, opening the book brings one page close enough to read
+  const trim = TRIMS[F.trim.value] || [6, 9], W = stand.clientWidth, H = stand.clientHeight, wide = pair.matches, solo = !wide && W < 560;
+  if (wide !== twin.isConnected) { if (wide) stand.append(twin); else twin.remove(); }
+  if (wide && open) { open = false; book.classList.remove("open"); }
+  stand.classList.toggle("solo", solo);
+  // The style sheet decides how tall the stand is. The tallest trim is 10 inches, and a standing book leans a little toward you, so 10.6 leaves it room. Every size keeps its true scale beside the others.
+  const shut = clamp(wide ? H / 10.6 : Math.min(H / 10.6, W / (solo ? 7.6 : 14.6)), 14, 62);
+  dress(book, solo && open ? Math.min(W / Math.max(trim[0] + 0.35, 6.5), H / Math.max(trim[1], 9.21) / 1.03) : shut, trim); // on a phone, opening the book brings one page close enough to read
+  if (wide) dress(twin, shut, trim);
   dress(last, Math.min($("#finalbook").clientWidth / 8.6, 56), trim);
   const t = typo(F.title.value.trim()); $("#finalt").textContent = t || "Your story";
 }
-const turn = (v) => { open = v; if (stand.classList.contains("solo")) typeset(); book.classList.toggle("open", v); flip.textContent = v ? "Close the book" : "Open the book"; flip.setAttribute("aria-pressed", v); };
-flip.addEventListener("click", () => { touched = true; turn(!open); keep(); bring(flip, stand); });
-$("#rebind").addEventListener("click", () => { touched = true; binding = (binding + 1) % BINDINGS.length; typeset(); if (open) turn(false); keep(); bring(flip, stand); });
-new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); BINDINGS.forEach(([a]) => { new Image().src = `/img/story/cover-${a}.webp`; }); } }, { rootMargin: "800px" }).observe(stand);
-$("#controls").addEventListener("submit", (e) => e.preventDefault());
+const turn = (v) => { if (pair.matches || v === open) return; open = v; if (stand.classList.contains("solo")) typeset(); book.classList.toggle("open", v); };
+
+// The bar shows one tray of controls at a time. The first two change the outside of the book, the rest the inside, and the book turns to match.
+const trays = $$(".tray", controls), tabs = $("#tabs"), INSIDE = 2; let tray = trays.findIndex((t) => t.classList.contains("up"));
+tabs.innerHTML = trays.map((t, i) => `<button type="button" class="pick" id="tab-${i}" role="tab" aria-controls="${t.id}">${t.dataset.tab}</button>`).join("");
+function pull(i, quiet) {
+  tray = i; trays.forEach((t, n) => t.classList.toggle("up", n === i));
+  $$("button", tabs).forEach((b, n) => { b.setAttribute("aria-selected", n === i); b.tabIndex = n === i ? 0 : -1; });
+  if (!quiet) { touched = true; turn(i >= INSIDE); keep(); }
+}
+$$("button", tabs).forEach((b, i, all) => {
+  b.addEventListener("click", () => pull(i));
+  b.addEventListener("keydown", (e) => { const n = { ArrowRight: (i + 1) % all.length, ArrowLeft: (i + all.length - 1) % all.length, Home: 0, End: all.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); all[n].focus(); pull(n); } });
+});
+stand.addEventListener("click", () => { if (!pair.matches) pull(open ? 0 : INSIDE); });
+const roles = () => trays.forEach((t, i) => { if (pair.matches) { t.removeAttribute("role"); t.removeAttribute("aria-labelledby"); } else { t.setAttribute("role", "tabpanel"); t.setAttribute("aria-labelledby", `tab-${i}`); } });
+tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "What to change"); pull(tray, true); roles(); pair.addEventListener("change", () => { roles(); typeset(); });
+radios($("#covers"), BINDINGS.map(([art, , , , , name]) => [`cover-${art}`, `<img src="/img/story/cover-${art}.webp" alt="" width="900" height="1350" loading="lazy"><span>${name}</span>`]), (id) => { touched = true; binding = BINDINGS.findIndex(([art]) => `cover-${art}` === id); typeset(); turn(false); keep(); });
+// In the bar, a menu becomes a row of buttons: a choice is one tap, and nothing drops down over the book. The menu still holds the value.
+for (const sel of [F.face, F.trim]) {
+  const row = document.createElement("div"), names = [...sel.options].map((o) => o.value);
+  row.className = "strip"; row.setAttribute("role", "radiogroup"); row.setAttribute("aria-label", sel.labels[0].textContent); sel.after(row);
+  const set = radios(row, names.map((n, i) => [`${sel.id}-${i}`, n]), (id, b, tap) => { const v = names[id.split("-")[1]]; if (sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change")); } else if (tap) { turn(true); keep(); } });
+  set(`${sel.id}-${sel.selectedIndex}`); sel.addEventListener("change", () => set(`${sel.id}-${sel.selectedIndex}`));
+}
+new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); BINDINGS.forEach(([a]) => { new Image().src = `/img/story/cover-${a}.webp`; }); $$("#tray-face .pick").forEach((b) => (b.style.cssText = `font-family:"${b.textContent}",var(--body);font-size:calc(var(--fs-s)*${FACE[b.textContent]})`)); } }, { rootMargin: "800px" }).observe(stand);
+controls.addEventListener("submit", (e) => e.preventDefault());
 for (const [k, el] of Object.entries(F)) {
   el.addEventListener(el.type === "text" ? "input" : "change", () => { touched = true; if (el.maxLength > 0) $(`#${k}cap`).textContent = el.value.length >= el.maxLength ? `${el.maxLength} letters max` : k !== "title" ? "" : /^(untitled|tbd|tba|tk|title|working title|my (first )?(book|novel)|book)( \d+)?$/i.test(el.value.trim()) ? "Strong start" : /^final$|\bfinal[\s_-]*(v?\d|draft|final)|_final/i.test(el.value.trim()) ? "It never is" : ""; typeset(); });
-  el.addEventListener("focus", () => { if (k === "title" || k === "author") { touched = true; turn(false); setTimeout(() => bring(el, stand), 350); } }); // after a phone's keyboard has come up
-  if (k !== "title" && k !== "author") el.addEventListener("change", () => { turn(true); keep(); bring(el, stand); });
+  if (el.type === "text") { // on a phone the keyboard takes half the screen: the book shrinks to fit what is left, so the title is seen as it is typed
+    el.addEventListener("focus", () => { touched = true; turn(false); setTimeout(fit, 350); });
+    el.addEventListener("input", keep);
+    el.addEventListener("blur", () => setTimeout(fit, 60));
+  } else el.addEventListener("change", () => { turn(true); keep(); });
 }
-// Change a setting while part of the bench is off screen, and the page moves just enough to show the result.
+const vv = window.visualViewport;
+const BAR = 44; // Safari floats its address over the bottom of the page while you type
+function fit() {
+  const typing = document.activeElement === F.title || document.activeElement === F.author, left = vv && typing && !pair.matches && vv.height < innerHeight - 120 ? `${Math.round(vv.height - BAR)}px` : "";
+  root.classList.toggle("typing", !!left);
+  if (left !== bench.style.getPropertyValue("--seen")) { bench.style.setProperty("--seen", left); typeset(); }
+  if (typing) keep();
+}
+vv?.addEventListener("resize", fit);
+// The book and its bar fit one screen together. If part of either is out of sight when something changes, the page moves just enough to show both.
 function keep() {
-  const top = bench.getBoundingClientRect().top, end = Math.max($(".turn").getBoundingClientRect().bottom, $("#controls").getBoundingClientRect().bottom);
-  const by = top < 72 ? top - 76 : end > innerHeight ? Math.min(end - innerHeight + 12, top - 76) : 0;
-  if (by) scrollBy({ top: by, behavior: still ? "auto" : "smooth" });
+  const typing = root.classList.contains("typing"), off = vv?.offsetTop ?? 0, high = off + (typing ? 0 : nav.offsetHeight), low = off + (vv?.height ?? innerHeight) - (typing ? BAR : 0);
+  const top = stand.getBoundingClientRect().top - high - 8, end = Math.max(stand.getBoundingClientRect().bottom - 8, ...trays.map((t) => t.getBoundingClientRect().bottom)) + (typing ? 4 : 16) - low;
+  const by = top < 0 ? top : end > 0 ? Math.min(end, top) : 0;
+  if (Math.abs(by) > 4) scrollBy({ top: by, behavior: still ? "auto" : "smooth" });
 }
 typeset(); document.fonts.ready.then(typeset);
 let rs; addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(typeset, 120); });
-new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); setTimeout(() => { if (!touched && (still || !held)) turn(true); }, still ? 0 : 3200); } }, { threshold: 0.6 }).observe(book);
-if (!still) stand.addEventListener("pointermove", (e) => { if (e.pointerType === "touch" || held) return; const r = stand.getBoundingClientRect(); book.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width - 0.5) * (open ? 7 : -22)).toFixed(1)}deg`); });
+new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { ob.disconnect(); setTimeout(() => { if (!touched && (still || !held)) turn(true); }, still ? 0 : 1400); } }, { threshold: 0.6 }).observe(book);
+if (!still) stand.addEventListener("pointermove", (e) => { if (e.pointerType === "touch" || held) return; const r = stand.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5; book.style.setProperty("--ry", `${(x * (open ? 7 : -22)).toFixed(1)}deg`); twin.style.setProperty("--ry", `${(x * 7).toFixed(1)}deg`); });
 
 addEventListener("hashchange", () => menu(false)); $("#links").addEventListener("click", () => menu(false));
 onScroll();
