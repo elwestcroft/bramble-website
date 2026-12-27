@@ -322,7 +322,7 @@ if (!still) { ms.addEventListener("pointermove", point); ms.addEventListener("po
 
 /* ---------- desks ---------- */
 const ROOMS = [["romantasy", "Romantasy"], ["dark", "Dark"], ["scifi", "Sci-fi"], ["gothic", "Gothic"], ["gan", "Great American Novel"], ["classic", "Classic"]];
-const room = $("#room"), amb = $("#amb"), squire = $("#squire"), picker = $("#picker"), scene = $("#scene"), called = $("#called"); let desk = "romantasy"; called.textContent = ROOMS[0][1];
+const room = $("#room"), amb = $("#amb"), squire = $("#squire"), rooms = $("#rooms"), scene = $("#scene"); let desk = "romantasy";
 const load = async (src) => { const im = new Image(); im.alt = ""; im.src = src; await im.decode().catch(() => {}); return im; };
 async function enter(id) { // the country outside changes, and Osric changes to match
   const [land, him] = await Promise.all([load(`/img/story/moor-${id}.webp`), load(`/img/story/knight-${id}.webp`)]);
@@ -331,9 +331,9 @@ async function enter(id) { // the country outside changes, and Osric changes to 
   squire.src = him.src; squire.width = him.naturalWidth;
   if (!still && !held) squire.animate([{ transform: "scale(1.06,.9)" }, { transform: "translateY(-9%) scale(.97,1.04)", offset: 0.4 }, { transform: "scale(1.04,.95)", offset: 0.78 }, { transform: "none" }], { duration: 520, easing: "ease-out" });
 }
-const setDesk = radios($("#rooms"), ROOMS.map(([id, name]) => [id, `<img src="/img/story/face-${id}.webp" alt="" width="144" height="144"><span>${name}</span>`]), (id, b) => {
-  bring(picker, room); if (id === desk) return; desk = id; $("#desks").dataset.desk = id;
-  enter(id); const [, name] = ROOMS.find((r) => r[0] === id); called.textContent = name; const r = room.getBoundingClientRect(), k = b.getBoundingClientRect(), im = new Image();
+const setDesk = radios(rooms, ROOMS, (id, b) => {
+  bring(rooms, room); if (id === desk) return; desk = id; $("#desks").dataset.desk = id;
+  enter(id); const [, name] = ROOMS.find((r) => r[0] === id); const r = room.getBoundingClientRect(), k = b.getBoundingClientRect(), im = new Image();
   im.alt = `Bramble's ${name} desk theme, showing a manuscript page.`; im.src = `/img/home/desk-${id}.webp`;
   const cx = k.left + k.width / 2 - r.left, cy = k.top - r.top; // the circle opens from the button until it covers the corner farthest from it
   for (const [v, px] of [["--cx", cx], ["--cy", cy], ["--reach", Math.hypot(Math.max(Math.abs(cx), Math.abs(r.width - cx)), Math.max(Math.abs(cy), Math.abs(r.height - cy))) + 8]]) im.style.setProperty(v, `${px}px`);

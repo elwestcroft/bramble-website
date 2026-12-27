@@ -268,29 +268,15 @@ html:not(.js) .lamp{display:none}html:not(.js) .ms{cursor:auto}html:not(.js) .tx
 
 /* ---------- desks ---------- */
 .desks{padding:var(--section) 0 0}
-/* The window and its switcher are one piece: the switcher is the base the window stands on, so a theme and what it changes are never a screen apart.
-   It comes after the window on purpose: by the time a reader reaches it, the whole window has already scrolled into view.
-   The window takes all the room there is. The country shows beside it on a wide screen, and above it on an upright one. */
-.scene{--view:calc(100svh - 72px);--bar:60px;--air:clamp(24px,5svh,56px);--shape:1.5915;position:relative;display:grid;align-content:center;min-height:min(56vw,1000px,var(--view));margin-top:40px;padding:var(--air) max(24px,calc((100% - 1240px)/2))}
-.bay{position:relative;z-index:var(--z-text);container-type:inline-size;width:min(900px,70%,(var(--view) - var(--bar) - 2*var(--air))*var(--shape));border-radius:12px;box-shadow:0 0 0 1px rgba(243,242,236,.12),0 24px 60px rgba(var(--shadow),.5)}
-.room{position:relative;width:100%;aspect-ratio:var(--shape);border-radius:12px 12px 0 0;overflow:hidden}.bay:has(.rooms:empty) .room{border-radius:12px}
+/* The names come first, then what they change: the app window on the left and that theme's country beside it. --bar is the height of the names.
+   Names, window and country always fit one screen under the menu bar, so nobody picks a theme and misses the change. */
+.rooms{display:flex;flex-wrap:wrap;gap:4px;margin:32px 0 0 -16px}.rooms:empty{display:none}
+.scene{--bar:44px;--view:calc(100svh - 80px - var(--bar));--air:clamp(16px,5svh,44px);--shape:1.5915;position:relative;display:grid;align-content:center;min-height:min(48vw,800px,var(--view));padding:var(--air) max(24px,calc((100% - 1240px)/2))}
+.bay{position:relative;z-index:var(--z-text);width:min(900px,70%,(var(--view) - 2*var(--air))*var(--shape))}
+.room{position:relative;width:100%;aspect-ratio:var(--shape);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(243,242,236,.12),0 24px 60px rgba(var(--shadow),.5)}
 .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
 .room img.in{animation:wipe 1.1s cubic-bezier(.4,.05,.2,1) backwards}
 @keyframes wipe{from{clip-path:circle(0 at var(--cx) var(--cy))}to{clip-path:circle(var(--reach,150%) at var(--cx) var(--cy))}}
-.picker{--ink:var(--pale);--soft:var(--pale-soft);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar);padding:4px 24px 4px 8px;border-radius:0 0 12px 12px;background:var(--glass)}.picker:has(.rooms:empty){display:none}
-.rooms{display:flex;gap:4px}.rooms .pick{justify-content:center;width:52px;height:52px;padding:0;border-radius:50%;background:none}
-.rooms img{flex:none;width:44px;height:44px;border-radius:50%;transition:transform .3s var(--ease),box-shadow .3s}.rooms .pick[aria-checked=true] img{transform:scale(1.06);box-shadow:0 0 0 3px var(--glass),0 0 0 5px var(--cream)}
-.rooms span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.called{margin:0;font:500 var(--fs-xl)/1.2 var(--display);color:var(--ink);white-space:nowrap}
-/* wide enough for every name to sit beside its face */
-@container (min-width:816px){
-  .picker{padding:4px}.called{display:none}.rooms{flex:1;gap:4px}.rooms .pick{flex:1 1 auto;gap:8px;width:auto;padding:0 8px 0 4px;border-radius:8px}.rooms .pick[aria-checked=true]{background:var(--forest)}
-  .rooms img{width:36px;height:36px}.rooms .pick[aria-checked=true] img{transform:none;box-shadow:none}.rooms span{position:static;width:auto;height:auto;clip-path:none}
-}
-/* a phone: the name, then all six faces across */
-@container (max-width:479px){
-  .picker{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px 4px}.called{order:-1;font-size:var(--fs-l)}.rooms{align-self:stretch;justify-content:space-around;gap:0}.rooms .pick{flex:0 1 52px}
-}
 .squire{position:absolute;z-index:var(--z-front);right:max(3vw,calc((100% - 1240px)/2 - 20px));bottom:6%;height:min(46%,430px);width:auto;transform-origin:50% 100%}
 .scene .amb .in{animation:fadein 1.1s both}@keyframes fadein{from{opacity:0}}
 
@@ -576,28 +562,31 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}footer
 .desks .split{display:block;max-width:min(560px,46vw)}.desks .split>p{margin-top:20px;max-width:34ch}
 /* the painting is 78.67vw tall and starts above the desk, behind the heading, so its sky never cuts into the castle's sun */
 .scene .amb{-webkit-mask:linear-gradient(transparent,#000 min(90px,6vw));mask:linear-gradient(transparent,#000 min(90px,6vw))}
-@media (min-height:561px) and (min-aspect-ratio:1101/1000){
-  .scene .amb{top:calc((78.67vw - min(56vw,1000px,var(--view)))*-.66)}.scene .amb img{object-position:100% 0}
+.scene .amb{top:calc((78.67vw - min(48vw,800px,var(--view)))*-.5)}.scene .amb img{object-position:100% 0}
+.rooms .pick[aria-checked=true]{background:var(--act);color:var(--on-act)}
+/* the sun stays clear of the names, and the knight clear of the castle */
+@media (max-width:1099px){.scene .amb{top:calc(78.67vw*-.09)}.squire{bottom:4%;height:39%}}
+/* a tablet or a half-width window: still side by side, but the window shows its left three quarters, cut just past the word count, so the words stay big enough to read */
+@media (max-width:899px){
+  .rooms{margin-left:-12px}.rooms .pick{padding:0 12px}
+  .scene{--shape:1.24;min-height:min(60vw,var(--view))}.bay{width:min(66%,(var(--view) - 2*var(--air))*var(--shape))}
 }
-/* upright: the castle stands on the hill right above the window, and the knight stands guard on the window's own top edge. --h is the painting's height;
-   its hilltop (49% down) meets the window at --t, its lower edge ends behind the window, and the same flat ground carries on under the switcher */
-@media (max-aspect-ratio:1100/1000){
-  .scene{--h:max(78.67vw,450px);--t:calc(var(--h)*.4);display:block;min-height:0;margin-top:20px;padding:var(--t) clamp(16px,3.2vw,40px) clamp(48px,8vw,80px)}
-  .bay{width:clamp(280px,(var(--view) - var(--bar) - 144px)*var(--shape),100%);margin:0 auto}
+@media (max-width:659px){.rooms{gap:0;margin-left:-8px}.rooms .pick{padding:0 8px}}
+/* a phone: side by side would shrink the app too far to read, so the castle stands on the hill right above the window, and the knight on the window's own top edge.
+   --h is the painting's height; its hilltop (49% down) meets the window at --t, and the same flat ground carries on under it */
+@media (max-width:599px){
+  .rooms{gap:4px;margin:24px 0 0 -12px}.rooms .pick{padding:0 12px}
+  .scene{--shape:1.17;--bar:92px;--h:max(78.67vw,clamp(300px,(var(--view) - 100vw/var(--shape))*2.5,450px));--t:calc(var(--h)*.4);display:block;min-height:0;padding:var(--t) 16px 56px}
+  .bay{width:clamp(280px,(var(--view) - var(--t))*var(--shape),100%);margin:0 auto}
   .scene .amb{top:calc(var(--h)*-.09)}.scene .amb img{inset:0 0 auto auto;width:calc(var(--h)*1.2711);max-width:none;height:var(--h)}
   .amb::after{content:"";position:absolute;inset:calc(var(--h) - 64px) 0 0;background-color:var(--earth);-webkit-mask:linear-gradient(transparent,#000 56px);mask:linear-gradient(transparent,#000 56px);transition:background-color 1s}
-  .squire{right:auto;left:clamp(20px,6vw,72px);bottom:calc(100% - var(--t) - 2px);height:calc(var(--h)*.28)}
+  .squire{right:auto;left:20px;bottom:calc(100% - var(--t) - 2px);height:calc(var(--h)*.28)}
 }
-/* a phone shows the left three quarters of the window, cut just past the words, so the words are big enough to see */
-@media (max-aspect-ratio:1100/1000) and (max-width:599px){.scene{--shape:1.17;--bar:96px}}
-/* a phone on its side: faces down the left, window, then the country */
-@media (max-height:560px) and (min-aspect-ratio:1101/1000){
-  .scene{--view:max(290px,100svh - 72px);height:calc(var(--view) + 40px);min-height:0;margin-top:24px;padding:0 24px 40px}
-  .bay{position:static;container-type:normal;display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:12px;width:auto;box-shadow:none}
-  .room{grid-area:1/2;position:relative;z-index:var(--z-text);width:min(56vw,(var(--view) - 24px)*var(--shape));border-radius:12px;box-shadow:0 12px 32px rgba(var(--shadow),.5)}
-  .picker{grid-area:1/1;min-height:0;padding:4px;border-radius:30px}.rooms{flex-direction:column;gap:4px}.rooms .pick{width:44px;height:44px;min-height:0}.rooms img{width:36px;height:36px}.picker,.called{z-index:var(--z-front)}.picker{position:relative}
-  .called{display:none}
-  .scene .amb{top:calc((78.67vw - var(--view) - 40px)*-.42)}.scene .amb img{object-position:100% 0}
+@media (max-width:359px){.rooms{gap:0;margin-left:-8px}.rooms .pick{padding:0 8px;font-size:15px}}
+/* a phone on its side */
+@media (max-height:560px) and (min-width:600px){
+  .rooms{margin-top:20px}.scene{--shape:1.5915;--view:max(230px,100svh - 80px - var(--bar));--air:8px;min-height:0;padding-bottom:40px}.bay{width:min(64%,(var(--view) - 16px)*var(--shape))}
+  .scene .amb{top:calc(78.67vw*-.09)}
 }
 
 /* ---------- the book: the next day ---------- */
