@@ -13,6 +13,7 @@
 // Output (committed to the repo, served as-is by Vercel):
 //   blog/index.html, blog/<slug>.html,
 //   <page>.html for each pages/<page>.md (feature pages + About),
+//   free-resources.html from blocks/free-resources.mjs,
 //   sitemap.xml, robots.txt
 //
 // Only articles that have a `body` are emitted; stubs are skipped until written.
@@ -150,13 +151,13 @@ ${ANALYTICS}
 <meta property="og:description" content="${escAttr(parts.desc)}">
 <meta property="og:url" content="${parts.url}">
 <meta property="og:site_name" content="Bramble">
-<meta property="og:image" content="${SITE}/img/og.jpg">
+<meta property="og:image" content="${SITE}/img/share-knight-dragon.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escAttr(parts.title)}">
 <meta name="twitter:description" content="${escAttr(parts.desc)}">
-<meta name="twitter:image" content="${SITE}/img/og.jpg">
+<meta name="twitter:image" content="${SITE}/img/share-knight-dragon.jpg">
 ${ICON}
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentsans-latin.woff2" crossorigin>
@@ -257,7 +258,7 @@ for (const a of withBody) {
         articleSection: a.tag,
         ...(a.date ? { datePublished: a.date, dateModified: a.updated || a.date } : {}),
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        image: `${SITE}/img/og.jpg`,
+        image: `${SITE}/img/share-knight-dragon.jpg`,
         author: a.byline ? personLd(a.byline) : { '@type': 'Organization', name: 'Bramble', url: `${SITE}/` },
         publisher: PUBLISHER,
       },
@@ -356,8 +357,29 @@ for (const p of PAGES) {
 ` + FOOT);
 }
 
+// ---- Free Resources: the page Instagram's link in bio opens. Its tiles and words are in blocks/free-resources.mjs ----
+const FREE = await import('./blocks/free-resources.mjs');
+{
+  const url = `${SITE}/${FREE.page.slug}`, all = FREE.GROUPS.flatMap((g) => g.items), abs = (u) => SITE + u;
+  for (const r of all) for (const f of [r.href, r.img?.[0], r.more?.[1]]) if (f && !existsSync(join(ROOT, /\.\w+$/.test(f) ? f : f + '.html'))) throw new Error('blocks/free-resources.mjs: ' + f + " doesn't exist");
+  const posts = FREE.READ.map((s) => withBody.find((a) => a.slug === s) ?? (() => { throw new Error('blocks/free-resources.mjs: no post called ' + s); })()).map((a) => ({ slug: a.slug, title: escHtml(a.title) }));
+  writeFileSync(join(ROOT, FREE.page.slug + '.html'), head({
+    title: FREE.page.title, desc: FREE.page.desc, url, ogType: 'website', css: TOP_CSS + FREE.css,
+    jsonld: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', url, name: FREE.page.h1, description: FREE.page.desc, dateModified: FREE.page.updated, isAccessibleForFree: true, publisher: PUBLISHER,
+        mainEntity: { '@type': 'ItemList', numberOfItems: all.length, itemListElement: all.map((r, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: r.name, description: r.text, url: abs(r.href), image: abs(r.art ? `/img/blog/${r.art}-s.webp` : r.img[0]), isAccessibleForFree: true } })) } },
+      crumbLd([{ name: 'Home', url: `${SITE}/` }, { name: FREE.page.crumb, url }]),
+    ],
+  }) + `
+<main id="main">
+  ${topHtml(FREE.page.slug, topCrumbs().replace('>Blog<', '>' + FREE.page.crumb + '<') + FREE.words, 'top-free')}
+  ${FREE.main({ art: ART, posts })}
+</main>
+` + FOOT);
+}
+
 // ---- every link between our own pages has to land somewhere ----
-const KNOWN = new Set(['/', '/blog', '/privacy', ...PAGES.map((p) => '/' + p.slug), ...withBody.map((a) => '/blog/' + a.slug)]);
+const KNOWN = new Set(['/', '/blog', '/privacy', '/' + FREE.page.slug, ...PAGES.map((p) => '/' + p.slug), ...withBody.map((a) => '/blog/' + a.slug)]);
 for (const x of [...withBody, ...PAGES]) for (const m of x.body.matchAll(/[^!]\[[^\]]+\]\((\/[^\s)#]*)/g)) if (!KNOWN.has(m[1]) && !(/\.\w+$/.test(m[1]) && existsSync(join(ROOT, m[1])))) throw new Error(`${x.slug}: links to ${m[1]}, which doesn't exist`);
 
 // ---- privacy policy (generated, so edit it here and not in privacy.html) ----
@@ -442,6 +464,7 @@ const newest = withBody.map((a) => a.updated || a.date).filter(Boolean).sort().p
 const entries = [
   { loc: `${SITE}/`, lastmod: newest },
   { loc: `${SITE}/blog`, lastmod: newest },
+  { loc: `${SITE}/${FREE.page.slug}`, lastmod: FREE.page.updated },
   { loc: `${SITE}/privacy`, lastmod: newest },
   ...PAGES.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: p.updated })),
   ...withBody.map((a) => ({ loc: `${SITE}/blog/${a.slug}`, lastmod: a.updated || a.date })),

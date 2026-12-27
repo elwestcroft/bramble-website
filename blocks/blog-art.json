@@ -47,6 +47,14 @@
   "sh": 900,
   "alt": "The knight swings from the handle of a big wooden book press. Loose pages are piled on one side and a finished red book stands on the other."
  },
+ "free-resources": {
+  "sky": "#94b59e",
+  "light": true,
+  "mid": false,
+  "cw": 1130,
+  "sh": 900,
+  "alt": "The dragon, in a red postman’s cap, flies in with a bundle of pages tied in ribbon. On the grass below, the knight waves a handkerchief."
+ },
  "how-to-plan-a-book-series": {
   "sky": "#d7a955",
   "light": true,

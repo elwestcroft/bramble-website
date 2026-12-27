@@ -1,5 +1,5 @@
 /* the painted top of every post */
-.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:var(--sky);color:var(--on)}
+.top{--on:#1A1F1C;--soft:#333A33;position:relative;isolation:isolate;overflow:clip;background:linear-gradient(var(--bg),var(--bg)) 0 100%/100% 4px no-repeat var(--sky);color:var(--on)}
 .top.on-mid{--soft:var(--on)}
 .top.on-dark{--on:#F3ECDB;--soft:#D3DACB}
 .top::after{content:"";position:absolute;inset:auto 0 -1px;height:36px;background:var(--bg);-webkit-mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat;mask:url(/img/story/edge-a.svg) 50%/100% 100% no-repeat}

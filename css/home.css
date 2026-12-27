@@ -86,6 +86,8 @@ input::placeholder{color:var(--hint)}input:placeholder-shown,select{text-overflo
 .nav nav{display:flex;align-items:center;gap:12px}
 .nav nav a:not(.btn),.nav .motion{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none}.nav nav a:not(.btn){color:var(--ink)}.nav nav a:not(.btn):hover{color:var(--link)}
 .nav nav .btn{margin-left:12px}.nav .motion span{min-width:6.4em;text-align:left}
+/* narrow, but not yet folded into its menu: the pause button shows only its picture */
+@media (min-width:51.26em) and (max-width:60em){.nav nav{gap:2px}.nav .motion span{position:absolute;width:1px;min-width:0;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .trial{display:none}
 .motion{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--soft);font:400 var(--fs-s)/1.2 var(--body);cursor:pointer}.motion:hover{color:var(--ink)}.motion svg{flex:none;fill:currentColor}
 .motion .go,.held .motion .pz{display:none}.held .motion .go{display:inline}
