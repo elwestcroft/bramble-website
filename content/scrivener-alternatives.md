@@ -5,14 +5,14 @@ excerpt: The best Scrivener alternative depends on what bugged you: the learning
 cta:
 order: 15
 date: 2026-07-13
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Scrivener Alternatives: Pick by Why You're Leaving
 
 > **Short answer:** If Scrivener was too complicated, try Dabble. If syncing worried you, try Dabble or NovelPad. If you wanted it to track characters and a series, try Bramble on a Mac or NovelPad on Windows. If you only used it to format books, try Atticus. For free, try Reedsy Studio or Manuskript.
 
-Scrivener is good software, and it isn't for everyone. Since people leave it for different reasons, a ranked list wouldn't be much help. Find your complaint below. One of the apps here, Bramble, is mine.
+Scrivener is good software, but people leave it for all sorts of reasons. I've sorted this by complaint, so find yours below. (One of the apps here, Bramble, is mine.)
 
 ## "It was too much to learn"
 
@@ -72,7 +72,7 @@ Prices are from each company's site in December 2026.
 
 ## How do you move your project?
 
-Compile your manuscript to a Word document, then import it into the new app. Notes, research, and metadata usually need to be copied by hand. Keep the old project somewhere safe until the new book is finished. If you're coming to Bramble, here's [the whole move, step by step](/blog/move-from-scrivener-to-bramble).
+Compile your manuscript to a Word document, then import it into the new app. You'll usually have to copy your notes, research, and metadata by hand. (Put on a podcast.) Keep the old project somewhere safe until the new book is finished. If you're coming to Bramble, here's [the whole move, step by step](/blog/move-from-scrivener-to-bramble).
 
 ## FAQ
 
@@ -88,4 +88,4 @@ Bramble for a series or a big cast, and Ulysses for a simple writing space.
 **Should I just stay with Scrivener?**
 If you use the research tools or rely on Compile, probably. There's a full side-by-side in [Scrivener vs Bramble](/blog/scrivener-vs-bramble).
 
-If story tracking was your complaint and you're on a Mac, [import your book into Bramble](/) and look at what it finds. The trial is 14 days, with no credit card and no manual to read first.
+If story tracking was your complaint and you're on a Mac, [import your book into Bramble](/) and see what it finds. The trial is 14 days, with no credit card.

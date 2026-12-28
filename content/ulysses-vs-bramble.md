@@ -5,14 +5,14 @@ excerpt: Ulysses is a beautiful writing app for Mac, iPad, and iPhone. Bramble i
 cta:
 order: 12
 date: 2026-07-11
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Ulysses vs Bramble for Writing a Novel
 
-> **Short answer:** Ulysses is a calm, polished writing app for Mac, iPad, and iPhone, and it suits people who write many kinds of things. Bramble is a Mac app made for novels, with character records, storyline tracking, and a shared series bible. If you write on an iPad, choose Ulysses. If your story is hard to keep straight, choose Bramble.
+> **Short answer:** Ulysses is a calm, polished writing app for Mac, iPad, and iPhone, and it suits people who write many kinds of things. Bramble is a Mac app made for series and novel writers, with character records, storyline tracking, and a shared series bible. If you write on an iPad, choose Ulysses. If your story is hard to keep straight, choose Bramble.
 
-These two don't compete much. Plenty of novels have been written in Ulysses, and it was never meant to track your plot. I make Bramble, and I'd still point a lot of writers to Ulysses.
+These two don't compete much. Plenty of people have written novels in Ulysses, but it was never meant to track your plot. I make Bramble, and I'd still point some writers to Ulysses.
 
 ## Who is Ulysses for?
 
@@ -20,13 +20,13 @@ Somebody who writes essays, blog posts, and the odd novel, and wants them all in
 
 You write in plain text with light markup, and the formatting happens at export. It has a grammar and style check that covers more than 20 languages, writing goals with deadlines, and direct publishing to WordPress, Ghost, Medium, and Micro.blog. It exports to PDF, Word, and ebook.
 
-For a novel, you'd make a group for the book and a sheet for each scene. Notes about characters are more sheets. That's a perfectly good system for a book with a small cast.
+For a novel, you'd make a group for the book and a sheet for each scene. Your character notes go on more sheets. If your book has a small cast, that's a perfectly good system.
 
 ## Who is Bramble for?
 
 Somebody whose book has outgrown that. Characters, places, items, and world rules each have records beside the page. Records link to the scenes they appear in, and every book in a series shares them. There are storyline tracks for planning, sprints for getting words down, and a design studio that makes ebook and print files.
 
-There's more on the screen because of it. Focus Mode hides the panels when you only want the page, but if a very plain window is what helps you write, Ulysses has the edge.
+All of that puts more on your screen. Focus Mode hides the panels when you only want the page, but if you write best in a very plain window, go with Ulysses.
 
 ## Side by side
 
@@ -51,7 +51,7 @@ Bramble is a one-time purchase. If you try it and don't buy it, your books stay 
 
 ## Could you use both?
 
-Yes, and it's a sensible setup. Write on your phone or iPad in Ulysses, then export to Word and bring the chapters into Bramble when you're back at the Mac. Just decide which app holds the real copy of the manuscript, and stick with it.
+Yes! Write on your phone or iPad in Ulysses, then export to Word and bring the chapters into Bramble when you're back at the Mac. Just decide which app holds the real copy of the manuscript, and stick with it.
 
 ## FAQ
 

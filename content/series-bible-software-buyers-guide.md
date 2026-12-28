@@ -5,7 +5,7 @@ excerpt: Spreadsheet, wiki, Notion, or a dedicated app? What matters when choosi
 cta:
 order: 17
 date: 2026-07-15
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Series Bible Software: What to Look For
@@ -34,7 +34,7 @@ They're good at detailed worlds, and both include a writing tool. They make the 
 
 ## What does a dedicated writing app add?
 
-The bible is next to the page, so checking a fact doesn't mean leaving your scene.
+The bible is right beside the page, so you can check a fact without leaving your scene.
 
 **Dabble** keeps several books in one project, and its characters, notebook, and plots are shared between them. It's a subscription, starting at US$19 a month as of December 2026.
 
@@ -57,7 +57,7 @@ The bible is next to the page, so checking a fact doesn't mean leaving your scen
 Try this with whatever you're considering.
 
 1. Add five characters from a book you've already written.
-2. Open a chapter and pretend to write.
+2. Open a chapter and pretend to write. (We've all had practice.)
 3. Look up one character's eye colour, one place, and one date.
 4. Change a fact, then find out what it used to be.
 5. Add a brand new character without leaving the chapter.
@@ -78,4 +78,4 @@ Anything from free to a monthly subscription. If you're choosing a full writing 
 **Can I export a bible if I leave?**
 Check before you commit. Bramble exports one as a document, and it works after the trial ends too.
 
-[Bramble's trial](/) is 14 days and doesn't ask for a credit card. The ten-minute test takes ten minutes, so there's some slack in the schedule.
+[Bramble's trial](/) is 14 days and doesn't ask for a credit card. That's plenty of time for the ten-minute test, and maybe a chapter or two.

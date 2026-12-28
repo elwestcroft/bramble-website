@@ -5,12 +5,12 @@ excerpt: A free series bible template you can copy or download as a Word file. S
 cta:
 order: 19
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Free Series Bible Template (Copy or Download)
 
-> **Short answer:** A series bible template needs seven parts: characters, places, items, rules, timeline, open threads, and style. Give every fact a "where stated" column so you can check it later. Copy the tables below, or [download the Word version](/files/series-bible-template.docx) and open it in Word, Google Docs, or Pages.
+> **Short answer:** A series bible template can be boiled down to seven parts: characters, places, items, rules, timeline, open threads, and style. Give every fact a "where stated" column so you can mark down which chapter something occurred and fact-check it later. Copy the tables below, or [download the Word version](/files/series-bible-template.docx) and open it in Word, Google Docs, or Pages.
 
 Each table has one example row so you can see what goes where. Delete it once you've got the idea. If you'd like the thinking behind all this first, read [what a series bible is](/blog/what-is-a-series-bible).
 
@@ -20,7 +20,7 @@ Each table has one example row so you can see what goes where. Delete it once yo
 |---|---|---|---|---|---|
 | Orla Finch | Finch, "the Captain" | Grey eyes, scar on left hand | Ship's captain | Book 1, Ch. 2 | Loses the ship, Book 2, Ch. 19 |
 
-"Also called" earns its spot the first time you need to search for somebody. Put in nicknames, titles, and whatever their mother calls them.
+You'll be glad you filled in "Also called" the first time you have to search for somebody. Put in nicknames, titles, and whatever their mother calls them.
 
 ## Places
 
@@ -67,16 +67,16 @@ Your copyeditor will want to hug you for this one.
 
 ## How do you fill it in without losing a month?
 
-1. Start with the book you're writing now. Leave the older ones alone for the moment.
-2. Add your five busiest characters, with names and looks only.
+1. Start with the book you're writing now.
+2. Add your five busiest characters.
 3. Each time you stop to look something up, write the answer down before you go back to the scene.
 4. When you finish a book, read it once with the template open and fill in the gaps.
 
-Step 3 does most of the work. If you never looked it up, you may not need it in the bible.
+Most of your bible will come from step 3. If you never had to look something up, you may not need it in a series bible.
 
 ## What should you leave out?
 
-Anything you haven't put on the page yet. A bible records what your readers already know to be true. Plans change, so keep those in a separate file and move them over once they're published.
+Anything you haven't put on the page yet. A bible records what your readers already know to be true. Plans change, so keep those in a separate file or column (e.g. "What's planned") and move them over once they're published.
 
 Also skip any box you don't care about. Nobody's checking.
 
@@ -96,6 +96,6 @@ You can. You'll probably only need characters, places, and open threads.
 Yes. Upload the Word file to Google Drive and open it with Docs.
 
 **How long should a series bible be?**
-As long as it takes to answer your own questions. Two honest pages beat forty that nobody opens.
+As long as it takes to answer your own questions. Two pages you use are better than forty you never open.
 
 I make [Bramble](/), a Mac writing app with [a bible built into it](/series-bible-software). If your template gets too big for its boots, the trial is 14 days and doesn't ask for a credit card.

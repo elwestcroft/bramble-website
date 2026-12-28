@@ -5,7 +5,7 @@ excerpt: How to move a novel from Scrivener to Bramble: compile to Word, import,
 cta:
 order: 21
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Moving From Scrivener to Bramble, Step by Step
@@ -18,7 +18,7 @@ You'll need a Mac with macOS 15 or later.
 
 ## Step 1: Back up your Scrivener project
 
-Choose File, Back Up, then Back Up To, and save it somewhere you'll find it again. You won't need it. Do it anyway.
+Choose File, Back Up, then Back Up To, and save it somewhere you'll find it again. You probably won't need it, but you'll feel better knowing it's there.
 
 ## Step 2: Compile your manuscript to Word
 
@@ -39,7 +39,7 @@ If your chapters have no headings, add them before you import. It's much quicker
 2. Drop your Word file on the window.
 3. Under Where It Goes, keep the book on its own or add it to a series.
 
-Your file is only read, never changed.
+Bramble reads your file and never changes it.
 
 ## Step 4: Check what it found
 
@@ -74,7 +74,7 @@ Before you decide anything, write something. Type @ and a character's name, link
 
 ## Who shouldn't move?
 
-Stay with Scrivener if you write on Windows or an iPad, keep a lot of research inside your project, write screenplays, or have a compile setup that you've finally got just how you like it. That last one is hard won, and I respect it.
+Stay with Scrivener if you write on Windows or an iPad, keep a lot of research inside your project, write screenplays, or have finally got your compile setup just how you like it. (If you've tamed Compile, you've earned it.)
 
 ## FAQ
 
@@ -93,4 +93,4 @@ Fix them on the Your Book screen before you bring the book in. Bramble looks for
 **What happens if I stop after the trial?**
 Your books still open, and you can still export all of them. You just can't edit until you buy a license.
 
-The [trial](/) is 14 days with no credit card, which is long enough to move one book and find out.
+The [trial](/) is 14 days with no credit card, which is plenty of time to move one book and see how it feels.

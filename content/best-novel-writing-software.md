@@ -5,14 +5,14 @@ excerpt: Scrivener, Dabble, NovelPad, Atticus, Ulysses, and Bramble compared on 
 cta:
 order: 8
 date: 2026-07-07
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Best Novel Writing Software: 6 Apps Compared
 
 > **Short answer:** Scrivener suits writers who want deep control and lots of research in one file. Dabble is the friendliest across devices. NovelPad tracks characters for you and can be bought once. Atticus is for formatting. Ulysses is for clean prose on Apple devices. Bramble is for series and big casts on a Mac.
 
-I make Bramble, so please read this with one eyebrow up. I've tried to be fair about where the others are the better choice, and I checked the prices and features on each company's own site in December 2026 wherever I could.
+I make Bramble, so please know there is some slight bias (no matter what tool you use, as long as you're writing, that is a win for me!). I've tried to be fair about where the others are the better choice, and I checked the prices and features on each company's own site in December 2026 wherever I could.
 
 ## Price and platform at a glance
 
@@ -35,7 +35,7 @@ It takes a while to learn. Syncing between computers goes through a service like
 
 ## Dabble
 
-Dabble is easy to pick up, and your book follows you from laptop to phone. The Plot Grid lays scenes against storylines and it's very good. You can keep a whole series in one project with shared characters and notes, and write with a co-author live.
+Dabble is easy to pick up, and your book follows you from laptop to phone. The Plot Grid, which lays your scenes against your storylines, is very good. You can keep a whole series in one project with shared characters and notes, and write with a co-author live.
 
 It doesn't make EPUB files or print-ready PDFs, and Dabble says so itself, so you'd add a formatting tool at the end. The subscription also adds up over a long series. More in [Dabble vs Bramble](/blog/dabble-vs-bramble).
 
@@ -47,7 +47,7 @@ Its own comparison page gives Dabble the edge for keeping several books of a ser
 
 ## Atticus
 
-Atticus is mostly bought for the end of the job. It turns a manuscript into a nicely formatted ebook and print PDF, on almost any computer. You can write in it as well, though I'd look elsewhere if you need to track a large cast. One payment covers future updates.
+Most people buy Atticus for the end of the job. It turns a manuscript into a nicely formatted ebook and print PDF, on almost any computer. You can write in it as well, though I'd look elsewhere if you need to track a large cast. One payment covers future updates.
 
 ## Ulysses
 
@@ -55,15 +55,15 @@ Ulysses is a lovely place to write if everything you own is made by Apple. It sy
 
 ## Bramble
 
-Bramble keeps the story's facts beside the manuscript. Characters, places, items, and world rules live in a bible that every book in a series shares. Details can change over time and keep their history. There are storyline tracks, sprints, LitRPG stat boxes, and [an export studio](/book-formatting-software) that makes EPUBs and print-ready PDFs.
+Bramble keeps your story's facts accessible right beside your manuscript. Characters, places, items, and world rules live in a bible that every book in a series shares. Details can change over time and Bramble keeps their history. There are storyline tracks, sprints, LitRPG stat boxes, and [an export studio](/book-formatting-software) that makes EPUBs and print-ready PDFs.
 
-It's also new, it's made by one person, and it only runs on a Mac. There's no phone app and no live co-writing. If you need either of those, one of the others will serve you better.
+It's also new, it's made by one person (hi!), and it only runs on a Mac. There's no phone app and no live co-writing, so if you need either of those, go with one of the others.
 
 ## Which one should you pick?
 
 If you move between devices all day, start with Dabble. If you're on Windows and want to pay once, try NovelPad or Scrivener. If your book is finished and you're on Windows, look at Atticus. If you're on a Mac and you keep losing track of your own story, try Bramble.
 
-Nearly all of them have a free trial. Import a real chapter into two of them and write for a week.
+Still not sure? Nearly all of them have a free trial. Put a real chapter into two of them, write for a week, and see which one you keep opening.
 
 ## FAQ
 
@@ -71,7 +71,7 @@ Nearly all of them have a free trial. Import a real chapter into two of them and
 Reedsy Studio is free for writing and formatting, with paid add-ons for extra planning tools. Manuskript is free and open source. Google Docs is fine too.
 
 **Do I need special software to write a novel?**
-No. People write very good novels in Word. Dedicated apps start to help when the book gets hard to keep track of.
+No. People write very good novels in Word. A dedicated app starts to help when you're losing track of your own book.
 
 **Which app is best for writing a series?**
 It depends on how much you need to track between books. I go through that in [writing software for a book series](/blog/best-writing-software-series-authors).

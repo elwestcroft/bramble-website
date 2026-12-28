@@ -5,14 +5,14 @@ excerpt: Which apps help with drafting, maps, worldbuilding, and formatting a fa
 cta:
 order: 13
 date: 2026-07-12
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Best Apps for Fantasy Writers, Sorted by Job
 
-> **Short answer:** For drafting a fantasy novel with its world beside it, try Bramble on a Mac or Campfire on anything. For a large world wiki, use World Anvil. For drafting across devices, use Dabble, and for research-heavy books, Scrivener. For formatting the finished book, use Atticus. Most writers need one or two of these.
+> **Short answer:** For drafting a fantasy novel, try Bramble on a Mac. For a large world wiki, use World Anvil. For drafting across devices, use Dabble, and for research-heavy books, Scrivener. For formatting the finished book, use Atticus. Most writers use one or two of these apps to forge their world.
 
-A fantasy novel comes with extra jobs. You're writing the book, and you're also running a small country with its own weather. I make one of the apps below (Bramble), so I've sorted this by job, and you can skip straight to the one that's giving you trouble.
+When you write a fantasy novel, you're also running a small country with its own climate, its own currency, and at least one cursed object threatening to destroy it all. I've sorted these apps by job, so you can skip straight to the one that you're considering. (Note: One of them, Bramble, is mine.)
 
 ## Quick picks
 
@@ -30,7 +30,7 @@ Prices are from December 2026.
 
 ## For drafting the book
 
-**Bramble** keeps your characters, places, items, and world rules in panels beside the draft. Items keep a record of who has held them, so you can check who had the cursed ring in Chapter 9. Everything is shared across a series. It has six desk themes too, including a Romantasy one and a Gothic one, for people who like their software to match the mood. It's Mac only.
+**Bramble** keeps your characters, places, items, and world rules in panels beside your draft. Items keep a record of who has held them, so you can check who had the cursed ring in Chapter 9. Every book in a series shares all these records. There are six desk themes to choose from too, so if you want to change your writing environment to match your mood or genre, Bramble can do that. It's Mac only though (for now).
 
 **Dabble** is a good choice if you write in different places. The Plot Grid helps with several points of view, and one project can hold a whole series with shared characters and notes.
 
@@ -38,7 +38,7 @@ Prices are from December 2026.
 
 ## For building the world
 
-**World Anvil** is made for depth: linked articles, layered maps, timelines, and family trees. It's popular for tabletop games as well as fiction. It has a manuscript tool, so you can draft in it. Free accounts have limits, and private worlds need a paid plan.
+**World Anvil** goes deep, with linked articles, layered maps, timelines, and family trees. It's popular for tabletop games as well as fiction, and there's a manuscript tool if you'd like to draft in it too. Free accounts have limits, and private worlds need a paid plan.
 
 **Campfire** splits everything into modules, like Characters, Maps, Magic, and Languages. You can pay for all of them or only the ones you want. It includes a word processor, and it runs in a browser, on the desktop, and on phones.
 
@@ -46,7 +46,7 @@ If you're deciding between these two and a writing app with a bible, I go into t
 
 ## For maps
 
-Inkarnate and Wonderdraft are both popular map makers. A quick sketch on paper is often enough for the writer. Whatever you use, check the distances against your travel times, or someone will ride 600 miles by Thursday.
+Inkarnate and Wonderdraft are both popular map makers. If the map is only for you, a quick sketch on paper is often enough. Whatever you use, check the distances against your travel times, or someone will ride 600 miles by Thursday.
 
 ## For formatting
 
@@ -59,7 +59,7 @@ Inkarnate and Wonderdraft are both popular map makers. A quick sketch on paper i
 3. Running a tabletop game in the same world: World Anvil for the world, and whatever you like for the novel.
 4. Spending nothing: Google Docs, a spreadsheet, and Reedsy Studio to format it.
 
-Two apps is a comfortable number. Past that, you'll be copying the same facts from place to place.
+I'd stop at two apps if you can. Past that, you'll be copying the same facts from place to place.
 
 ## FAQ
 
@@ -75,4 +75,4 @@ Only if the world is a project of its own. If you're building it for one series,
 **What do professional fantasy authors use?**
 All sorts of things, including plain Word. I don't have solid numbers on it, and I'd be suspicious of anyone who says they do.
 
-If your problem is keeping the world and the book in step, [try Bramble](/) for 14 days. There's no credit card, and there is a Gothic theme.
+If your world and your book keep disagreeing with each other, [try Bramble](/) free for 14 days, with no credit card. The cursed ring gets its own record.

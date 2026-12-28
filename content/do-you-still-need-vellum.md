@@ -5,18 +5,18 @@ excerpt: When Vellum is worth buying, when a free tool or your writing app will 
 cta:
 order: 24
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Do You Still Need Vellum to Format a Novel?
 
 > **Short answer:** For one ordinary novel, probably not. Several tools can now make a clean EPUB and a print-ready PDF, and a couple are free. Vellum is worth paying for if you publish often, make box sets, or want large print editions and a wider choice of trim sizes and decorative styles.
 
-I make Bramble, which formats books, so I've got a horse in this race. Vellum is also very good, and I'll say where it's the better buy.
+I make Bramble, which formats books, so I've got a horse in this race. Vellum is very good, though, and I'll tell you when it's the better buy.
 
 ## What does formatting a novel involve?
 
-Two files. An EPUB for ebooks, where the reader picks the text size. And a PDF for print, where you pick everything.
+You need two files: an EPUB for ebooks, where the reader picks the text size, and a PDF for print, where you pick everything.
 
 The PDF is the fussy one. It has to match your trim size, and the inside margin has to be wide enough that words don't vanish into the spine. [KDP's minimums](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6) depend on the page count:
 
@@ -28,7 +28,7 @@ The PDF is the fussy one. It has to match your trim size, and the inside margin 
 | 501 to 700 | 0.75 in |
 | 701 to 828 | 0.875 in |
 
-Any tool that gets this right and gives you a readable page has done the job. The rest is taste.
+If a tool gets this right and the page is easy to read, it's done its job. After that, go with the one you like the look of.
 
 ## When is Vellum worth it?
 
@@ -54,11 +54,11 @@ Checked in December 2026. [Reedsy Studio](https://reedsy.com/studio) exports EPU
 
 ## Where does Bramble fit?
 
-It's a writing app that also makes the finished book. There are three starting styles, twelve typefaces, and seven trim sizes, plus drop caps, scene breaks, and running heads. The inside margin is worked out from your page count and checked against KDP's minimum. Before you export, it looks for empty chapters, leftover placeholders, straight quotes, and a wrong digit in your ISBN.
+It's a writing app that also makes the finished book. There are three starting styles, twelve typefaces, and seven trim sizes, plus drop caps, scene breaks, and running heads. It works out the inside margin from your page count and checks it against KDP's minimum. Before you export, it looks for empty chapters, leftover placeholders, straight quotes, and a wrong digit in your ISBN.
 
-It costs under a sixth of what Vellum does, and it's the app you wrote the book in.
+It costs under a sixth of what Vellum does, and it's already open, because you wrote the book in it.
 
-Now the limits. It makes one standard EPUB for every store. There are no box sets. It has fewer styles than Vellum, and it's Mac only. If any of those is a dealbreaker, Vellum or Atticus will make you happier. There's more detail on the [book formatting page](/book-formatting-software).
+It has limits, too. You get one standard EPUB for every store, and there are no box sets. It has fewer styles than Vellum, and it's Mac only. If any of those is a dealbreaker, you'll be happier with Vellum or Atticus. There's more detail on the [book formatting page](/book-formatting-software).
 
 ## How do you decide?
 
@@ -69,7 +69,7 @@ If you can't tell which is which, buy the cheaper one. Then spend the difference
 ## FAQ
 
 **Is Vellum a subscription?**
-Its site lists a price for ebooks and a higher one for ebooks plus print, and I found no mention of a subscription. Check [the current price](https://vellum.pub/) in your own currency, since it can vary by country.
+No, it currently is a set price for ebooks and a higher price for ebooks and print. Check [the current price](https://vellum.pub/) in your own currency, since it can vary by country.
 
 **Does Vellum work on Windows?**
 It's made for Mac. Atticus and Reedsy Studio are the easier choices on Windows.
@@ -83,4 +83,4 @@ For an ebook, you can. You'll have less say in how it looks. For print, a proper
 **Do I still need a proof copy?**
 Yes, whichever tool you use. Some mistakes only show up on paper.
 
-If your draft is done, [import it into Bramble](/) and look at the pages. The trial is 14 days, with no credit card.
+If your draft is done (congratulations!), [import it into Bramble](/) and have a look at the pages. The trial is 14 days, with no credit card.

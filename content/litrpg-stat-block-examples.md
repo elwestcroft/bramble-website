@@ -5,14 +5,14 @@ excerpt: Ten LitRPG stat block examples to copy and change, from a full characte
 cta:
 order: 23
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # LitRPG Stat Block Examples You Can Copy
 
 > **Short answer:** A good LitRPG stat block shows only what the reader needs right now. Use a full character sheet once or twice near the start, then switch to short updates that show what changed, such as "Strength: 12 → 14." Copy any of the examples below and swap in your own names and numbers.
 
-There's no official format, and nobody's going to check your work against a rulebook. Pick one style and keep it the same for the whole book.
+There's no official format, so have fun with it. Pick one style and stick with it for the whole book.
 
 ## What does a full character sheet look like?
 
@@ -46,7 +46,7 @@ Or do it in a single line, in the middle of a fight:
 > Cost: 5 stamina · Cooldown: 1 minute
 > *It's going to hurt.*
 
-Give it a cost or a limit. A skill with no limit is a plot hole that hasn't happened yet.
+Give it a cost or a limit. Otherwise your readers will ask why your hero didn't use it in Chapter 3.
 
 ## How do you show an item?
 
@@ -80,7 +80,7 @@ Short lines like this work well in action, since readers barely slow down.
 > Meridians open: 7 of 12
 > Bottleneck: Has not forgiven their teacher
 
-Progression doesn't have to be a number. A stage and a reason they're stuck can do more than twelve attributes.
+You can show progress without a number. Tell your readers which stage your hero has reached and what's holding them back.
 
 ## What about a System with a personality?
 
@@ -88,7 +88,7 @@ Progression doesn't have to be a number. A stage and a reason they're stuck can 
 > Finish a fight with 1 HP.
 > Reward: The System's grudging respect. No, you can't trade it.
 
-If your System has a voice, stat blocks are the best place to use it.
+If your System has a voice, let it talk in the stat blocks.
 
 ## How often should you use a stat block?
 
@@ -106,7 +106,7 @@ Read a long block out loud before you keep it. Your audiobook narrator will have
 
 ## How do you keep the numbers straight?
 
-Every block you put on the page is a promise that somebody will check. Log each change with its chapter and the reason. I've written up [how to track LitRPG stats](/blog/track-litrpg-stats-systems-progression) with a layout you can copy into a spreadsheet.
+Somebody out there is going to check your math, so log each change with its chapter and the reason. I've written up [how to track LitRPG stats](/blog/track-litrpg-stats-systems-progression) with a layout you can copy into a spreadsheet.
 
 In [Bramble](/litrpg-writing-software), a stat box links to the character it's about, and their record lists every box they've had. Change a detail there, such as Level, and it offers you the "4 → 5" line to drop into the scene. It doesn't do the math, so keep your XP table handy.
 
@@ -124,4 +124,4 @@ For LitRPG, readers expect to see some kind of system on the page. Progression f
 **What are the standard LitRPG stats?**
 There aren't any. Strength, Agility, and Intelligence turn up a lot because of tabletop games. Pick three to five that will matter to your plot.
 
-[Bramble's trial](/) runs 14 days with no credit card. It's Mac only.
+If you'd like to try stat boxes in your own story, [Bramble](/) is free for 14 days with no credit card. It's Mac only.

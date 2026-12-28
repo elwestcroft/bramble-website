@@ -5,16 +5,16 @@ excerpt: A simple way to organize fantasy worldbuilding notes: record what your 
 cta:
 order: 4
 date: 2026-07-04
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # How to Organize Fantasy Worldbuilding Notes
 
 > **Short answer:** Sort your notes into four groups: places, rules, factions and history, and facts you've already put on the page. Record only what a scene uses, and give everything else a one-line stub. Keep the notes next to your draft so you can look something up without losing your place.
 
-You sit down to write and need the name of a river. You open your notes, notice that the entry for that region looks thin, and forty minutes later you know a great deal about watersheds. Nothing has happened to your main character.
+You sit down to write and need the name of a river. You open your notes, notice that the entry for that region looks thin, and forty minutes later you know a great deal about watersheds and your word count hasn't changed.
 
-Worldbuilding is fun, and I don't want to talk anyone out of it. If the goal is a finished novel, though, the notes should help you write scenes.
+Worldbuilding is fun, and I don't want to talk you out of it. If you want to finish the novel, though, your notes have to help you write scenes.
 
 ## What should you write down?
 
@@ -24,7 +24,7 @@ Tolkien built the languages first, and it worked out well for him. You can still
 
 ## The four groups
 
-**Places.** Each named location gets what you've said about it so far, who's in charge, and travel times to its neighbours. Travel times are worth the extra minute, because a journey that takes three days in Book 1 and three hours in Book 3 is an easy mistake to make.
+**Places.** Each named location gets what you've said about it so far, who's in charge, and travel times to its neighbours. Take the extra minute for travel times. It's easy to write a three-day journey in Book 1 and then do it in three hours in Book 3. (Must be a new horse.)
 
 **Rules.** How magic, religion, law, and money work. Start with the limits: what magic costs, what it can't do, and who isn't allowed to use it.
 
@@ -34,7 +34,7 @@ Tolkien built the languages first, and it worked out well for him. You can still
 
 ## How do you set this up in an afternoon?
 
-You can do this with an existing draft and a pot of coffee.
+Grab your draft and a pot of coffee.
 
 1. Skim the draft and list every named place.
 2. Give each one an entry with only what the draft says about it.
@@ -42,7 +42,7 @@ You can do this with an existing draft and a pot of coffee.
 4. List the factions and draw a line between any two that have a grudge.
 5. Stub everything else and stop.
 
-Step five is the hard one.
+Step five is the hard one. I built a whole app to procrastinate from writing, so believe me, I get it.
 
 ## Where should the notes live?
 

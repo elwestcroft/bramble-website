@@ -5,14 +5,14 @@ excerpt: How six writing apps handle a multi-book series: shared characters, fac
 cta:
 order: 14
 date: 2026-07-12
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Best Writing Software for a Book Series
 
 > **Short answer:** For a series, look for software that lets several books share one set of characters and notes. Bramble does this on a Mac and keeps a history of facts that change. Dabble does it on any device by subscription. Scrivener can do it if you set it up yourself and keep it up to date.
 
-Most writing apps are designed around one book. That's fine until Book 3, when you need to know what you said in Book 1 and it's in a different file. I built Bramble around this problem, so it does well here. I've included the questions I'd ask so you can test it, or anything else, for yourself.
+Most writing apps are designed around one book. That's fine until Book 3, when you need to know what you said in Book 1. I built Bramble around this problem, so of course it does well here. You don't have to take my word for it, though. I've included the questions I'd ask, so you can test it (or anything else) yourself.
 
 ## What should you check before you commit?
 
@@ -24,7 +24,7 @@ Open the free trial, make two short books in the same world, and try these:
 4. Search for a word that only appears in the first book while you're in the second.
 5. Export the first book alone. Did any notes from the second come with it?
 
-It takes about twenty minutes, and it'll tell you more than a feature list.
+Give it about twenty minutes. You'll learn more than you would from a feature list, mine included.
 
 ## How do the main apps handle a series?
 
@@ -43,9 +43,7 @@ The five-year figures are my own math from December 2026 prices, so treat them a
 
 Books in a series sit together on the shelf and share one bible of characters, places, items, and rules. Details can be dated ("Captain, as of Book 2") and the old value is kept. Search covers every book on the shelf. Once a book is published you can lock it, so you don't edit canon by accident.
 
-You can also start with a standalone and turn it into a series later. If you've written several books already, you can import them one at a time into the same series, and Bramble asks you about names that look like ones already in the bible.
-
-It needs a Mac, and there isn't a phone version.
+You can also start with a standalone and turn it into a series later. If you've written several books already, you can import them one at a time into the same series, and Bramble can help you sort them into your series bible.
 
 ## Dabble
 
@@ -53,11 +51,11 @@ Dabble recommends keeping a series in one project. Characters, notes, and plots 
 
 ## Scrivener
 
-You can put a whole series into a single project, with a folder for each book and one for your notes. Search works across the project, and you can build any kind of character sheet you like. Nothing updates itself, so it suits people who enjoy keeping a tidy system.
+You can put a whole series into a single project, with a folder for each book and one for your notes. Search works across the project, and you can build any kind of character sheet you like. Nothing updates itself, so it helps if you enjoy keeping a tidy system.
 
 ## What about Word and a spreadsheet?
 
-It's a real option, and it's free if you already have them. The trouble is having facts in one place and scenes in another. If you do it this way, keep a "changed in" column and update the spreadsheet every time you finish a chapter. My guide to [series bibles](/blog/what-is-a-series-bible) has a layout you can copy.
+That works, and it's free if you already have them. You'll have your facts in one place and your scenes in another, so keep a "changed in" column and update the spreadsheet every time you finish a chapter. Future you will be grateful. My guide to [series bibles](/blog/what-is-a-series-bible) has a layout you can copy.
 
 ## FAQ
 
@@ -65,7 +63,7 @@ It's a real option, and it's free if you already have them. The trouble is havin
 Between books. Import what you've finished, check the characters it finds, and start the next one there. Switching halfway through a draft is a good way to avoid writing it.
 
 **Should every book be in one file?**
-Not necessarily. What matters is that the notes are shared. One giant file can be awkward to back up and export.
+They don't have to be, as long as they share the same notes. One giant file can be awkward to back up and export.
 
 **Is a separate series bible app enough?**
 It can be, if you like your current writing app. I cover that route in [series bible software](/blog/series-bible-software-buyers-guide).

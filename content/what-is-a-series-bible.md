@@ -5,16 +5,16 @@ excerpt: A series bible records every fact your books have established. Here's w
 cta:
 order: 2
 date: 2026-07-02
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # What Is a Series Bible? (And What Goes in One)
 
 > **Short answer:** A series bible is a reference document that records everything your books have established as true: characters, places, world rules, timeline, and open storylines, with a note of where each fact appears. Authors use it to keep later books consistent with earlier ones. Start it while drafting Book 1.
 
-The term comes from television. A [show bible](https://en.wikipedia.org/wiki/Bible_%28screenwriting%29) holds the established facts about the characters and the world, and it's updated as episodes add to them, so a whole room of writers can work on the same show. A novelist has the same problem with a smaller room.
+The term comes from television. A [show bible](https://en.wikipedia.org/wiki/Bible_%28screenwriting%29) holds the established facts about the characters and the world, and it's updated as episodes add to them, so a whole room of writers can work on the same show. You have the same problem, in a much smaller room.
 
-It happens to very successful novelists too. In [a 2014 Salon interview](https://www.salon.com/2014/04/28/meet_the_game_of_thrones_superfan_who_knows_westeros_better_than_george_r_r_martin/), Elio García, who runs a huge fan site and wiki for A Song of Ice and Fire, said George R. R. Martin checks details with him to avoid contradicting the earlier books. Most of us don't have an Elio, so we need a document.
+It happens to the big names, too. In [a 2014 Salon interview](https://www.salon.com/2014/04/28/meet_the_game_of_thrones_superfan_who_knows_westeros_better_than_george_r_r_martin/), Elio García, who runs a huge fan site and wiki for A Song of Ice and Fire, said George R. R. Martin checks details with him to avoid contradicting the earlier books. Most of us don't have an Elio, so we need a document.
 
 ## What goes in a series bible?
 
@@ -22,7 +22,7 @@ Here's a template. Copy these six headings into whatever you use, or [download t
 
 1. **Characters.** Looks, voice, relationships, what they want, and their current status. My guide to [tracking characters across a series](/blog/how-to-track-characters-long-series) goes deeper on this one.
 2. **Places.** Every named location, what you've said about it, and how long it takes to get to the next one.
-3. **Rules.** Magic, technology, law, religion, money. Write down the limits first, since those are what plots lean on.
+3. **Rules.** Magic, technology, law, religion, money. Write down the limits first, since your plot will lean on them.
 4. **Timeline.** What happened when, including backstory. "Two years before Book 1" is precise enough for most of it.
 5. **Storylines.** Each open thread and where every book left it.
 6. **Sources.** The book and chapter where each fact is stated. If your notes and the published page disagree, the page wins.
@@ -43,7 +43,7 @@ That's enough to write her next scene.
 
 When you think there might be a second book. (If you're at that point, here's [how to plan a series](/blog/how-to-plan-a-book-series).) Adding a fact while you draft takes seconds. Rebuilding a bible from finished books means rereading all of them with a highlighter.
 
-If you're already several books in, start with the characters and places in your current draft and add older facts as you need them. A partial bible is still useful on day one.
+If you're already several books in, start with the characters and places in your current draft and add older facts as you need them. Even a half-finished bible will help you on day one.
 
 ## How do you keep it up to date?
 
@@ -55,7 +55,7 @@ And when something changes, add a new dated line and leave the old one. A charac
 
 ## What should you keep it in?
 
-A Word document is fine to begin with and gets slow to search as it grows. Spreadsheets are good for facts and weak on relationships. A wiki handles links well, but it's a separate place to go while you're drafting. Dedicated apps put the bible next to the manuscript.
+A Word document is fine to begin with and gets slow to search as it grows. Spreadsheets are good for facts and weak on relationships. A wiki handles links well, but you have to leave your draft to use it. Dedicated apps put the bible next to the manuscript.
 
 If you're weighing those up, I wrote a separate guide to [series bible software](/blog/series-bible-software-buyers-guide). Bramble, the app I make, has [a bible with four sections](/series-bible-software) (Cast, Places, Items, and Rules) that every book in a series shares.
 

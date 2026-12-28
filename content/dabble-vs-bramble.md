@@ -5,14 +5,14 @@ excerpt: Dabble works on every device and lets you co-write. Bramble is a one-ti
 cta:
 order: 10
 date: 2026-07-09
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Dabble vs Bramble: Cloud Drafting or Mac App?
 
 > **Short answer:** Pick Dabble if you write on more than one kind of device or with a co-author, and you're comfortable with a subscription. Pick Bramble if you write on a Mac, want to pay once, and need facts tracked across a long series, plus finished EPUB and print files at the end.
 
-I'm the person behind Bramble, so weigh this accordingly.
+I make Bramble, so keep that in mind. I've tried to be fair, and for some of you Dabble is the better pick.
 
 ## The main differences
 
@@ -33,21 +33,21 @@ Dabble's prices are in US dollars, from its pricing page in December 2026. It li
 
 ## What does Dabble do better?
 
-It goes wherever you go. You can write a scene at your desk and finish it on your phone in a parking lot, and it keeps working offline.
+You can take it anywhere. Start a scene at your desk and finish it on your phone in a parking lot. It keeps working offline, too.
 
 The Plot Grid is very good. It lays your scenes against your storylines, so you can see right away where a subplot goes missing.
 
-It's also the better choice for working with other people. You can write with a co-author, send copies to beta readers, and on the higher plans trade tracked changes with an editor. Bramble doesn't do any of that live. You'd export a Word file or a PDF and send it.
+It's also the better choice for working with other people. You can write with a co-author, send copies to beta readers, and on the higher plans trade tracked changes with an editor. Bramble doesn't do any of that live. You'd export a Word file or a PDF and send it (so old school).
 
 ## What does Bramble do better?
 
-**Keeping track of change.** In a long series, facts move. Bramble lets you date them, so a character can be a sergeant in Book 1 and a captain as of Book 2, with both on record. Items keep a list of who has held them. I couldn't find an equivalent in Dabble's help docs.
+**Keeping track of change.** In a long series, people get promoted, injured, and married. Bramble lets you date those changes, so a character can be a sergeant in Book 1 and a captain as of Book 2, with both on record. Items keep a list of who has held them. I couldn't find an equivalent in Dabble's help docs.
 
 **Linking names to scenes.** Typing @ and a name links that mention to the character, and the record then lists every scene they're in. If you rename them, the linked mentions follow in every book. Dabble has @ links too. The rename is the part I'd compare during a trial.
 
 **Finishing the book.** Dabble says on its own site that it doesn't make EPUBs or print-ready PDFs and suggests pairing it with a tool like Atticus or Vellum. Bramble makes both.
 
-**Cost over time.** Dabble's cheapest plan is US$180 a year if you pay annually. Over a three-year trilogy that's US$540, against CA$39.99 once. Dabble has servers and sync to run, so the subscription makes sense. You'd just want to be using them.
+**Cost over time.** Dabble's cheapest plan is US$180 a year if you pay annually. Over a three-year trilogy that's US$540, against CA$39.99 once. Dabble has servers and sync to run, so the subscription makes sense if you'll use them.
 
 ## So which one?
 

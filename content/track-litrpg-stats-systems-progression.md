@@ -5,14 +5,14 @@ excerpt: How to keep LitRPG stats, XP, skills, loot, and System rules consistent
 cta:
 order: 3
 date: 2026-07-03
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # How to Track LitRPG Stats, Skills, and Systems
 
 > **Short answer:** Keep a change log as well as a character sheet. Each time a number moves, record the chapter, the old value, the new value, and the reason. Track stats, skills, levels and XP, inventory, currency, and System rules this way, and save a full snapshot of every sheet when a book ends.
 
-Most novelists track facts that change once in a while. In LitRPG the numbers change on purpose, sometimes several times a chapter, and they're printed on the page where anyone can check them. A single "current stats" sheet can't tell you whether Strength 31 in Chapter 95 is a debuff you wrote or a typo.
+In most novels, the facts change once in a while. In LitRPG you change the numbers on purpose, sometimes several times a chapter, and then you print them on the page where anyone can check. (Brave!) A single "current stats" sheet can't tell you whether Strength 31 in Chapter 95 is a debuff you wrote or a typo.
 
 ## What does a good stat log look like?
 
@@ -24,23 +24,23 @@ One row per change. This works in any spreadsheet:
 | 88 | Kesh | Strength | 34 | 31 | Marrow Curse, lasts until cleansed |
 | 97 | Kesh | Strength | 31 | 34 | Curse cleansed |
 
-The "Why" column does most of the work. When a reader asks about Chapter 95, you'll have an answer.
+Fill in "Why" even when the reason feels obvious. When a reader asks about Chapter 95, you'll have an answer.
 
 ## What else needs tracking?
 
-**Skills and abilities.** Name, rank, effect, cost, cooldown, and the chapter where it was learned. Cooldowns are easy to forget in the middle of a fight scene, so keep them somewhere you can see while you write one.
+**Skills and abilities.** Name, rank, effect, cost, cooldown, and the chapter where it was learned. You'll forget the cooldowns in the middle of a fight scene, so keep them where you can see them.
 
 **Levels and XP.** Decide the curve once, meaning how much XP each level takes, and put it in a table. If you show XP totals on the page, check each one against the table before you publish.
 
-**Inventory.** Only what matters to the plot, with where it was gained and lost. You can skip the rat pelts. You can't skip the artifact sword your hero sold two arcs ago.
+**Inventory.** Only what matters to the plot, with where it was gained and lost. Skip the rat pelts. Write down the artifact sword your hero sold two arcs ago.
 
 **Currency.** Rough income and prices. If a healing potion costs 5 gold in the first town and 500 in the third, that's fine as long as you meant it.
 
-**System rules.** Every ruling the System has made on the page, with its chapter. Reread the list before you write an exploit, since your readers will know if it was already forbidden.
+**System rules.** Every ruling the System has made on the page, with its chapter. Reread the list before you write an exploit. If the System already said no, your readers will remember.
 
 ## How do you keep stat blocks and notes in sync?
 
-Every [stat block](/blog/litrpg-stat-block-examples) you paste into a chapter is a second copy of your numbers, and second copies drift. You've got two decent options.
+Every [stat block](/blog/litrpg-stat-block-examples) you paste into a chapter is a second copy of your numbers, and sooner or later the two won't match. There are two good ways to handle that.
 
 If you use a spreadsheet, update the log first and copy from it into the chapter. Never do it the other way around.
 

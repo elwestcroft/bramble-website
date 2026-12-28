@@ -5,7 +5,7 @@ excerpt: NovelPad finds your characters automatically and runs on Windows, Mac, 
 cta:
 order: 11
 date: 2026-07-10
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # NovelPad vs Bramble: Two Story Bibles Compared
@@ -35,7 +35,7 @@ NovelPad prices are its regular ones as of December 2026. It had a holiday sale 
 
 The automatic tracking is clever. You pick a character, and every scene that mentions them shows up on their board, including scenes that use a nickname. A chart shows mentions per chapter, so you can see when someone has dropped out of the story. There's nothing to tag.
 
-Its boards are strong as well. One scene can appear in a chapter view, a subplot view, and a timeline without being copied.
+The boards are good, too. You can see one scene in a chapter view, a subplot view, and a timeline without copying it.
 
 It also runs on Windows and Linux, and you can add sync and online sharing if you want them.
 
@@ -45,7 +45,7 @@ It also runs on Windows and Linux, and you can add sync and online sharing if yo
 
 **History.** You can record that something became true at a certain point, and the earlier version stays underneath. Items keep track of who has had them.
 
-**Deliberate links.** Bramble asks you to link names, with @ for people, # for places, and * for items. It's a small extra step. In return, you can rename a character and have the linked mentions change in every book. It can also sweep up older, unlinked mentions for you.
+**Deliberate links.** Bramble asks you to link names, with @ for people, # for places, and * for items. That's a small extra step, but it means you can rename a character and the linked mentions change in every book. It can also sweep up older, unlinked mentions for you.
 
 **Printing.** Bramble has a design studio for ebook and print interiors, with a preview of the actual pages.
 
@@ -53,7 +53,7 @@ It also runs on Windows and Linux, and you can add sync and online sharing if yo
 
 ## Which should you try first?
 
-If you're not on a Mac, it's NovelPad, easily. If you are, think about how many books share this world. For a single novel, NovelPad's automatic boards may be all you need. For a series, start with Bramble and see if the shared bible earns its keep.
+If you're not on a Mac, go with NovelPad. If you are, think about how many books share this world. For a single novel, NovelPad's automatic boards may be all you need. For a series, start with Bramble and see how often you end up using the shared bible.
 
 ## FAQ
 

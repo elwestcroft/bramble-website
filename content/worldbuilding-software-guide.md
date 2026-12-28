@@ -5,14 +5,14 @@ excerpt: World Anvil, Campfire, and writing apps with a built-in bible solve dif
 cta:
 order: 16
 date: 2026-07-14
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # Worldbuilding Software: How to Pick the Right Kind
 
 > **Short answer:** Worldbuilding software stores the facts of an invented world, such as places, history, cultures, and rules of magic, so you can find them again. Pick a dedicated platform like World Anvil or Campfire if the world is a project of its own. Pick a writing app with a built-in bible if the world exists to serve a novel.
 
-Before you compare features, decide what you want to have at the end. It might be a world that other people can explore, or it might be a finished book. The best tool is different for each, and I make one for the second kind (Bramble), so you know where I stand.
+Before you compare features, decide what you want to end up with: a world that other people can explore, or a finished book. The best tool is different for each. I make one for the second kind (Bramble), so you know where I stand.
 
 ## If you want to share the world
 
@@ -43,13 +43,13 @@ In **Bramble**, characters, places, items, and rules sit in a panel next to the 
 | Can I get everything out? | You may want to move one day |
 | Will it nag me to fill in blanks? | Forty empty fields can eat a weekend |
 
-The last one is a matter of taste. Some people do their best thinking with a detailed template in front of them. If you tend to build the world and avoid the book, go for something plain.
+That last one is up to you. You might do your best thinking with a detailed template in front of you. If you tend to build the world to avoid the book, go for something plain.
 
 ## Do you need maps and generators?
 
 They're fun, and a map helps you keep distances straight. Inkarnate and Wonderdraft are two well-known map makers. Name generators are handy when a guard needs a name in the next eight seconds.
 
-None of these replace a list of what's true in your world, so start with the list.
+They won't replace a list of what's true in your world, though, so start with the list. Then go and draw your map.
 
 ## FAQ
 

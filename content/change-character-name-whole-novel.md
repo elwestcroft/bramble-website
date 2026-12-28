@@ -5,12 +5,12 @@ excerpt: Find and replace will rename your hero and break a few innocent words o
 cta:
 order: 20
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 byline: SJ McKay, founder of Bramble
 ---
 # How to Change a Character's Name in a Whole Novel
 
-> **Short answer:** Save a copy of the manuscript first. Search for the new name to be sure it isn't already in use. Then replace the longest version of the old name, then the shorter ones, with "match case" and "whole words" turned on. Finish by reading for the things a search can't see, like nicknames, rhymes, and "an" that should now be "a."
+> **Short answer:** Save a copy of the manuscript first. Search for the new name to be sure it isn't already in use. Then replace the longest version of the old name, then the shorter ones, with "match case" and "whole words" turned on. Finish by reading for the things a search can't see, like nicknames and rhymes.
 
 Renaming someone sounds like a ten-second job. Then you change Art to Ben and your heroine starts admiring the benwork in a benisanal bakery.
 
@@ -34,7 +34,7 @@ Go from longest to shortest. If you're changing Arthur Pell to Benedict Pell, it
 
 Turn on "match case" so *art* the painting survives, and "whole words" so *Artisan* does too. A possessive like Art's usually comes along by itself, since the 's doesn't change.
 
-For the short name, step through one at a time instead of pressing Replace All. It's slower, but short names are where the trouble is.
+For the short name, step through one at a time instead of pressing Replace All. It's slower, but the short names cause the most trouble.
 
 ## Where is find and replace in your app?
 
@@ -48,7 +48,7 @@ For the short name, step through one at a time instead of pressing Replace All. 
 
 ## What will a search miss?
 
-A search only finds what you type. Read for these yourself:
+A search only finds what you type, so you'll have to read for these yourself:
 
 | Look for | Example |
 |---|---|
@@ -62,7 +62,7 @@ A search only finds what you type. Read for these yourself:
 
 ## What about a series?
 
-Do every unpublished book on the same day, while you still remember the list. If a book is already out, the name is staying. Your options are living with it or giving someone a very good reason to change their name in Book 3.
+Do every unpublished book on the same day, while you still remember the list. If a book is already out, the name is staying. You can live with it, or give them a very good reason to change it in Book 3. (Witness protection?)
 
 ## How does Bramble handle it?
 
@@ -75,15 +75,15 @@ It still won't fix your rhymes.
 ## FAQ
 
 **Can I undo a find and replace?**
-In Word and Google Docs, yes, if you do it right away. Some writing apps can't undo a project-wide replace, so save a copy first and you won't have to find out.
+In Word and Google Docs, yes, if you do it right away. Some writing apps can't undo a project-wide replace, so save a copy first and you won't have to find out the hard way.
 
 **What if the old name is also an ordinary word?**
 Names like Will, Hope, Grace, and Mark need the slow way. Match case will skip *will* the verb, but not a sentence that starts with it. Step through them one by one.
 
 **Should I rename a character halfway through a draft?**
-You can. Or put a note at the top, use the new name from here on, and do the replacing when the draft is finished. That keeps you writing.
+You can. Or leave a note for future you at the top, use the new name from here on, and do the replacing when the draft is finished. That way you don't lose your momentum.
 
 **How do I avoid this next time?**
-You won't, and that's fine. Keep a list of the names you've used, with their first letters, and you'll do it less often. [Tracking characters across a series](/blog/how-to-track-characters-long-series) has more on that.
+Keep a list of the names you've used, with their first letters. You'll still rename somebody one day, but you'll do it less often. [Tracking characters across a series](/blog/how-to-track-characters-long-series) has more on that.
 
 [Bramble](/) runs on a Mac and is free to try for 14 days, with no credit card. Import a draft and rename somebody who deserves it.
