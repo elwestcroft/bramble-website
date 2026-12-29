@@ -52,7 +52,7 @@ Take a snapshot of every sheet at the end of each book. That's your starting poi
 
 Pick a power ceiling early, too. Write down who sits at the top of the world and roughly what they can do. It's much easier to pace levels when you know how much room is left.
 
-For everything that isn't a number, like who betrayed whom and where the guild hall is, you'll want a regular [series bible](/blog/what-is-a-series-bible) alongside the log. I know this sounds like a lot of admin, which is why purpose-built apps like Bramble are handy, but once you get your foundation set up, you can begin to easily manage your bible and stat blocks with ease.
+For everything that isn't a number, like who betrayed whom and where the guild hall is, you'll want a regular [series bible](/blog/what-is-a-series-bible) alongside the log. I know this sounds like a lot of admin, which is why purpose-built apps like Bramble are handy, but once you get your foundation set up, you can begin to easily manage your bible and stat blocks.
 
 ## FAQ
 
