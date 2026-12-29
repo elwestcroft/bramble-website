@@ -40,6 +40,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
       evts.forEach(function(e){window.removeEventListener(e,loadGA);});
     }
     evts.forEach(function(e){window.addEventListener(e,loadGA,{passive:true,once:true});});
+    window.brambleLoadGA=loadGA; // the thank-you page calls this at once: people leave it untouched, and the download would go uncounted
     // Catch no-interaction visits: load when the tab is hidden / the visitor leaves.
     document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')loadGA();});
   })();
@@ -473,7 +474,7 @@ brambleMoved();addEventListener('hashchange',brambleMoved);
   <p>Send yourself the link, and start the <span class="nb">14-day</span> trial when you’re back at your desk.</p>
   <div class="cta">
     <button class="btn" id="share" type="button" hidden>Share the link</button>
-    <a class="btn" id="mailme" href="mailto:?subject=Bramble%20for%20my%20Mac&amp;body=Start%20the%2014-day%20trial%20on%20a%20Mac%3A%20https%3A%2F%2Ftrybramble.app">Email it to myself</a>
+    <a class="btn" id="mailme" data-evt="send_to_mac" data-loc="email" href="mailto:?subject=Bramble%20for%20my%20Mac&amp;body=Start%20the%2014-day%20trial%20on%20a%20Mac%3A%20https%3A%2F%2Ftrybramble.app">Email it to myself</a>
     <button class="btn ghost" id="copy" type="button">Copy the link</button>
   </div>
   <p class="note" id="sent" role="status">trybramble.app</p>

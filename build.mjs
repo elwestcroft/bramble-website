@@ -443,6 +443,7 @@ const thankYouBody = `
 <script>
 (function(){
   var DMG='${DMG_URL}';
+  if(window.brambleLoadGA)brambleLoadGA(); // don't wait for a mouse move: many people never make one here
   window.addEventListener('load',function(){
     if(typeof gtag==='function'){gtag('event','download_start',{cta_location:'thankyou'});}
     setTimeout(function(){window.location.href=DMG;},700);

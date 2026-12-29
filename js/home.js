@@ -74,10 +74,17 @@ $("#astext").addEventListener("toggle", () => bramble?.measure());
 
 /* ---------- away from a Mac, the trial button sends the link instead of a download that can't open ---------- */
 if (root.classList.contains("away")) {
-  const send = $("#send"), sent = $("#sent"), url = "https://trybramble.app"; let from = null;
+  const send = $("#send"), sent = $("#sent"), mail = $("#mailme"), ours = document.referrer.startsWith(location.origin + "/"); let from = null;
+  // The link carries where this visitor came from, so opening it on the Mac isn't a visit from nowhere. It reads this page's address, or the page of ours they just came from, and stores nothing: no label there, and it says "phone".
+  // Anyone can write those labels, so one with anything but letters, digits, dots, hyphens and underscores is dropped whole.
+  const here = new URLSearchParams(ours && !/[?&]utm_source=/.test(location.search) ? new URL(document.referrer).search : location.search);
+  const label = (k) => here.get(k)?.match(/^[\w.-]{1,60}$/)?.[0];
+  const link = (how) => { const p = new URLSearchParams({ utm_source: label("utm_source") ?? "phone", utm_medium: "send_to_mac" }), c = label("utm_campaign"); if (c) p.set("utm_campaign", c); p.set("utm_content", how); return `https://trybramble.app/?${p}`; };
+  const count = (how) => window.gtag?.("event", "send_to_mac", { cta_location: how }); // the email button counts its own tap, through data-evt
+  mail.href = mail.href.replace(encodeURIComponent("https://trybramble.app"), encodeURIComponent(link("email")));
   $$("[data-get]").forEach((a) => { a.setAttribute("aria-haspopup", "dialog"); a.addEventListener("click", (e) => { e.preventDefault(); from = a; menu(false); sent.textContent = "trybramble.app"; send.showModal(); }); });
-  if (navigator.share) { const s = $("#share"); s.hidden = false; $("#mailme").classList.add("ghost"); s.addEventListener("click", () => navigator.share({ title: "Bramble, novel writing software for the Mac", url }).catch((e) => { if (e.name !== "AbortError") sent.textContent = "Sharing didn’t open here. Email it, or copy trybramble.app."; })); }
-  $("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); sent.textContent = "Copied. Paste it somewhere your Mac will find it."; } catch { sent.textContent = "Copying is blocked here. The address is trybramble.app."; } });
+  if (navigator.share) { const s = $("#share"); s.hidden = false; mail.classList.add("ghost"); s.addEventListener("click", () => navigator.share({ title: "Bramble, novel writing software for the Mac", url: link("share") }).then(() => count("share"), (e) => { if (e.name !== "AbortError") sent.textContent = "Sharing didn’t open here. Email it, or copy trybramble.app."; })); }
+  $("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(link("copy")); sent.textContent = "Copied. Paste it somewhere your Mac will find it."; count("copy"); } catch { sent.textContent = "Copying is blocked here. The address is trybramble.app."; } });
   $("#unsend").addEventListener("click", () => send.close()); send.addEventListener("click", (e) => { if (e.target === send) send.close(); });
   send.addEventListener("close", () => from?.focus({ preventScroll: true }));
   if (location.hash === "#send") { history.replaceState(null, "", location.pathname + location.search); send.showModal(); } // the same button on every other page points here
