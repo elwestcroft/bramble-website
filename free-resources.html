@@ -7,13 +7,13 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  // Consent Mode v2 (advanced): granted globally, DENIED by default across the EEA/UK until the visitor opts in.
-  gtag('consent','default',{'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted','analytics_storage':'granted'});
-  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB']});
+  // Consent Mode v2 (advanced). Advertising is off for everyone and nothing turns it on: the privacy page says so, keep the two in step.
+  // Analytics is on by default, except in the EEA, the UK, Switzerland and Quebec, where it waits for Accept. Keep that list in step with middleware.js.
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH','CA-QC']});
   gtag('set','ads_data_redaction',true);
-  gtag('set','url_passthrough',true);
   // Re-apply a returning visitor's saved choice before tags evaluate.
-  try{var _c=localStorage.getItem('bramble-consent');if(_c==='granted'||_c==='denied'){gtag('consent','update',{'ad_storage':_c,'ad_user_data':_c,'ad_personalization':_c,'analytics_storage':_c});}}catch(e){}
+  try{var _c=localStorage.getItem('bramble-consent');if(_c==='granted'||_c==='denied'){gtag('consent','update',{'analytics_storage':_c});}}catch(e){}
   // Key-event tracking: any element with data-evt fires a GA4 event on click.
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-evt]');if(t&&typeof gtag==='function'){gtag('event',t.getAttribute('data-evt'),{cta_location:t.getAttribute('data-loc')||'unknown'});}},true);
 </script>
@@ -754,18 +754,18 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   var KEY='bramble-consent', el=document.getElementById('consent'); if(!el) return;
   el.setAttribute('aria-modal','false'); // non-modal banner: it never blocks the page
   var lastFocus=null;
-  function likelyEEA(){
+  function askFirst(){
     // Prefer the edge geo cookie set by middleware.js (IP-accurate). Falls back to
     // the timezone heuristic when it's absent (e.g. local dev, or if edge fails).
     try{ var m=document.cookie.match(/(?:^|;\s*)bramble-geo=(eea|row)/); if(m) return m[1]==='eea'; }catch(e){}
     try{ var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
-      return /^Europe\//.test(tz) || ['Atlantic/Reykjavik','Atlantic/Azores','Atlantic/Madeira','Atlantic/Canary'].indexOf(tz)>=0;
+      return /^Europe\//.test(tz) || ['Atlantic/Reykjavik','Atlantic/Azores','Atlantic/Madeira','Atlantic/Canary','America/Toronto','America/Montreal'].indexOf(tz)>=0; // Quebec keeps Toronto time, so without the cookie Ontario is asked too
     }catch(e){ return true; }
   }
   function close(){ el.hidden=true; if(lastFocus&&lastFocus.focus){ try{lastFocus.focus();}catch(e){} } lastFocus=null; }
   function choose(v){
     try{localStorage.setItem(KEY,v);}catch(e){}
-    if(typeof gtag==='function'){ gtag('consent','update',{'ad_storage':v,'ad_user_data':v,'ad_personalization':v,'analytics_storage':v}); }
+    if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage':v}); }
     close();
   }
   el.querySelectorAll('[data-consent]').forEach(function(b){ b.addEventListener('click',function(){ choose(b.getAttribute('data-consent')); }); });
@@ -773,7 +773,7 @@ footer nav{display:flex;flex-wrap:wrap;flex:1 1 auto;gap:0 24px}footer nav a{dis
   // User-initiated open (footer "Cookie choices"): move focus in, and restore it on close.
   window.brambleOpenConsent=function(){ lastFocus=document.activeElement; el.hidden=false; var b=el.querySelector('[data-consent]'); if(b){ try{b.focus();}catch(e){} } };
   var stored=null; try{stored=localStorage.getItem(KEY);}catch(e){}
-  if(!stored && likelyEEA()){ el.hidden=false; } // auto-show for EEA: do NOT steal focus
+  if(!stored && askFirst()){ el.hidden=false; } // shown unasked: do NOT steal focus
 })();
 </script>
 <!-- consent-banner:end -->

@@ -19,9 +19,9 @@ function hold(v, save) {
 $$("[data-motion]").forEach((b) => b.addEventListener("click", () => hold(!held, true)));
 
 /* ---------- previously on: a second visit starts where the last one stopped. Kept in this browser, sent nowhere.
-   Never kept for visitors in Europe or the UK, or after "Decline", so it needs no consent of its own. The privacy page says so: keep the two in step.
+   Never kept where the cookie banner asks first (the EEA, the UK, Switzerland and Quebec), or after "Decline", so it needs no consent of its own. The privacy page says so: keep the two in step.
    bramble-geo comes from middleware.js; the time zone is the fallback, as in the consent banner. ---------- */
-const geo = document.cookie.match(/(?:^|;\s*)bramble-geo=(eea|row)/)?.[1] ?? (/^(Europe\/|Atlantic\/(Reykjavik|Azores|Madeira|Canary)$)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/") ? "eea" : "row");
+const geo = document.cookie.match(/(?:^|;\s*)bramble-geo=(eea|row)/)?.[1] ?? (/^(Europe\/|Atlantic\/(Reykjavik|Azores|Madeira|Canary)$|America\/(Toronto|Montreal)$)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/") ? "eea" : "row");
 let remembers = false; try { remembers = geo === "row" && localStorage.getItem("bramble-consent") !== "denied"; if (!remembers) localStorage.removeItem("bramble-last"); } catch {}
 const LAST = "bramble-last", PLACES = { bible: "you were counting the places your story lives", easier: "you were getting back to the fun part", rename: "you were renaming a boy with no boots", map: "you were looking for the subplot you forgot", revise: "you were hunting adverbs", desks: "you were rearranging the desk instead of writing", make: "you were making the book before finishing the draft", who: "you were working out which kind of writer you are", love: "you were reading other people’s reviews", yours: "you were keeping dry under a dragon’s wing", switch: "you were giving your spreadsheets a long look", pricing: "you were doing the math", faq: "you were asking fair questions" };
 let left = null;
