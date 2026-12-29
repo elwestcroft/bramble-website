@@ -5,7 +5,7 @@ excerpt: Which apps help with drafting, maps, worldbuilding, and formatting a fa
 cta:
 order: 13
 date: 2026-07-12
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # Best Apps for Fantasy Writers, Sorted by Job
@@ -32,25 +32,25 @@ Prices are from December 2026.
 
 **Bramble** keeps your characters, places, items, and world rules in panels beside your draft. Items keep a record of who has held them, so you can check who had the cursed ring in Chapter 9. Every book in a series shares all these records. There are six desk themes to choose from too, so if you want to change your writing environment to match your mood or genre, Bramble can do that. It's Mac only though (for now).
 
-**Dabble** is a good choice if you write in different places. The Plot Grid helps with several points of view, and one project can hold a whole series with shared characters and notes.
+**Dabble** makes sense if you write all over the place, a bit on your laptop and a bit on your phone. The Plot Grid helps when you're juggling several points of view, and one project can hold a whole series with shared characters and notes.
 
-**Scrivener** will hold everything you've ever collected about medieval bridges. It has templates for character and location sheets, and you keep them up to date yourself. I compare it more closely in [Scrivener vs Bramble](/blog/scrivener-vs-bramble).
+**Scrivener** is the one to look at if you've got folders full of research on medieval bridges, because it'll hold all of it. It has templates for character and location sheets too, though keeping them up to date is your job. There's more in [Scrivener vs Bramble](/blog/scrivener-vs-bramble).
 
 ## For building the world
 
-**World Anvil** goes deep, with linked articles, layered maps, timelines, and family trees. It's popular for tabletop games as well as fiction, and there's a manuscript tool if you'd like to draft in it too. Free accounts have limits, and private worlds need a paid plan.
+**World Anvil** goes deep. You get linked articles, layered maps, timelines, and family trees, and it's popular for running tabletop games as well as for writing fiction. There's a manuscript tool if you'd like to draft in there too. Just know that free accounts have limits, and you'll need a paid plan to keep your world private.
 
-**Campfire** splits everything into modules, like Characters, Maps, Magic, and Languages. You can pay for all of them or only the ones you want. It includes a word processor, and it runs in a browser, on the desktop, and on phones.
+**Campfire** splits everything into modules, like Characters, Maps, Magic, and Languages, and you can pay for the whole set or only the ones you want. It has a word processor too, and it runs in a browser, on the desktop, and on phones.
 
-If you're deciding between these two and a writing app with a bible, I go into that in the [worldbuilding software guide](/blog/worldbuilding-software-guide).
+Not sure if you need one of these or a writing app with a bible? I go through that in the [worldbuilding software guide](/blog/worldbuilding-software-guide).
 
 ## For maps
 
-Inkarnate and Wonderdraft are both popular map makers. If the map is only for you, a quick sketch on paper is often enough. Whatever you use, check the distances against your travel times, or someone will ride 600 miles by Thursday.
+Inkarnate and Wonderdraft are both popular map makers. If nobody but you will ever see the map, a quick sketch on paper is often enough. Either way, check your distances against your travel times. (Horses get tired.)
 
 ## For formatting
 
-**Atticus** turns a finished manuscript into an ebook and a print PDF, and it runs on most computers. If you drafted in Bramble you can do this step there. If you drafted in Dabble, you'll need a separate tool, because it doesn't make EPUBs.
+**Atticus** turns a finished manuscript into an ebook and a print PDF, and it runs on most computers. You'll want it, or something like it, if you drafted in Dabble, because Dabble doesn't make EPUBs. If you drafted in Bramble, you can skip the extra app and do this step right there.
 
 ## Which combinations make sense?
 
@@ -59,7 +59,7 @@ Inkarnate and Wonderdraft are both popular map makers. If the map is only for yo
 3. Running a tabletop game in the same world: World Anvil for the world, and whatever you like for the novel.
 4. Spending nothing: Google Docs, a spreadsheet, and Reedsy Studio to format it.
 
-I'd stop at two apps if you can. Past that, you'll be copying the same facts from place to place.
+I'd stop at two if you can. Any more than that and you'll spend your writing time copying the same facts from app to app.
 
 ## FAQ
 

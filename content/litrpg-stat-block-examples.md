@@ -5,7 +5,7 @@ excerpt: Ten LitRPG stat block examples to copy and change, from a full characte
 cta:
 order: 23
 date: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # LitRPG Stat Block Examples You Can Copy
@@ -92,16 +92,16 @@ If your System has a voice, let it talk in the stat blocks.
 
 ## How often should you use a stat block?
 
-Try a full sheet once or twice early on and once near the end, with short updates in between. Before you add one, ask whether the reader will do anything with the numbers. If they won't, say it in a sentence.
+Try a full sheet once or twice early on and once near the end, with short updates in between. Before you add one, ask yourself if the reader will do anything with the numbers. If they won't, a plain sentence works fine.
 
-Read a long block out loud before you keep it. Your audiobook narrator will have to.
+Read the long ones out loud before you move on, because an audiobook narrator may have to do the same one day, so ensure it's not an unnecessary mouthful.
 
 ## How do you keep them readable in an ebook?
 
 1. Keep lines short. Ebook readers change the text size, and long lines wrap in ugly places.
 2. Don't line things up with spaces. It'll look right on your screen and nowhere else.
 3. Use real text, not a picture of text. Pictures don't resize well, and screen readers can't read them.
-4. Skip wide tables. Two columns can work on a phone. Five won't.
+4. Skip wide tables. Two columns can work on a phone, but five won't.
 5. Check it on an actual phone before you publish.
 
 ## How do you keep the numbers straight?
@@ -122,6 +122,6 @@ Any of them. Boxes suit full sheets, and brackets suit single lines. Use the sam
 For LitRPG, readers expect to see some kind of system on the page. Progression fantasy can often get by with ranks or stages.
 
 **What are the standard LitRPG stats?**
-There aren't any. Strength, Agility, and Intelligence turn up a lot because of tabletop games. Pick three to five that will matter to your plot.
+There aren't any official ones. Strength, Agility, and Intelligence turn up a lot because of tabletop games, but you can use whatever you like. I'd pick three to five that will matter to your plot.
 
 If you'd like to try stat boxes in your own story, [Bramble](/) is free for 14 days with no credit card. It's Mac only.

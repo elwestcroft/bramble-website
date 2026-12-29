@@ -5,7 +5,7 @@ excerpt: The best Scrivener alternative depends on what bugged you: the learning
 cta:
 order: 15
 date: 2026-07-13
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # Scrivener Alternatives: Pick by Why You're Leaving
@@ -16,7 +16,7 @@ Scrivener is good software, but people leave it for all sorts of reasons. I've s
 
 ## "It was too much to learn"
 
-**Dabble** is the easiest one to settle into. It has chapters and scenes you can drag around, a Plot Grid, and goals. It costs US$19 to $49 a month, or less if you pay by the year.
+**Dabble** is the easiest one to settle into. You can drag your chapters and scenes around, set yourself some goals, and use the Plot Grid if you like to plan. It costs US$19 to $49 a month, or less if you pay by the year.
 
 **Bramble** is also simpler than Scrivener, mostly because it only does novels. The character records, storylines, and export formats are already set up when you open it.
 
@@ -24,19 +24,19 @@ Before you leave, though, try ignoring most of Scrivener. You can write a whole 
 
 ## "Syncing made me nervous"
 
-Scrivener relies on services like Dropbox to move projects between computers. Its makers publish [clear instructions](https://scrivener.tenderapp.com/help/kb/cloud-syncing/using-scrivener-with-cloud-sync-services) and say no syncing method is completely reliable. If you follow the steps you'll probably be fine. If you'd like to stop thinking about it, use an app with sync built in.
+Scrivener relies on services like Dropbox to move projects between computers. Its makers publish [clear instructions](https://scrivener.tenderapp.com/help/kb/cloud-syncing/using-scrivener-with-cloud-sync-services), and if you follow them you'll probably be fine, though they do say no syncing method is completely reliable. If you'd rather not think about it at all, use an app with sync built in.
 
-**Dabble** syncs across computers and phones, and keeps working offline.
+**Dabble** syncs across computers and phones, and it keeps working when you're offline.
 
-**NovelPad** has a desktop app that works offline and an optional paid cloud service for syncing.
+**NovelPad** has a desktop app that works offline, plus a paid cloud service if you want syncing.
 
-Bramble isn't the answer to this one. It keeps your books as files on your Mac, and you'd be using iCloud Drive or something like it to move them.
+I wouldn't pick Bramble for this one. It keeps your books as files on your Mac, so you'd be back to using iCloud Drive or something like it to move them.
 
 ## "It didn't keep track of my story"
 
-Scrivener has templates for character sheets, and filling them in is up to you. If you were hoping for more, there are two I'd look at.
+Scrivener has templates for character sheets, but filling them in and keeping them current is up to you. If you were hoping for more help than that, there are two I'd look at.
 
-**Bramble** links each name in your draft to a record, lists the scenes that person is in, and shares it all across a series. It costs CA$39.99 once and needs a Mac.
+**Bramble** lets you link a name in your draft to that character's record, which then lists the scenes they're in. Every book in a series shares those records. It costs CA$39.99 once and needs a Mac.
 
 **NovelPad** finds your characters by reading the text, nicknames and all. It runs on Mac, Windows, and Linux, and costs US$89 for the desktop version. I compare the two in [NovelPad vs Bramble](/blog/novelpad-vs-bramble).
 
@@ -54,7 +54,7 @@ Bramble makes EPUBs and print-ready PDFs as well, so on a Mac you may not need a
 
 **Reedsy Studio** is free for writing and formatting, and it works in a browser. Some planning tools cost extra.
 
-**Manuskript** is free and open source, with an outliner and places for characters and plots. It's the closest in spirit to Scrivener. The project says it's still in development, so keep backups.
+**Manuskript** is free and open source, with an outliner and places for characters and plots, and it's the closest in spirit to Scrivener. The project says it's still in development, so keep backups.
 
 ## Everything in one table
 

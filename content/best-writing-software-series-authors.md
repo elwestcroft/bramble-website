@@ -5,7 +5,7 @@ excerpt: How six writing apps handle a multi-book series: shared characters, fac
 cta:
 order: 14
 date: 2026-07-12
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # Best Writing Software for a Book Series
@@ -24,7 +24,7 @@ Open the free trial, make two short books in the same world, and try these:
 4. Search for a word that only appears in the first book while you're in the second.
 5. Export the first book alone. Did any notes from the second come with it?
 
-Give it about twenty minutes. You'll learn more than you would from a feature list, mine included.
+It takes about twenty minutes, and it'll tell you more than a feature list will (mine included).
 
 ## How do the main apps handle a series?
 
@@ -41,7 +41,7 @@ The five-year figures are my own math from December 2026 prices, so treat them a
 
 ## Bramble
 
-Books in a series sit together on the shelf and share one bible of characters, places, items, and rules. Details can be dated ("Captain, as of Book 2") and the old value is kept. Search covers every book on the shelf. Once a book is published you can lock it, so you don't edit canon by accident.
+Books in a series sit together on the shelf and share one bible of characters, places, items, and rules. When something about a character changes, you can date it ("missing two fingers, as of Book 2") and the old version stays on record. Search covers every book on the shelf, and once a book is published you can lock it so you don't edit canon by accident.
 
 You can also start with a standalone and turn it into a series later. If you've written several books already, you can import them one at a time into the same series, and Bramble can help you sort them into your series bible.
 
@@ -55,12 +55,12 @@ You can put a whole series into a single project, with a folder for each book an
 
 ## What about Word and a spreadsheet?
 
-That works, and it's free if you already have them. You'll have your facts in one place and your scenes in another, so keep a "changed in" column and update the spreadsheet every time you finish a chapter. Future you will be grateful. My guide to [series bibles](/blog/what-is-a-series-bible) has a layout you can copy.
+That works, and it's free if you already have them. Your facts will be in one place and your scenes in another, so the hard part is remembering to go back and update them. Keep a "changed in" column, fill it in every time you finish a chapter, and future you will be grateful. My guide to [series bibles](/blog/what-is-a-series-bible) has a layout you can copy.
 
 ## FAQ
 
 **When should I switch to new software in the middle of a series?**
-Between books. Import what you've finished, check the characters it finds, and start the next one there. Switching halfway through a draft is a good way to avoid writing it.
+Between books, if you can. Import what you've finished, check the characters it finds, and start the next one there. If you switch halfway through a draft, you might lose the momentum you've built up.
 
 **Should every book be in one file?**
 They don't have to be, as long as they share the same notes. One giant file can be awkward to back up and export.

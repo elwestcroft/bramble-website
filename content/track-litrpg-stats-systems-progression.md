@@ -5,7 +5,7 @@ excerpt: How to keep LitRPG stats, XP, skills, loot, and System rules consistent
 cta:
 order: 3
 date: 2026-07-03
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # How to Track LitRPG Stats, Skills, and Systems
@@ -32,27 +32,27 @@ Fill in "Why" even when the reason feels obvious. When a reader asks about Chapt
 
 **Levels and XP.** Decide the curve once, meaning how much XP each level takes, and put it in a table. If you show XP totals on the page, check each one against the table before you publish.
 
-**Inventory.** Only what matters to the plot, with where it was gained and lost. Skip the rat pelts. Write down the artifact sword your hero sold two arcs ago.
+**Inventory.** Only what matters to the plot, with where it was found and lost. You can skip the rat pelts, but do write down the magical sword your hero sold two arcs ago.
 
 **Currency.** Rough income and prices. If a healing potion costs 5 gold in the first town and 500 in the third, that's fine as long as you meant it.
 
-**System rules.** Every ruling the System has made on the page, with its chapter. Reread the list before you write an exploit. If the System already said no, your readers will remember.
+**System rules.** Every ruling the "System" has made on the page, with its chapter logged. Revisit your list before you write an exploit or break a rule. If the System already said something isn't allowed, your readers will remember, so ensure you're doing it with intention.
 
 ## How do you keep stat blocks and notes in sync?
 
-Every [stat block](/blog/litrpg-stat-block-examples) you paste into a chapter is a second copy of your numbers, and sooner or later the two won't match. There are two good ways to handle that.
+Every [stat block](/blog/litrpg-stat-block-examples) you paste into a chapter is a second copy of your numbers, and you need to ensure you keep every instance consistent.
 
-If you use a spreadsheet, update the log first and copy from it into the chapter. Never do it the other way around.
+If you use a spreadsheet, update the log first, then copy from it into the chapter. That way, when the two disagree, you know the log is the one to trust.
 
 If you use Bramble, a stat box is its own kind of block on the page. You insert it, tell it whose it is, and it links to that character. Any level, class, or HP you type as you create it is saved to their record, and the character's profile lists every stat box they've had, with book and chapter. It won't do the XP math for you, so keep your curve handy.
 
 ## How do you manage progression over ten books?
 
-Take a snapshot of every sheet at the end of each book. When you start the next one, that's your starting point, and you don't have to replay the log.
+Take a snapshot of every sheet at the end of each book. That's your starting point for the next one, and it saves you having to scan your entire book to jog your memory.
 
 Pick a power ceiling early, too. Write down who sits at the top of the world and roughly what they can do. It's much easier to pace levels when you know how much room is left.
 
-For everything that isn't a number, like who betrayed whom and where the guild hall is, you'll want a regular [series bible](/blog/what-is-a-series-bible) alongside the log.
+For everything that isn't a number, like who betrayed whom and where the guild hall is, you'll want a regular [series bible](/blog/what-is-a-series-bible) alongside the log. I know this sounds like a lot of admin, which is why purpose-built apps like Bramble are handy, but once you get your foundation set up, you can begin to easily manage your bible and stat blocks with ease.
 
 ## FAQ
 

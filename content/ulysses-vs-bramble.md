@@ -5,7 +5,7 @@ excerpt: Ulysses is a beautiful writing app for Mac, iPad, and iPhone. Bramble i
 cta:
 order: 12
 date: 2026-07-11
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # Ulysses vs Bramble for Writing a Novel
@@ -16,15 +16,15 @@ These two don't compete much. Plenty of people have written novels in Ulysses, b
 
 ## Who is Ulysses for?
 
-Somebody who writes essays, blog posts, and the odd novel, and wants them all in one tidy library. It syncs through iCloud, so a paragraph you start on your phone is waiting on your Mac.
+Someone who writes a bit of everything (essays, blog posts, the odd novel) and wants it all in one tidy library. It syncs through iCloud, so a paragraph you start on your phone is waiting on your Mac.
 
-You write in plain text with light markup, and the formatting happens at export. It has a grammar and style check that covers more than 20 languages, writing goals with deadlines, and direct publishing to WordPress, Ghost, Medium, and Micro.blog. It exports to PDF, Word, and ebook.
+You write in plain text with light markup, and the formatting happens when you export to PDF, Word, or ebook. There's a grammar and style check that covers more than 20 languages, you can set writing goals with deadlines, and you can publish straight to WordPress, Ghost, Medium, and Micro.blog.
 
-For a novel, you'd make a group for the book and a sheet for each scene. Your character notes go on more sheets. If your book has a small cast, that's a perfectly good system.
+For a novel, you'd make a group for the book, a sheet for each scene, and a few more sheets for your character notes. If your book has a small cast, that's a perfectly good system.
 
 ## Who is Bramble for?
 
-Somebody whose book has outgrown that. Characters, places, items, and world rules each have records beside the page. Records link to the scenes they appear in, and every book in a series shares them. There are storyline tracks for planning, sprints for getting words down, and a design studio that makes ebook and print files.
+Someone whose book has outgrown that. Characters, places, items, and world rules each have records beside the page. Records link to the scenes they appear in, and every book in a series shares them. You also get storyline tracks for planning, sprints for getting words down, and a design studio for when it's time to make the ebook and print files.
 
 All of that puts more on your screen. Focus Mode hides the panels when you only want the page, but if you write best in a very plain window, go with Ulysses.
 

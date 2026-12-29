@@ -5,14 +5,14 @@ excerpt: When Vellum is worth buying, when a free tool or your writing app will 
 cta:
 order: 24
 date: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # Do You Still Need Vellum to Format a Novel?
 
 > **Short answer:** For one ordinary novel, probably not. Several tools can now make a clean EPUB and a print-ready PDF, and a couple are free. Vellum is worth paying for if you publish often, make box sets, or want large print editions and a wider choice of trim sizes and decorative styles.
 
-I make Bramble, which formats books, so I've got a horse in this race. Vellum is very good, though, and I'll tell you when it's the better buy.
+I make Bramble, which also formats books, so I'm a little biased. Vellum is very good, though, and I'll tell you when it's the better buy.
 
 ## What does formatting a novel involve?
 
@@ -58,13 +58,13 @@ It's a writing app that also makes the finished book. There are three starting s
 
 It costs under a sixth of what Vellum does, and it's already open, because you wrote the book in it.
 
-It has limits, too. You get one standard EPUB for every store, and there are no box sets. It has fewer styles than Vellum, and it's Mac only. If any of those is a dealbreaker, you'll be happier with Vellum or Atticus. There's more detail on the [book formatting page](/book-formatting-software).
+It has limits, too. You get one standard EPUB for every store, there are no box sets, there are fewer styles than Vellum has, and it only runs on a Mac. If any of those is a dealbreaker, you'll be happier with Vellum or Atticus. There's more detail on the [book formatting page](/book-formatting-software).
 
 ## How do you decide?
 
-Take one finished chapter and run it through two of these. Look at the result on your phone, then print a few pages at actual size. Look at the chapter opening, a page with a scene break, and a page of dialogue.
+Take one finished chapter and run it through two of these. Look at the result on your phone, then print a few pages at actual size. I'd pick the chapter opening, a page with a scene break, and a page of dialogue.
 
-If you can't tell which is which, buy the cheaper one. Then spend the difference on your cover, which is the part people see first.
+If you can't tell which is which, buy the cheaper one and put the difference toward your cover, since that's what people see first.
 
 ## FAQ
 
@@ -78,7 +78,7 @@ It's made for Mac. Atticus and Reedsy Studio are the easier choices on Windows.
 Yes, [KDP supports EPUB](https://kdp.amazon.com/en_US/help/topic/G200634390) for ebooks.
 
 **Can I upload a Word file and skip all this?**
-For an ebook, you can. You'll have less say in how it looks. For print, a proper PDF is safer.
+For an ebook, you can, though you'll have less say in how it looks. For print, a proper PDF is safer.
 
 **Do I still need a proof copy?**
 Yes, whichever tool you use. Some mistakes only show up on paper.

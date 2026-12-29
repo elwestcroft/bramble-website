@@ -5,7 +5,7 @@ excerpt: Dr. Watson was shot in the shoulder. One book later, it was his leg. Wh
 cta:
 order: 18
 date: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 feature: story-bible
 h1: Your novel needs a story bible.
@@ -21,17 +21,17 @@ In [A Study in Scarlet](https://www.gutenberg.org/ebooks/244), Dr. Watson is “
 
 Cervantes did it in [Don Quixote](https://www.gutenberg.org/ebooks/996). Sancho Panza’s donkey is stolen, and a little later Sancho is riding it again with no explanation. Readers noticed. In Part Two the characters bring it up themselves, and the narrator blames the printers.
 
-If it can happen to them, it can happen to you on a Tuesday night after work.
+If it can happen to them, the rest of us are allowed to lose track of a donkey now and then.
 
 ## What does a story bible do for you?
 
-**You get your afternoon back.** You need one detail from Chapter 4. You open Chapter 4, fix a comma, and come up for air somewhere around Chapter 11. With a bible, you look up the detail and go back to your scene.
+**You get your afternoon back.** You only need one detail from Chapter 4, but you fix a comma while you’re in there, keep reading, and the next thing you know you’re in Chapter 11. With a bible, you look up the detail and go back to your scene.
 
 {{quote}}
 
-**It catches the slip before a reader does.** Somebody might finish your novel in a weekend. You’ve been writing it for a year or more. They’re going to remember the eye colour better than you do.
+**You can fix a slip before a reader finds it.** Somebody might finish your novel in a weekend, when you’ve been writing it for a year or more. They’re going to remember the small stuff better than you do.
 
-**It frees up your brain.** Forty names, nine towns, and a magic system are a lot to carry around. Put them on a page and you can think about the scene. That goes double if [you’re writing with ADHD](/blog/writing-with-adhd).
+**It frees up your brain.** Forty names, nine towns, and a magic system are a lot to carry around, so put them on a page and save your brain for the scene. That goes double if [you’re writing with ADHD](/blog/writing-with-adhd) like I am.
 
 ## Do you really need one?
 
@@ -55,7 +55,7 @@ Leave room for things to change. Characters grow up, switch sides, and lose fing
 
 ## What if you’re already halfway through?
 
-Don’t stop to write a bible. You have a book to finish.
+Keep going! You don’t have to stop and write a whole bible first.
 
 1. Jot down some quick key facts. Add the people in the scene you’re working on.
 2. The next time you stop to look something up, write the answer down before you go back.

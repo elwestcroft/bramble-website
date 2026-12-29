@@ -5,7 +5,7 @@ excerpt: Scrivener gives you more control and runs on Windows and iPad. Bramble 
 cta:
 order: 9
 date: 2026-07-08
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # Scrivener vs Bramble: Which One Fits Your Novel?
@@ -42,19 +42,19 @@ It has also been around since 2007. Bramble is new and I'm one person, so if a l
 
 ## Where is Bramble better?
 
-**Tracking the story.** In Scrivener, a character sheet is a document. You keep it up to date yourself, and it doesn't know which scenes the character is in. In Bramble, you type @ and a name in your draft, and it links to that character's record. Rename them and the linked mentions change across every book.
+**Tracking the story.** In Scrivener, a character sheet is a document that you keep up to date yourself, and it doesn't know which scenes the character is in. In Bramble, you type @ and a name while you're writing, and it links to that character's record. If you rename them later, the linked mentions change across every book.
 
-**Facts that change.** You can give a detail a history, such as "Captain, as of Book 2," and the older value stays underneath.
+**Facts that change.** You can give a detail a history. Say someone goes grey in Book 2. You add that with the chapter where it happened, and their old hair colour is still there when you need it.
 
-**Series.** Book 4 opens with the same cast, places, and rules as Book 1.
+**Series.** When you start Book 4, the cast, places, and rules from the earlier books are already there.
 
-**Getting started.** There's less to set up, because the parts a novelist needs are already there. You also get less to customize.
+**Getting started.** There's less to set up, because the parts a novelist needs are already there. You can't customize as much, though.
 
 ## What about syncing between computers?
 
 Neither app has its own cloud. Scrivener works through services like Dropbox, and its makers publish [a list of precautions](https://scrivener.tenderapp.com/help/kb/cloud-syncing/using-scrivener-with-cloud-sync-services), starting with never opening a project on two computers at once. For the iPhone and iPad version, syncing needs a Dropbox account.
 
-Bramble saves books as plain files in a folder on your Mac. You can keep that folder in iCloud Drive, OneDrive, or Google Drive. Same idea there: let it finish syncing before you open the book on another Mac.
+Bramble saves books as plain files in a folder on your Mac. You can keep that folder in iCloud Drive, OneDrive, or Google Drive, and the same advice applies. Let it finish syncing before you open the book on another Mac.
 
 ## How do you move from Scrivener to Bramble?
 

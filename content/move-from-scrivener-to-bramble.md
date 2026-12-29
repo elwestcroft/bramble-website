@@ -5,7 +5,7 @@ excerpt: How to move a novel from Scrivener to Bramble: compile to Word, import,
 cta:
 order: 21
 date: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # Moving From Scrivener to Bramble, Step by Step
@@ -29,7 +29,7 @@ Choose File, Back Up, then Back Up To, and save it somewhere you'll find it agai
 
 Those are the steps from [Scrivener's own guide](https://www.literatureandlatte.com/blog/scrivener-and-microsoft-word-importing-exporting). It compiles your main manuscript folder and leaves out others, such as Research.
 
-Now open the Word file and scroll through it. You want to see two things. Each chapter should start with a heading, such as "Chapter 1." Scenes inside a chapter should have something between them, such as three asterisks or a #.
+Now open the Word file and scroll through it. You're looking for a heading at the start of each chapter, like "Chapter 1," and something between the scenes inside a chapter, like three asterisks or a #.
 
 If your chapters have no headings, add them before you import. It's much quicker than splitting chapters by hand later.
 
@@ -66,11 +66,11 @@ If you don't like the result, press Take It All Back on the last page and the wh
 | Snapshots | Stay in the Scrivener project |
 | Labels, status, and keywords | No direct match |
 
-Don't try to do all of it in one evening. Copy a character sheet the next time that character walks into a scene. The ones you never open can stay where they are.
+You don't have to do all of this in one evening. Copy a character sheet the next time that character walks into a scene, and the ones you never need can stay where they are.
 
 ## Step 6: Write one scene
 
-Before you decide anything, write something. Type @ and a character's name, link it, and open their record without leaving the page. If that feels good, bring the rest of the series over. If it doesn't, your Scrivener project is right where you left it.
+Before you decide, try writing in it for a bit. Type @ and a character's name, link it, and open their record without leaving the page. If that feels good, bring the rest of the series over. If it doesn't, your Scrivener project is right where you left it.
 
 ## Who shouldn't move?
 

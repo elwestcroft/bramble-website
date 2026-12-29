@@ -5,7 +5,7 @@ excerpt: A series bible records every fact your books have established. Here's w
 cta:
 order: 2
 date: 2026-07-02
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # What Is a Series Bible? (And What Goes in One)
@@ -47,22 +47,20 @@ If you're already several books in, start with the characters and places in your
 
 ## How do you keep it up to date?
 
-Two habits cover most of it.
+Add to it as you write and think things up, while they're still fresh. If you leave it for later, you'll be guessing about your own book.
 
-Add facts in the same session you invent them. If you leave it for later, you'll be guessing about your own book.
-
-And when something changes, add a new dated line and leave the old one. A character who dies in Book 3 was still alive in Book 2, and sooner or later you'll write a flashback.
+When something changes, add a new dated line and leave the old one where it is. A character who dies in Book 3 was still alive in Book 2, and you might want to write a flashback one day.
 
 ## What should you keep it in?
 
-A Word document is fine to begin with and gets slow to search as it grows. Spreadsheets are good for facts and weak on relationships. A wiki handles links well, but you have to leave your draft to use it. Dedicated apps put the bible next to the manuscript.
+A Word document is fine to begin with, though it becomes tedious to manage and to search as it grows. A spreadsheet is great for plain facts, but it won't show you how people are connected. A wiki will, as long as you don't mind leaving your draft to look things up. Dedicated apps put the bible next to your manuscript so you don't have to.
 
 If you're weighing those up, I wrote a separate guide to [series bible software](/blog/series-bible-software-buyers-guide). Bramble, the app I make, has [a bible with four sections](/series-bible-software) (Cast, Places, Items, and Rules) that every book in a series shares.
 
 ## FAQ
 
 **Is a series bible the same as an outline?**
-No. An outline says what you plan to write. A bible records what you've already written. You'll throw parts of the outline away, and you'll keep the bible.
+No. An outline is your plan for what you're going to write, and it'll probably change along the way. A bible is a record of what you've already written.
 
 **Do I need one for a standalone novel?**
 [You can get by without one](/blog/why-your-novel-needs-a-story-bible). A page of names, dates, and places still helps if the cast is large, and it's a head start if the book turns into a series.

@@ -5,7 +5,7 @@ excerpt: NovelPad finds your characters automatically and runs on Windows, Mac, 
 cta:
 order: 11
 date: 2026-07-10
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # NovelPad vs Bramble: Two Story Bibles Compared
@@ -33,9 +33,9 @@ NovelPad prices are its regular ones as of December 2026. It had a holiday sale 
 
 ## What does NovelPad do better?
 
-The automatic tracking is clever. You pick a character, and every scene that mentions them shows up on their board, including scenes that use a nickname. A chart shows mentions per chapter, so you can see when someone has dropped out of the story. There's nothing to tag.
+The automatic tracking is clever. You pick a character, and every scene that mentions them shows up on their board, even the ones that use a nickname, and you don't have to tag a thing. There's also a chart of mentions per chapter, so you can see when someone has dropped out of the story.
 
-The boards are good, too. You can see one scene in a chapter view, a subplot view, and a timeline without copying it.
+The boards are good, too, because you can see the same scene in a chapter view, a subplot view, and a timeline without copying it.
 
 It also runs on Windows and Linux, and you can add sync and online sharing if you want them.
 
@@ -43,9 +43,9 @@ It also runs on Windows and Linux, and you can add sync and online sharing if yo
 
 **Series.** Every book in a Bramble series uses the same characters, places, items, and rules. NovelPad's own [comparison with Dabble](https://novelpad.co/compare/dabble) lists several manuscripts in one project as a point in Dabble's favour, so if you're writing five connected books, look closely at how it handles that.
 
-**History.** You can record that something became true at a certain point, and the earlier version stays underneath. Items keep track of who has had them.
+**History.** If a character loses an eye in Book 2, you can record when it happened and still see what was true before. Items keep track of who has had them, too.
 
-**Deliberate links.** Bramble asks you to link names, with @ for people, # for places, and * for items. That's a small extra step, but it means you can rename a character and the linked mentions change in every book. It can also sweep up older, unlinked mentions for you.
+**Links you control.** Bramble asks you to link names yourself, with @ for people, # for places, and * for items. It's an extra step, and in return you can rename a character and have the linked mentions change in every book. It can also sweep up older, unlinked mentions for you.
 
 **Printing.** Bramble has a design studio for ebook and print interiors, with a preview of the actual pages.
 

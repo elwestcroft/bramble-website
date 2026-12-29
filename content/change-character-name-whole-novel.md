@@ -5,7 +5,7 @@ excerpt: Find and replace will rename your hero and break a few innocent words o
 cta:
 order: 20
 date: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # How to Change a Character's Name in a Whole Novel
@@ -68,9 +68,7 @@ Do every unpublished book on the same day, while you still remember the list. If
 
 I make Bramble, so here's how mine works. When you type @ and a name, that mention is linked to the character's record. Rename the record and every linked mention changes, in every book of the series. If that would touch a book you've marked as published, it stops and tells you which one, and nothing changes until you unlock it.
 
-If the old name also turns up as plain text, it tells you how many it found and asks whether to change those too. Nicknames stay as you wrote them unless you tick a box. One undo reverses the lot.
-
-It still won't fix your rhymes.
+If the old name also turns up as plain text, it tells you how many it found and asks whether to change those too. Nicknames stay as you wrote them unless you tick a box. One undo reverses the lot. (You'll still have to fix the rhymes yourself, sorry.)
 
 ## FAQ
 
@@ -84,6 +82,6 @@ Names like Will, Hope, Grace, and Mark need the slow way. Match case will skip *
 You can. Or leave a note for future you at the top, use the new name from here on, and do the replacing when the draft is finished. That way you don't lose your momentum.
 
 **How do I avoid this next time?**
-Keep a list of the names you've used, with their first letters. You'll still rename somebody one day, but you'll do it less often. [Tracking characters across a series](/blog/how-to-track-characters-long-series) has more on that.
+Keep a list of the names you've used, with their first letters, and check it before you name somebody new. [Tracking characters across a series](/blog/how-to-track-characters-long-series) has more on that.
 
 [Bramble](/) runs on a Mac and is free to try for 14 days, with no credit card. Import a draft and rename somebody who deserves it.

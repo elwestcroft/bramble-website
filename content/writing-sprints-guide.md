@@ -1,30 +1,30 @@
 ---
 title: Writing Sprints: What They Are and How to Run One
 tag: Productivity
-excerpt: A writing sprint is a short timed session with no editing allowed. How long to go, how to run one, and what to do when you keep fixing typos anyway.
+excerpt: A writing sprint is a short timed session with no editing allowed. How long it should last, tips to run one effectively, and what to do if you keep fixing typos .
 cta:
 order: 6
 date: 2026-07-05
-updated: 2026-12-26
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # Writing Sprints: What They Are and How to Run One
 
 > **Short answer:** A writing sprint is a short timed session, usually 10 to 30 minutes, where you write without stopping to edit. Pick a scene, set a timer, and write. When time is up, decide if you want to keep going. When you're done, write down your word count and a few notes to future you. It's a good way to get past the blank page.
 
-"Write the novel" is a terrible item for a to-do list. "Write for fifteen minutes" is more digestible, and once you've started, you'll find it easier to carry on.
+"Write the novel" is a terrible item on a to-do list. I would avoid that if I saw it, and I would feel a great deal of guilt as I did it. How does "Write for fifteen minutes" sound? It's a bit more digestible, and once you've started, you'll find it easier to keep going.
 
-You don't need an app for this. A phone timer is fine.
+You don't need an app for this either. A phone timer is fine. (but maybe still try my app?)
 
 ## How do you run a writing sprint?
 
-1. **Pick one thing to write.** A scene, a conversation, the bit where the door opens. Decide before the timer starts, or you'll spend the first five minutes deciding.
-2. **Pick a length.** Try 15 minutes the first time. If that feels long, do 10.
+1. **Pick one thing to write.** A scene you're looking forward to or that heated argument you've been rehearsing in the shower. Decide before the timer starts, or you'll spend the first five minutes deciding.
+2. **Pick a length.** Try 15 minutes the first time. If that feels long, do 10. (Honestly anything counts, 5 solid minutes today is better than zero.)
 3. **Write!** Don't worry about making it perfect, and leave the mistakes in. Anything you don't know or want to return to goes in brackets: [WHAT ARE BOATS MADE OF], [HOW DOES METALLURGY WORK?].
 4. **When time is up, decide if you want to keep going.** If you're done, write down your word count and a few notes to future you. The worst thing is to sit down and completely forget the twist you were working towards.
 5. **Take a break.** Get up, get some water, watch some metallurgy videos on YouTube.
 
-If you only try one thing here, try the brackets. You can skip a question without losing track of it, then search for "[" when you edit. Bramble has a lens that highlights every bracket you've left behind, and it reminds you about them before you export.
+If you only try one thing here, try the brackets. You can skip a question without losing track of it, then search for "[" when you edit. Bramble has a lens that highlights every bracket you've left behind, and it reminds you about them before you export. You don't want an agent to see a leftover [write a clever way for the hero to save the day].
 
 ## How long should a sprint be?
 
@@ -39,9 +39,9 @@ The longest you can go without editing. For some people that's 10 minutes and fo
 
 ## What if it isn't working?
 
-**You keep editing.** Turn your screen brightness down, or write with the text scrolled out of view. It feels strange, but you can't fix a typo you can't see.
+**You keep editing.** Turn your screen brightness down, or write with the text scrolled out of view. It feels strange, but you can't fix a typo you can't see. Voice to text is also a game changer here.
 
-**The numbers make you feel bad.** Then stop counting for a while. If you do count, compare today with your own last few sessions. Don't worry what other people are saying their word counts are.
+**The numbers make you feel bad.** Stop counting. If you do count, compare today with your own last few sessions. Don't worry what other people are saying their word counts are. (Instagram authors like to flex, and that's not great for the community.)
 
 **You did it for a week and then stopped for a month.** Do one 10-minute sprint today. You don't owe anybody the ones you missed.
 

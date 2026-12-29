@@ -5,12 +5,12 @@ excerpt: What to write down for each character, when to write it down, and how t
 cta:
 order: 1
 date: 2026-07-01
-updated: 2026-12-27
+updated: 2026-12-29
 byline: SJ McKay, founder of Bramble
 ---
 # How to Keep Track of Characters in a Book Series
 
-> **Short answer:** Give every named character one searchable record that covers looks, relationships, motivation, and current status. Update it in the same session you invent something. When a fact changes in a later book, add the new version with the chapter where it changed and keep the old one underneath.
+> **Short answer:** Give every named character one searchable record that covers looks, relationships, motivation, and current status. Continue updating it as you write and think up new things. When something changes in a later book, add it alongside the book and chapter where it changed to keep a changelog for each character.
 
 The tricky part is keeping that up for four books, so I've tried to make it small enough that you'll stick with it.
 
@@ -38,7 +38,7 @@ You can leave out the favourite breakfast unless somebody eats it in a scene. Ba
 
 ## When should you write it down?
 
-In the same session you made it up. If Chapter 9 gives the innkeeper a limp, add the limp before you close the file. It takes a few seconds while you still remember which leg.
+As you go, ideally before you stop writing for the day. If Chapter 9 gives the innkeeper a limp, add it before you stop writing, while it's still fresh in your mind.
 
 If you save it all for a big tidy-up later, you'll probably end up rereading whole chapters to find a detail you used to know.
 
@@ -57,9 +57,9 @@ Do the same for injuries, addresses, marriages, and especially deaths. (It's awk
 
 ## Do you need a relationship map?
 
-If your cast is bigger than about ten people, it helps to see it drawn out. Put names on sticky notes, draw lines between them, and look for the odd ones. You might find someone who never speaks to anyone else, or two rivals who haven't shared a scene since Book 1.
+I love a good mind map, and a cast of more than about ten people is a great reason to make one. Put names on sticky notes, draw lines between them, and look for any odd ducks left out of your story. You might find someone who never speaks, or two rivals who haven't shared a scene since Book 1.
 
-A wall works. So does a free whiteboard tool like Excalidraw.
+A wall works fine for this, and so does a free whiteboard tool like Excalidraw.
 
 ## Notebook, spreadsheet, or app?
 
