@@ -48,11 +48,11 @@ document.fonts.ready.then(() => bramble?.measure());
 onHold.push((v) => bramble?.hold(v));
 let filmSeen = false;
 const thrifty = navigator.connection?.saveData; // someone on a data saver gets the still pictures, not the loops
-const runLoop = () => { if (still || thrifty) return; if (filmSeen && !held && !hero.classList.contains("playing")) { if (!loop.src) loop.src = "/media/film-loop.mp4"; loop.play().catch(() => {}); } else loop.pause(); };
+const runLoop = () => { if (still || thrifty) return; if (filmSeen && !held && !hero.classList.contains("playing")) { if (!loop.src) loop.src = "/media/film-loop-v4.mp4"; loop.play().catch(() => {}); } else loop.pause(); };
 loop.addEventListener("canplay", () => loop.classList.add("on"), { once: true });
 new IntersectionObserver(([e]) => { filmSeen = e.isIntersecting; runLoop(); }).observe(film); onHold.push(runLoop);
 function play() {
-  if (!trailer.src) trailer.src = "/media/trailer.mp4";
+  if (!trailer.src) trailer.src = "/media/trailer-v4.mp4";
   hero.classList.add("playing"); after.hidden = true; trailer.hidden = false; trailer.controls = true; $("#shut").hidden = false; runLoop();
   bramble?.part(true);
   film.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
