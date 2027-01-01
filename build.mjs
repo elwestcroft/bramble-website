@@ -14,6 +14,7 @@
 //   blog/index.html, blog/<slug>.html,
 //   <page>.html for each pages/<page>.md (feature pages + About),
 //   free-resources.html from blocks/free-resources.mjs,
+//   eula.html from legal/eula.md,
 //   sitemap.xml, robots.txt
 //
 // Only articles that have a `body` are emitted; stubs are skipped until written.
@@ -100,11 +101,11 @@ const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').
 const ld = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 // Markdown renderer for posts and pages.
-function mdToHtml(md){
+function mdToHtml(md,joiner=' '){
   const lines=md.split('\n'); let html=''; let inList=false; let para=[]; let tbl=[]; let quote=[];
   const inline=s=>s.replace(/\[([^\[\]]+)\]\((\/[^\s)"]*|https:\/\/[^\s)"]+|mailto:[^\s)"]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
-  const flush=()=>{ if(para.length){ html+='<p>'+inline(para.join(' '))+'</p>'; para=[]; } };
-  const closeList=()=>{ if(inList){ html+='</ol>'; inList=false; } };
+  const flush=()=>{ if(para.length){ html+='<p>'+inline(para.join(joiner))+'</p>'; para=[]; } };
+  const closeList=()=>{ if(inList){ html+=`</${inList}>`; inList=false; } };
   const flushQuote=()=>{ if(quote.length){ html+='<blockquote>'+quote.map(inline).join('<br>')+'</blockquote>'; quote=[]; } };
   const cells=r=>r.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(c=>c.trim());
   const flushTable=()=>{
@@ -128,7 +129,8 @@ function mdToHtml(md){
     else if(/^## /.test(line)){ flush(); closeList(); html+='<h2>'+inline(line.slice(3))+'</h2>'; }
     else if(/^# /.test(line)){ flush(); }
     else if(/^---/.test(line)){ flush(); closeList(); }
-    else if(/^\d+\. /.test(line)){ flush(); if(!inList){html+='<ol>';inList=true;} html+='<li>'+inline(line.replace(/^\d+\. /,''))+'</li>'; }
+    else if(/^\d+\. /.test(line)){ flush(); if(inList!=='ol'){closeList();html+='<ol>';inList='ol';} html+='<li>'+inline(line.replace(/^\d+\. /,''))+'</li>'; }
+    else if(/^- /.test(line)){ flush(); if(inList!=='ul'){closeList();html+='<ul>';inList='ul';} html+='<li>'+inline(line.slice(2))+'</li>'; }
     else if(line===''){ flush(); closeList(); }
     else para.push(line);
   }
@@ -379,7 +381,7 @@ const FREE = await import('./blocks/free-resources.mjs');
 }
 
 // ---- every link between our own pages has to land somewhere ----
-const KNOWN = new Set(['/', '/blog', '/privacy', '/' + FREE.page.slug, ...PAGES.map((p) => '/' + p.slug), ...withBody.map((a) => '/blog/' + a.slug)]);
+const KNOWN = new Set(['/', '/blog', '/privacy', '/eula', '/' + FREE.page.slug, ...PAGES.map((p) => '/' + p.slug), ...withBody.map((a) => '/blog/' + a.slug)]);
 for (const x of [...withBody, ...PAGES]) for (const m of x.body.matchAll(/[^!]\[[^\]]+\]\((\/[^\s)#]*)/g)) if (!KNOWN.has(m[1]) && !(/\.\w+$/.test(m[1]) && existsSync(join(ROOT, m[1])))) throw new Error(`${x.slug}: links to ${m[1]}, which doesn't exist`);
 
 // ---- privacy policy (generated, so edit it here and not in privacy.html) ----
@@ -393,10 +395,10 @@ const privacyBody = `
     <h2>What Bramble stores, and where</h2>
     <p>Your projects are non-proprietary files on your disk. They stay there. Bramble does not upload your writing to us, and there is no Bramble cloud your manuscript is copied to. If you choose to keep your library in iCloud, Dropbox, or Google Drive, that is your storage provider under their terms, not ours.</p>
     <h2>What we do collect</h2>
-    <p>Only what's needed to sell and license the app. When you buy Bramble, our payment provider handles the transaction and we receive your email address and license status so we can support you and keep your license valid. The free trial runs on your Mac and doesn't ask for your name or email.</p>
+    <p>Only what's needed to sell and license the app. When you buy Bramble, our payment provider handles the transaction and we receive your name, email address, and license status so we can support you and keep your license valid. The free trial runs on your Mac and doesn't ask for your name or email.</p>
     <ol>
-      <li><strong>Purchase and license data.</strong> Handled by Lemon Squeezy (or any successor payment provider) acting as merchant of record. They process your payment and billing details; we never see or store your full card information. We receive your email, order, and license key status.</li>
-      <li><strong>License validation.</strong> Bramble contacts the licensing service to confirm your license is active, with an offline grace period so you can keep writing without a connection. This exchanges your license key, not your writing.</li>
+      <li><strong>Purchase and license data.</strong> Handled by <a href="https://freemius.com/">Freemius, Inc.</a> (or any successor payment provider), our merchant of record. When you buy Bramble, Freemius collects and stores your name, email address, billing details, and transaction information to process the payment, manage your license, and help with billing. We never see or store your full card information. We receive your name, email, order, and license status. Purchases made before January 1, 2027 were handled by Lemon Squeezy. See the <a href="https://freemius.com/privacy/">Freemius Privacy Policy</a>.</li>
+      <li><strong>License activation.</strong> When you enter your license key, Bramble sends it to Freemius with your Mac's name and a random ID made for that activation. That's how your Macs are counted and told apart. The key and ID are sent again if you deactivate that Mac, or if the license saved on it is damaged and has to be checked. Otherwise a lifetime license isn't checked again, so you can keep writing without a connection. None of this includes your writing. As with any web request, Freemius can see your IP address.</li>
       <li><strong>Update checks.</strong> Each time it opens, Bramble asks GitHub, where we publish new versions, whether there's a newer one. The request doesn't include your writing, your name, or your license key. As with any web request, GitHub can see your IP address. Nothing is downloaded until you say yes.</li>
       <li><strong>Optional support contact.</strong> If you email info@trybramble.app, we keep that correspondence to help you.</li>
     </ol>
@@ -408,7 +410,7 @@ const privacyBody = `
     <h2>What we don't do</h2>
     <p>We don't sell your data. We don't use your writing to train AI. We don't run advertising trackers inside the app. There is no generative AI in your manuscript, by design.</p>
     <h2>Your choices</h2>
-    <p>You can request a copy of the limited data we hold (your email, order, and license status), ask us to delete it, or deactivate a license from your device. Because your writing lives on your Mac, deleting your account with us does not touch your manuscripts; those are yours to keep or remove.</p>
+    <p>You can request a copy of the limited data we hold (your name, email, order, and license status), ask us to delete it, or deactivate a license from your device. Because your writing lives on your Mac, deleting your account with us does not touch your manuscripts; those are yours to keep or remove.</p>
     <h2>Contact</h2>
     <p>Questions about privacy? Email <strong>info@trybramble.app</strong>. The full, current policy is published at https://trybramble.app/privacy.</p>
     <div class="cta-block"><strong style="font-family:var(--display);font-size:19px">Your words never leave your Mac unless you send them.</strong><div style="margin-top:16px"><a class="btn" href="/#pricing" data-evt="trial_cta_click" data-loc="privacy">Try Bramble Free</a><span class="microtrust" style="margin-left:14px;display:inline-block">14 days. No credit card.</span></div></div>
@@ -423,6 +425,28 @@ const privacyPage = head({
   jsonld: [],
 }) + privacyBody + FOOT;
 writeFileSync(join(ROOT, 'privacy.html'), privacyPage);
+
+// ---- license agreement: legal/eula.md, word for word the one in the app (EULA.md in the bramble repo). Freemius links here. ----
+const eula = readFileSync(join(ROOT, 'legal', 'eula.md'), 'utf8');
+if (/\[release date\]/.test(eula) && !process.env.DRAFT) throw new Error('legal/eula.md still has a [release date] to fill in, so it isn\'t ready to publish. To look at it on this Mac: DRAFT=1 node build.mjs');
+const eulaBody = `
+<main id="main">
+  <div class="article">
+    <a class="back" href="/">← Back to Bramble</a>
+    <div class="tag">Legal</div>
+    <h1>${grab(eula, /^# .+$/m, 'the title in legal/eula.md').slice(2)}</h1>
+    ${mdToHtml(eula, '<br>').replace('https://trybramble.app/privacy', '<a href="/privacy">$&</a>').replace('info@trybramble.app', '<a href="mailto:$&">$&</a>')}
+  </div>
+</main>
+`;
+writeFileSync(join(ROOT, 'eula.html'), head({
+  title: 'License Agreement | Bramble',
+  desc: 'The license agreement for Bramble, the Mac writing app for novelists.',
+  url: `${SITE}/eula`,
+  ogType: 'website',
+  css: '.article ul{margin:14px 0 14px 22px}.article ul li{margin:8px 0;color:var(--prose)}',
+  jsonld: [],
+}) + eulaBody + FOOT);
 
 // ---- thank-you (download) page: starts the DMG download, holds the visitor for the
 // one high-intent moment the trial funnel has. Noindexed; deliberately NOT in the sitemap.
@@ -467,6 +491,7 @@ const entries = [
   { loc: `${SITE}/blog`, lastmod: newest },
   { loc: `${SITE}/${FREE.page.slug}`, lastmod: FREE.page.updated },
   { loc: `${SITE}/privacy`, lastmod: newest },
+  { loc: `${SITE}/eula`, lastmod: newest },
   ...PAGES.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: p.updated })),
   ...withBody.map((a) => ({ loc: `${SITE}/blog/${a.slug}`, lastmod: a.updated || a.date })),
 ];
